@@ -1,0 +1,965 @@
+[
+  {
+    "id": "ngoc-son",
+    "place": "Đền Ngọc Sơn",
+    "historicPlace": "Đảo Ngọc, hồ Hoàn Kiếm",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.852,
+      21.0307
+    ],
+    "event": "Trùng tu đền Ngọc Sơn",
+    "date": "1865",
+    "category": "Văn hóa",
+    "people": [
+      "Nguyễn Văn Siêu",
+      "Vũ Tông Phan"
+    ],
+    "aliases": [
+      "Thê Húc",
+      "Bút Tháp",
+      "Đài Nghiên"
+    ],
+    "summary": "Nguyễn Văn Siêu tổ chức sửa sang đền Ngọc Sơn vào thế kỷ XIX.",
+    "context": "Những hạng mục như Tháp Bút, Đài Nghiên và cầu Thê Húc gắn với lần trùng tu năm 1865. Đền từng là nơi các nhà Nho trong Hội Hướng thiện sinh hoạt và in sách.",
+    "today": "Trên lối từ bờ hồ qua cầu Thê Húc, các chi tiết kiến trúc cho thấy dấu ấn của giới nho sĩ Hà Nội bên cạnh đời sống tín ngưỡng.",
+    "photo": {
+      "file": "ngoc-son.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ngoc_Son_Temple,_Hanoi_(15)_(37780892234).jpg",
+      "author": "Richard Mortel",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "archive": {
+      "file": "ngoc-son-old.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Th%C3%AA_H%C3%BAc_Bridge_to_Ng%E1%BB%8Dc_S%C6%A1n_Temple_in_early_XX_century_(carte_postale_illustr%C3%A9e).jpg",
+      "author": "Không rõ tác giả",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": "",
+      "caption": "Cầu Thê Húc và đảo Ngọc trên bưu thiếp đầu thế kỷ XX."
+    },
+    "sources": [
+      {
+        "label": "Cục Di sản văn hóa · Hồ Hoàn Kiếm và đền Ngọc Sơn",
+        "url": "https://dsvh.gov.vn/di-tich-lich-su-va-danh-lam-thang-canh-ho-hoan-kiem-va-den-ngoc-son-2978"
+      }
+    ],
+    "location": {
+      "kind": "Di tích tại chỗ",
+      "note": "Ghim đặt tại ngôi đền trên đảo Ngọc.",
+      "source": "https://en.wikipedia.org/wiki/Temple_of_the_Jade_Mountain",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "hoa-lo",
+    "place": "Nhà tù Hỏa Lò",
+    "historicPlace": "Nhà tù Hỏa Lò thời Pháp thuộc",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.8461,
+      21.0257
+    ],
+    "event": "Cuộc vượt ngục đêm Giáng sinh",
+    "date": "24–25.12.1951",
+    "category": "Lịch sử xã hội",
+    "people": [],
+    "aliases": [
+      "nhà lao",
+      "Hanoi Hilton"
+    ],
+    "summary": "Đêm Giáng sinh năm 1951, một nhóm tử tù tổ chức vượt khỏi Nhà tù Hỏa Lò.",
+    "context": "Trong khu giam giữ do chính quyền thuộc địa lập từ cuối thế kỷ XIX, cuộc vượt ngục trở thành một phần ký ức của những người từng bị giam tại đây. Ban quản lý di tích kể lại sự kiện qua tư liệu về các tù nhân.",
+    "today": "Phần nhà tù còn lại là nơi trưng bày về đời sống người bị giam và lịch sử của công trình.",
+    "photo": {
+      "file": "hoa-lo-now.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hoa_Lo_Prison_Museum,_Hanoi_(2)_(24624166618).jpg",
+      "author": "Richard Mortel",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "caption": "Khu di tích Nhà tù Hỏa Lò"
+    },
+    "archive": {
+      "file": "hoa-lo.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:HanoiHilton.jpg",
+      "author": "Không quân Hoa Kỳ",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": "",
+      "caption": "Ảnh chụp từ trên không của Hỏa Lò năm 1970, thuộc giai đoạn sau cuộc vượt ngục năm 1951."
+    },
+    "sources": [
+      {
+        "label": "Di tích Nhà tù Hỏa Lò · Cuộc vượt ngục năm 1951",
+        "url": "https://hoalo.vn/Articles/12/23540/tu-tu-vuot-nguc-hoa-lo-%C4%91em-noel-nam-1951.html"
+      }
+    ],
+    "location": {
+      "kind": "Điểm đại diện",
+      "note": "Ghim đặt ở khu di tích hiện nay. Công trình cũ từng có phạm vi rộng hơn.",
+      "source": "https://en.wikipedia.org/wiki/H%E1%BB%8Fa_L%C3%B2_Prison",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "hang-ngang",
+    "place": "Nhà 48 Hàng Ngang",
+    "historicPlace": "Nhà của gia đình Trịnh Văn Bô và Hoàng Thị Minh Hồ",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.85044,
+      21.03433
+    ],
+    "event": "Soạn thảo Tuyên ngôn Độc lập",
+    "date": "Cuối tháng 8.1945",
+    "category": "Cách mạng",
+    "people": [
+      "Hồ Chí Minh",
+      "Trịnh Văn Bô",
+      "Hoàng Thị Minh Hồ"
+    ],
+    "aliases": [
+      "48 Hang Ngang",
+      "phố cổ"
+    ],
+    "summary": "Tại ngôi nhà này, Chủ tịch Hồ Chí Minh soạn thảo bản Tuyên ngôn Độc lập.",
+    "context": "Ngôi nhà của một gia đình buôn tơ lụa được chọn làm nơi ở và làm việc sau khi Hồ Chí Minh từ Việt Bắc về Hà Nội. Bản tuyên ngôn được công bố tại Ba Đình ngày 2.9.1945.",
+    "today": "Trong phố buôn bán sầm uất, ngôi nhà được gìn giữ như một di tích quốc gia.",
+    "photo": null,
+    "archive": {
+      "source": "https://sovhtt.hanoi.gov.vn/trung-bay-chuyen-de-mot-thoang-di-san-ra-mat-vao-ngay-1-7-tai-di-tich-nha-tu-hoa-lo/"
+    },
+    "sources": [
+      {
+        "label": "Bộ VHTTDL · Di tích Cách mạng tháng Tám và Quốc khánh",
+        "url": "https://bvhttdl.gov.vn/Pages/chi-tiet.aspx?url=%2Fha-noi-nhung-di-tich-in-dau-an-lich-su-su-kien-cach-mang-thang-tam-va-quoc-khanh-2-9-20230819174335444.htm"
+      }
+    ],
+    "location": {
+      "kind": "Di tích tại chỗ",
+      "note": "Ghim theo địa chỉ số 48, nơi soạn thảo văn bản.",
+      "source": "https://www.openstreetmap.org/node/445345255",
+      "label": "OpenStreetMap · Nhà 48 Hàng Ngang"
+    }
+  },
+  {
+    "id": "bac-bo-phu",
+    "place": "Bắc Bộ phủ",
+    "historicPlace": "Phủ Khâm sai Bắc Kỳ",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.8553,
+      21.0266
+    ],
+    "event": "Tiếp quản Phủ Khâm sai",
+    "date": "19.8.1945",
+    "category": "Cách mạng",
+    "people": [],
+    "aliases": [
+      "nhà khách chính phủ",
+      "Ngô Quyền"
+    ],
+    "summary": "Ngày 19.8.1945, lực lượng cách mạng và quần chúng tiến vào Phủ Khâm sai Bắc Kỳ.",
+    "context": "Sau cuộc mít tinh trước Nhà hát Lớn, việc tiếp quản trụ sở này là một bước trong quá trình giành chính quyền tại Hà Nội. Tòa nhà về sau mang tên Bắc Bộ phủ.",
+    "today": "Tòa nhà ở số 12 Ngô Quyền hiện được sử dụng làm Nhà khách Chính phủ.",
+    "photo": {
+      "file": "bac-bo-phu.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hanoi,_Vietnam_(12036416576).jpg",
+      "author": "Clay Gilliland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "archive": {
+      "source": "https://hanoi.gov.vn/tin-tuc-su-kien-noi-bat/ha-noi-voi-cach-mang-thang-tam-nam-1945-lich-su-40002816235.htm"
+    },
+    "sources": [
+      {
+        "label": "Bộ Ngoại giao · Những địa chỉ gắn với Cách mạng tháng Tám",
+        "url": "https://vnembassy-wellington.mofa.gov.vn/km/tin-chi-tiet/chi-tiet/nhung-34-dia-chi-do-34-gan-voi-cach-mang-thang-tam-va-quoc-khanh-29-tai-ha-noi-63175-1401.html"
+      }
+    ],
+    "location": {
+      "kind": "Nơi diễn ra",
+      "note": "Ghim ở tòa nhà từng là Phủ Khâm sai, hiện là Nhà khách Chính phủ.",
+      "source": "https://en.wikipedia.org/wiki/Tonkin_Palace",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "nha-hat",
+    "place": "Nhà hát Lớn Hà Nội",
+    "historicPlace": "Nhà hát thành phố Hà Nội",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.857778,
+      21.024167
+    ],
+    "event": "Kỳ họp đầu tiên của Quốc hội khóa I",
+    "date": "2.3.1946",
+    "category": "Nhà nước",
+    "people": [
+      "Hồ Chí Minh"
+    ],
+    "aliases": [
+      "Opera House",
+      "Tràng Tiền"
+    ],
+    "summary": "Nhà hát Lớn là nơi Quốc hội khóa I họp kỳ đầu tiên vào ngày 2.3.1946.",
+    "context": "Sau cuộc Tổng tuyển cử tháng 1.1946, các đại biểu họp tại nhà hát ở phố Tràng Tiền. Một công trình biểu diễn của thành phố trở thành địa điểm của một mốc trong lịch sử Quốc hội.",
+    "today": "Nhà hát tiếp tục tổ chức biểu diễn, đồng thời lưu dấu một sự kiện chính trị của những năm đầu độc lập.",
+    "photo": {
+      "file": "nha-hat.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hanoi_Opera_House,_24_December_2016.jpg",
+      "author": "xiquinhosilva",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "archive": {
+      "file": "nha-hat-old.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hano%C3%AF_-_Rue_Paul_Bert.jpg",
+      "author": "Pierre Dieulefils",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": "",
+      "caption": "Nhà hát Lớn nhìn từ phố Paul Bert, nay là Tràng Tiền, đầu thế kỷ XX."
+    },
+    "sources": [
+      {
+        "label": "Hà Nội Go · Nhà hát Lớn Hà Nội",
+        "url": "https://hanoigo.hanoi.gov.vn/destination/nha-hat-lon-ha-noi"
+      }
+    ],
+    "location": {
+      "kind": "Nơi diễn ra",
+      "note": "Ghim đặt tại tòa nhà, nơi diễn ra kỳ họp.",
+      "source": "https://en.wikipedia.org/wiki/Hanoi_Opera_House",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "bao-tang",
+    "place": "Bảo tàng Lịch sử quốc gia",
+    "historicPlace": "Bảo tàng Louis Finot",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.85972,
+      21.02472
+    ],
+    "event": "Khánh thành Bảo tàng Louis Finot",
+    "date": "17.3.1932",
+    "category": "Kiến trúc",
+    "people": [
+      "Louis Finot",
+      "Georges Cœdès"
+    ],
+    "aliases": [
+      "Tràng Tiền",
+      "bảo tàng lịch sử"
+    ],
+    "summary": "Tòa bảo tàng mang tên Louis Finot được khánh thành năm 1932.",
+    "context": "Đây là công trình của Trường Viễn Đông Bác cổ. Các cuộc trưng bày chuyên đề sau khi khánh thành từng dành chỗ cho khảo cổ và quá khứ của Hà Nội.",
+    "today": "Tòa nhà hiện thuộc Bảo tàng Lịch sử quốc gia. Hình khối và mái là những dấu hiệu nhận biết phong cách kiến trúc Đông Dương của công trình.",
+    "photo": {
+      "file": "bao-tang.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Vietnam_National_Museum_of_History,_Hanoi,_Vietnam.jpg",
+      "author": "Alistair Morrenger",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": ""
+    },
+    "archive": {
+      "source": "https://baotanglichsu.vn/DataFiles/2023/02/News/Ti%E1%BA%BFng%20Vi%E1%BB%87t/1.2.2023/Thong%20bao%20KH%20so%202%20nam%202023/003.pdf#page=4"
+    },
+    "sources": [
+      {
+        "label": "Bảo tàng Lịch sử quốc gia · Công trình Louis Finot",
+        "url": "https://baotanglichsu.vn/VI/Articles/3096/76791/bao-tang-lich-su-quoc-gia-cung-la-di-san-giua-doi-song-djuong-djai.html"
+      }
+    ],
+    "location": {
+      "kind": "Di tích tại chỗ",
+      "note": "Ghim đặt tại tòa nhà số 1 Tràng Tiền, cơ sở kế thừa Bảo tàng Louis Finot.",
+      "source": "https://en.wikipedia.org/wiki/Vietnam_National_Museum_of_History",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "o-quan",
+    "place": "Ô Quan Chưởng",
+    "historicPlace": "Cửa ô Đông Hà",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.85221,
+      21.03733
+    ],
+    "event": "Dấu tích của cửa ô Đông Hà",
+    "date": "Thế kỷ XVIII–XIX",
+    "category": "Kiến trúc",
+    "people": [],
+    "aliases": [
+      "Hàng Chiếu",
+      "cửa ô",
+      "Đông Hà môn"
+    ],
+    "summary": "Ô Quan Chưởng còn giữ dáng dấp của một cửa ra vào qua tuyến lũy đất bao quanh Thăng Long.",
+    "context": "Cửa ô đứng trên đường từ phố ra bờ sông. Trong hồ sơ và tư liệu về các cửa ô Hà Nội, công trình này còn mang tên Đông Hà môn.",
+    "today": "Cổng gạch vẫn cắt ngang một tuyến đi bộ của phố cổ, cho thấy lối vào thành xưa đã trở thành một phần của phố ngày nay.",
+    "photo": {
+      "file": "o-quan.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hanoi,_Vietnam_(12036443176).jpg",
+      "author": "Clay Gilliland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "archive": {
+      "source": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong"
+    },
+    "sources": [
+      {
+        "label": "Trung tâm Bảo tồn Di sản Thăng Long · Ô Quan Chưởng",
+        "url": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong"
+      }
+    ],
+    "location": {
+      "kind": "Di tích tại chỗ",
+      "note": "Ghim tại vị trí cổng, đối chiếu bản đồ OpenStreetMap.",
+      "source": "https://cityguide.vn/vn/hanoi/dia-diem/o-quan-chuong",
+      "label": "CityGuide · Tọa độ từ OpenStreetMap"
+    }
+  },
+  {
+    "id": "ba-dinh",
+    "place": "Quảng trường Ba Đình",
+    "historicPlace": "Quảng trường Ba Đình năm 1945",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.835833,
+      21.036667
+    ],
+    "event": "Công bố Tuyên ngôn Độc lập",
+    "date": "2.9.1945",
+    "category": "Cách mạng",
+    "people": [
+      "Hồ Chí Minh"
+    ],
+    "aliases": [
+      "quốc khánh",
+      "Lăng Bác"
+    ],
+    "summary": "Ngày 2.9.1945, Hồ Chí Minh đọc Tuyên ngôn Độc lập trước nhân dân tại Quảng trường Ba Đình.",
+    "context": "Nghi lễ công bố sự ra đời của nước Việt Nam Dân chủ Cộng hòa, sau những chuyển biến chính trị của tháng Tám năm 1945.",
+    "today": "Quảng trường hiện nay vẫn là địa điểm tổ chức các nghi lễ quốc gia. Không gian đã thay đổi kể từ buổi lễ năm 1945.",
+    "photo": {
+      "file": "ba-dinh.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:L%C4%83ng_Ch%E1%BB%A7_t%E1%BB%8Bch_H%E1%BB%93_Ch%C3%AD_Minh,_H%C3%A0_N%E1%BB%99i.jpeg",
+      "author": "Linhcandng",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "archive": {
+      "file": "ba-dinh-old.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:To%C3%A0n_c%E1%BA%A3nh_l%E1%BB%85_%C4%91%C3%A0i_t%E1%BA%A1i_Qu%E1%BA%A3ng_tr%C6%B0%E1%BB%9Dng_Ba_%C4%90%C3%ACnh_-_H%C3%A0_N%E1%BB%99i,_ng%C3%A0y_02-09-1945.jpg",
+      "author": "Chính phủ Việt Nam · tư liệu lưu trữ",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": "",
+      "caption": "Lễ đài tại Quảng trường Ba Đình ngày 2.9.1945."
+    },
+    "sources": [
+      {
+        "label": "Bộ Ngoại giao · Những địa chỉ gắn với Quốc khánh",
+        "url": "https://vnembassy-wellington.mofa.gov.vn/km/tin-chi-tiet/chi-tiet/nhung-34-dia-chi-do-34-gan-voi-cach-mang-thang-tam-va-quoc-khanh-29-tai-ha-noi-63175-1401.html"
+      }
+    ],
+    "location": {
+      "kind": "Điểm đại diện",
+      "note": "Ghim chỉ quảng trường hiện nay. Vị trí lễ đài năm 1945 chưa được xác định ở độ chính xác của bản đồ này.",
+      "source": "https://en.wikipedia.org/wiki/Ba_%C4%90%C3%ACnh_Square",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "cot-co",
+    "place": "Cột cờ Hà Nội",
+    "historicPlace": "Kỳ đài Thăng Long",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.839722,
+      21.0325
+    ],
+    "event": "Xây dựng Kỳ đài",
+    "date": "1812",
+    "category": "Kiến trúc",
+    "people": [
+      "Gia Long"
+    ],
+    "aliases": [
+      "kỳ đài",
+      "Điện Biên Phủ"
+    ],
+    "summary": "Kỳ đài được xây dựng năm 1812 dưới triều Nguyễn.",
+    "context": "Công trình có ba tầng đế và thân tháp hình bát giác. Kỳ đài đánh dấu trục phía nam của thành Hà Nội thời Nguyễn.",
+    "today": "Tháp gạch vẫn hiện diện trên đường Điện Biên Phủ, giúp nhận ra một dấu tích của thành cũ giữa các tuyến phố hiện đại.",
+    "photo": {
+      "file": "cot-co.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_tower,_Hanoi.jpg",
+      "author": "Chinasaur",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "archive": {
+      "file": "cot-co-old.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hano%C3%AF_-_Tour_de_l%27ancienne_citadelle.jpg",
+      "author": "Pierre Dieulefils",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": "",
+      "caption": "Cột cờ Hà Nội trên bưu thiếp đầu thế kỷ XX."
+    },
+    "sources": [
+      {
+        "label": "NSSC Hà Nội · Cột cờ Hà Nội",
+        "url": "https://hanoi.nssc.gov.vn/cot-co-ha-noi/"
+      }
+    ],
+    "location": {
+      "kind": "Di tích tại chỗ",
+      "note": "Ghim đặt tại Kỳ đài còn tồn tại.",
+      "source": "https://en.wikipedia.org/wiki/Flag_Tower_of_Hanoi",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "van-mieu",
+    "place": "Văn Miếu – Quốc Tử Giám",
+    "historicPlace": "Văn Miếu thời Lý",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.835556,
+      21.028611
+    ],
+    "event": "Dựng Văn Miếu",
+    "date": "1070",
+    "category": "Giáo dục",
+    "people": [
+      "Lý Thánh Tông"
+    ],
+    "aliases": [
+      "Van Mieu",
+      "Quốc Tử Giám",
+      "bia tiến sĩ"
+    ],
+    "summary": "Lý Thánh Tông cho dựng Văn Miếu năm 1070.",
+    "context": "Nơi đây ban đầu gắn với việc thờ Khổng Tử và học tập của hoàng thái tử. Trải qua các triều đại, quần thể gắn với giáo dục Nho học và việc tôn vinh người đỗ đạt.",
+    "today": "Các bia tiến sĩ còn lại thuộc nhiều thế kỷ sau, giúp người xem hình dung cách triều đình ghi danh những người đỗ đại khoa.",
+    "photo": {
+      "file": "van-mieu.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hanoi_Temple_of_Literature_(cropped).jpg",
+      "author": "Chuoibk",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "archive": {
+      "file": "van-mieu-old.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hano%C3%AF_-_Pagode_de_la_litt%C3%A9rature_-_Route_de_Sinh-Thu.jpg",
+      "author": "Pierre Dieulefils",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": "",
+      "caption": "Mặt chính Văn Miếu trên bưu thiếp của Pierre Dieulefils."
+    },
+    "sources": [
+      {
+        "label": "Cục Di sản văn hóa · Văn Miếu – Quốc Tử Giám",
+        "url": "https://dsvh.gov.vn/di-tich-lich-su-va-kien-truc-nghe-thuat-van-mieu-quoc-tu-giam-2953"
+      }
+    ],
+    "location": {
+      "kind": "Điểm đại diện",
+      "note": "Ghim đặt trong khuôn viên di tích. Các kiến trúc còn lại thuộc nhiều thời kỳ.",
+      "source": "https://en.wikipedia.org/wiki/Temple_of_Literature%2C_Hanoi",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "hoang-thanh",
+    "place": "Hoàng thành Thăng Long",
+    "historicPlace": "Kinh đô Thăng Long thời Lý",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.837222,
+      21.039444
+    ],
+    "event": "Thăng Long trở thành kinh đô thời Lý",
+    "date": "1010",
+    "category": "Nhà nước",
+    "people": [
+      "Lý Công Uẩn"
+    ],
+    "aliases": [
+      "thành cổ",
+      "Đoan Môn",
+      "Lý Thái Tổ"
+    ],
+    "summary": "Năm 1010, Lý Công Uẩn dời đô từ Hoa Lư ra Đại La và đặt tên kinh đô là Thăng Long.",
+    "context": "Kinh thành thời Lý được xây dựng trên dấu tích một trung tâm thành lũy có từ trước. Khu trung tâm tiếp tục giữ vai trò chính trị trong nhiều thế kỷ.",
+    "today": "Khai quật tại 18 Hoàng Diệu cho phép đọc các lớp cư trú và xây dựng ngay dưới khu phố hiện tại.",
+    "photo": {
+      "file": "hoang-thanh.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Doan_Mon_Gate_1.jpg",
+      "author": "Christophe95",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "archive": {
+      "source": "https://trungbayonline.hoangthanhthanglong.vn/GpThuDo/Index"
+    },
+    "sources": [
+      {
+        "label": "UNESCO · Khu trung tâm Hoàng thành Thăng Long",
+        "url": "https://whc.unesco.org/en/list/1328/"
+      },
+      {
+        "label": "Trung tâm Bảo tồn Di sản Thăng Long · Dời đô năm 1010",
+        "url": "https://hoangthanhthanglong.vn/qua-trinh-tim-chon-kinh-do-muon-doi-cua-dat-nuoc/"
+      }
+    ],
+    "location": {
+      "kind": "Điểm đại diện",
+      "note": "Ghim chỉ khu trung tâm di sản. Phạm vi kinh thành xưa rộng hơn và biến đổi theo thời kỳ.",
+      "source": "https://en.wikipedia.org/wiki/Imperial_Citadel_of_Th%C4%83ng_Long",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "mot-cot",
+    "place": "Chùa Một Cột",
+    "historicPlace": "Chùa Diên Hựu thời Lý",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.833622,
+      21.035831
+    ],
+    "event": "Khởi dựng chùa Diên Hựu",
+    "date": "1049",
+    "category": "Tín ngưỡng",
+    "people": [
+      "Lý Thái Tông"
+    ],
+    "aliases": [
+      "Liên Hoa Đài",
+      "chùa Diên Hựu"
+    ],
+    "summary": "Truyền thống sử liệu ghi chùa Diên Hựu được dựng năm 1049 dưới thời Lý Thái Tông.",
+    "context": "Kiến trúc dạng đài sen trên một cột đá là hình ảnh quen thuộc gắn với chùa. Khu chùa đã qua nhiều lần tu sửa, trong đó có lần mở rộng thời Lý.",
+    "today": "Liên Hoa Đài hiện nay giúp hình dung một ý tưởng kiến trúc đặc sắc. Công trình đã được dựng lại trong thế kỷ XX.",
+    "photo": {
+      "file": "mot-cot.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hanoi,_Vietnam_(12041825854).jpg",
+      "author": "Clay Gilliland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "archive": {
+      "file": "mot-cot-old.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hano%C3%AF_-_La_Pagode_d%27une_Colonne.jpg",
+      "author": "Scan by Cartacaro.fr.",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": "",
+      "caption": "Chùa Một Cột trên bưu thiếp thời Pháp thuộc."
+    },
+    "sources": [
+      {
+        "label": "Cục Du lịch Quốc gia · Chùa Một Cột",
+        "url": "https://csdl.vietnamtourism.gov.vn/dest/?item=54"
+      }
+    ],
+    "location": {
+      "kind": "Công trình dựng lại",
+      "note": "Ghim tại Liên Hoa Đài hiện nay, trong khu chùa Diên Hựu.",
+      "source": "https://en.wikipedia.org/wiki/One_Pillar_Pagoda",
+      "label": "Wikipedia · Tọa độ địa danh"
+    },
+    "compare": true
+  },
+  {
+    "id": "long-bien",
+    "place": "Cầu Long Biên",
+    "historicPlace": "Cầu Paul Doumer",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.858889,
+      21.043333
+    ],
+    "event": "Khánh thành cầu Long Biên",
+    "date": "1902",
+    "category": "Giao thông",
+    "people": [
+      "Paul Doumer"
+    ],
+    "aliases": [
+      "sông Hồng",
+      "cầu Doumer"
+    ],
+    "summary": "Cây cầu thép qua sông Hồng được khánh thành năm 1902.",
+    "context": "Tuyến cầu và đường sắt kết nối Hà Nội với Hải Phòng và các tuyến phía Bắc. Cấu trúc nhịp thép cùng đường ray giữa cầu phản ánh vai trò của đường sắt trong thiết kế.",
+    "today": "Những nhịp thép và phần đường ray còn nhìn thấy khi qua cầu. Nhiều nhịp đã thay đổi qua thời gian và chiến tranh.",
+    "photo": {
+      "file": "long-bien.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Long_Bi%C3%AAn_Bridge_-_panoramio.jpg",
+      "author": "Phunghung",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "archive": {
+      "file": "long-bien-old.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hano%C3%AF_-_Le_Pont_Doumer.jpg",
+      "author": "Không rõ tác giả",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": "",
+      "caption": "Cầu Doumer trên bưu thiếp cũ, nay là cầu Long Biên."
+    },
+    "sources": [
+      {
+        "label": "Visit Hanoi · Lịch sử cầu Long Biên",
+        "url": "https://visithanoi.hanoi.gov.vn/hanoi-heritage/long-bien-bridge-witness-to-many-historical-milestones"
+      }
+    ],
+    "location": {
+      "kind": "Điểm đại diện",
+      "note": "Ghim nằm trên tuyến cầu, không xác định vị trí của nghi thức khánh thành.",
+      "source": "https://en.wikipedia.org/wiki/Long_Bi%C3%AAn_Bridge",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "quan-thanh",
+    "place": "Đền Quán Thánh",
+    "historicPlace": "Trấn Vũ quán",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.836508,
+      21.043113
+    ],
+    "event": "Đúc tượng Huyền Thiên Trấn Vũ",
+    "date": "Thời Lê Trung hưng",
+    "category": "Tín ngưỡng",
+    "people": [
+      "Lê Hy Tông"
+    ],
+    "aliases": [
+      "đền Trấn Vũ",
+      "hồ Tây"
+    ],
+    "summary": "Pho tượng đồng lớn ở đền gắn với nghệ thuật đúc đồng thời Lê Trung hưng.",
+    "context": "Văn khắc Hán Nôm là căn cứ để tìm hiểu niên đại tượng. Mốc 1677 thường được nêu trong nghiên cứu, song nguồn tư liệu vẫn bàn về cách xác định năm đúc.",
+    "today": "Pho tượng trong đền còn cho thấy kỹ thuật của thợ đúc đồng và vị trí của tín ngưỡng Trấn Vũ trong đời sống Thăng Long.",
+    "photo": {
+      "file": "quan-thanh.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Quan_Thanh_Taoist_Temple,_Hanoi,_11th_century_and_later_(1)_(38441404416).jpg",
+      "author": "Richard Mortel",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "archive": {
+      "file": "quan-thanh-old.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hano%C3%AF_-_Pagode_du_Grand_Bouddha.jpg",
+      "author": "Không rõ tác giả",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": "",
+      "caption": "Đền Quán Thánh trên bưu thiếp cũ."
+    },
+    "sources": [
+      {
+        "label": "Tạp chí Di sản văn hóa · Nghiên cứu niên đại tượng Trấn Vũ",
+        "url": "https://dsvh.gov.vn/Upload/files/5010_gop%20ban%20nien%20dai.pdf#page=1"
+      }
+    ],
+    "location": {
+      "kind": "Di tích tại chỗ",
+      "note": "Ghim tại đền đang lưu giữ tượng, không suy đoán địa điểm xưởng đúc.",
+      "source": "https://en.wikipedia.org/wiki/Qu%C3%A1n_Th%C3%A1nh_Temple",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "dong-da",
+    "place": "Gò Đống Đa",
+    "historicPlace": "Đồn Khương Thượng và vùng lân cận",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.82443,
+      21.01211
+    ],
+    "event": "Chiến thắng Ngọc Hồi – Đống Đa",
+    "date": "Xuân Kỷ Dậu 1789",
+    "category": "Lịch sử quân sự",
+    "people": [
+      "Quang Trung"
+    ],
+    "aliases": [
+      "Tây Sơn",
+      "Khương Thượng",
+      "Công viên Văn hóa Đống Đa"
+    ],
+    "summary": "Khu vực gắn với chiến thắng của quân Tây Sơn trước quân Thanh vào đầu xuân Kỷ Dậu.",
+    "context": "Khương Thượng là một địa điểm trong chuỗi giao tranh đã dẫn tới việc quân Tây Sơn vào Thăng Long. Di tích Gò Đống Đa lưu giữ ký ức về chiến thắng ấy.",
+    "today": "Công viên văn hóa, tượng đài và lễ hội mồng 5 tháng Giêng duy trì việc tưởng niệm trong khu vực.",
+    "photo": {
+      "file": "dong-da.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Go_Dong_Da.JPG",
+      "author": "Bình Giang",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": ""
+    },
+    "archive": {
+      "source": "https://dt.gov.vn/data/go-dong-da"
+    },
+    "sources": [
+      {
+        "label": "Cục Di sản văn hóa · Gò Đống Đa",
+        "url": "https://dsvh.gov.vn/go-dong-da-3285"
+      }
+    ],
+    "location": {
+      "kind": "Điểm tưởng niệm",
+      "note": "Ghim đặt ở Công viên Văn hóa Đống Đa, không xác định ranh giới hay vị trí chính xác của trận đánh.",
+      "source": "https://www.mypacer.com/parks/148624/go-dong-da-hanoi",
+      "label": "Pacer · Công viên Gò Đống Đa"
+    }
+  },
+  {
+    "id": "tran-quoc",
+    "place": "Chùa Trấn Quốc",
+    "historicPlace": "Chùa bên bờ sông Cái, sau dời đến đảo hồ Tây",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.836667,
+      21.047778
+    ],
+    "event": "Dời chùa ra đảo hồ Tây",
+    "date": "Đầu thế kỷ XVII",
+    "category": "Tín ngưỡng",
+    "people": [],
+    "aliases": [
+      "Khai Quốc",
+      "Hồ Tây",
+      "Thanh Niên"
+    ],
+    "summary": "Ngôi chùa được chuyển từ bờ sông ra vị trí hiện nay trên hồ Tây.",
+    "context": "Theo nghiên cứu của Tạp chí Di sản văn hóa, hiện tượng sạt lở bờ sông dẫn tới việc chuyển chùa trong giai đoạn đầu thế kỷ XVII.",
+    "today": "Chùa hiện nối với đường Thanh Niên. Mặt nước quanh chùa giúp hình dung địa thế của nơi di dời.",
+    "photo": {
+      "file": "tran-quoc.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tran_Quoc_Pagoda,_Hanoi,_Vietnam.jpg",
+      "author": "RB Photo",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "archive": {
+      "file": "tran-quoc-old.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:C%E1%BB%95ng_v%C3%A0o_ch%C3%B9a_Tr%E1%BA%A5n_Qu%E1%BB%91c_cu%E1%BB%91i_th%E1%BA%BF_k%E1%BB%B7_19,_%C4%91%E1%BA%A7u_th%E1%BA%BF_k%E1%BB%B7_20.jpg",
+      "author": "Trung tâm Lưu trữ quốc gia I · TS. Đào Thị Diến giới thiệu",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": "",
+      "caption": "Cổng chùa Trấn Quốc khoảng cuối thế kỷ XIX hoặc đầu thế kỷ XX."
+    },
+    "sources": [
+      {
+        "label": "Tạp chí Di sản văn hóa · Di tích Thăng Long – Hà Nội",
+        "url": "https://dsvh.gov.vn/Upload/files/Tap%20chi%20DSVH/So%203/0320_Ve%20gia%20tri%20van%20hoa%20vat%20the%20Thang%20Long%20Ha%20Noi%20va%20van%20de%20tu%20bo.pdf#page=3"
+      }
+    ],
+    "location": {
+      "kind": "Di tích tại chỗ",
+      "note": "Ghim chỉ vị trí sau khi dời chùa, không chỉ vị trí gốc bên sông.",
+      "source": "https://en.wikipedia.org/wiki/Tr%E1%BA%A5n_Qu%E1%BB%91c_Pagoda",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "co-loa",
+    "place": "Khu di tích Cổ Loa",
+    "historicPlace": "Kinh đô Âu Lạc",
+    "city": "Hà Nội",
+    "coordinates": [
+      105.873206,
+      21.113408
+    ],
+    "event": "Cổ Loa trở thành trung tâm Âu Lạc",
+    "date": "Khoảng thế kỷ III TCN",
+    "category": "Nhà nước",
+    "people": [
+      "An Dương Vương"
+    ],
+    "aliases": [
+      "Đông Anh",
+      "thành ốc",
+      "Loa thành"
+    ],
+    "summary": "Cổ Loa gắn với nhà nước Âu Lạc và An Dương Vương.",
+    "context": "Các tuyến lũy đất cùng di tích khảo cổ cho thấy quy mô của khu thành. Niên đại cụ thể của từng lớp xây dựng vẫn là vấn đề nghiên cứu.",
+    "today": "Người tới Cổ Loa có thể thấy các đoạn lũy và khu đền thờ, đồng thời tìm hiểu hiện vật khai quật trong vùng.",
+    "photo": {
+      "file": "media/den-thuong.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Den_tho_An_Duong_Vuong_tai_Co_Loa.JPG",
+      "author": "VuThiAnh",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "Đền Thượng trong Khu di tích Cổ Loa"
+    },
+    "archive": {
+      "file": "co-loa-object.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Co_Loa_drums.JPG",
+      "author": "Daaé",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": "",
+      "caption": "Trống đồng Cổ Loa trưng bày tại Bảo tàng Hà Nội."
+    },
+    "sources": [
+      {
+        "label": "Cục Di sản văn hóa · Di tích Cổ Loa",
+        "url": "https://dsvh.gov.vn/di-tich-lich-su-kien-truc-nghe-thuat-va-khao-co-co-loa-2958"
+      }
+    ],
+    "location": {
+      "kind": "Điểm đại diện",
+      "note": "Ghim chỉ khu trung tâm của quần thể, có nhiều tuyến thành và di chỉ phân bố xung quanh.",
+      "source": "https://en.wikipedia.org/wiki/C%E1%BB%95_Loa_Citadel",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "hue",
+    "place": "Hoàng thành Huế",
+    "historicPlace": "Kinh đô triều Nguyễn",
+    "city": "Huế",
+    "coordinates": [
+      107.57778,
+      16.46972
+    ],
+    "event": "Huế trở thành kinh đô triều Nguyễn",
+    "date": "1802",
+    "category": "Nhà nước",
+    "people": [
+      "Gia Long"
+    ],
+    "aliases": [
+      "Đại Nội",
+      "Ngọ Môn",
+      "Phú Xuân"
+    ],
+    "summary": "Năm 1802, Huế trở thành kinh đô của triều Nguyễn.",
+    "context": "Quy hoạch kinh đô gồm các vòng thành, cung điện và không gian nghi lễ, gắn với cảnh quan sông Hương. Hoàng thành là một phần của quần thể di tích rộng hơn.",
+    "today": "Ngọ Môn và nhiều hạng mục còn lại cho thấy cách tiếp cận khu vực nghi lễ trung tâm của kinh đô.",
+    "photo": {
+      "file": "hue.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hu%E1%BA%BF_(2024)_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_(Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF)_-_img_02.jpg",
+      "author": "Chainwit.",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "archive": {
+      "file": "hue-old.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Ng%E1%BB%8D_M%C3%B4n_during_the_French_protectorate_period_-_Hinhanhlichsu.org_17.png",
+      "author": "Không rõ tác giả",
+      "license": "Phạm vi công cộng",
+      "licenseUrl": "",
+      "caption": "Ngọ Môn trong thời kỳ Pháp thuộc, ảnh công bố trước năm 1926."
+    },
+    "sources": [
+      {
+        "label": "UNESCO · Quần thể di tích Cố đô Huế",
+        "url": "https://whc.unesco.org/en/list/678/"
+      }
+    ],
+    "location": {
+      "kind": "Điểm đại diện",
+      "note": "Ghim ở khu Hoàng thành, không bao quát toàn bộ kinh đô hay quần thể Huế.",
+      "source": "https://en.wikipedia.org/wiki/Imperial_City_of_Hu%E1%BA%BF",
+      "label": "Wikipedia · Tọa độ địa danh"
+    }
+  },
+  {
+    "id": "hoi-an",
+    "place": "Phố cổ Hội An",
+    "historicPlace": "Thương cảng Hội An",
+    "city": "Đà Nẵng",
+    "coordinates": [
+      108.333333,
+      15.883333
+    ],
+    "event": "Hội An phát triển thành thương cảng",
+    "date": "Thế kỷ XV–XIX",
+    "category": "Giao thương",
+    "people": [],
+    "aliases": [
+      "hoài phố",
+      "Faifo",
+      "Thu Bồn"
+    ],
+    "summary": "Hội An từng là một thương cảng hoạt động trên mạng lưới giao thương khu vực và quốc tế.",
+    "context": "Các cộng đồng thương nhân Việt Nam, Trung Hoa, Nhật Bản và những tiếp xúc xa hơn để lại dấu ấn trên quy hoạch và công trình phố cảng.",
+    "today": "Nhà phố, hội quán và những tuyến đường sát sông còn giúp hình dung sinh hoạt của một đô thị giao thương.",
+    "photo": {
+      "file": "hoi-an.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:PhoCoHoiAn.jpg",
+      "author": "Crazy3108",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "archive": {
+      "source": "https://whc.unesco.org/en/list/948/gallery/"
+    },
+    "sources": [
+      {
+        "label": "UNESCO · Đô thị cổ Hội An",
+        "url": "https://whc.unesco.org/en/list/948/"
+      }
+    ],
+    "location": {
+      "kind": "Điểm đại diện",
+      "note": "Dùng tọa độ danh mục UNESCO cho khu phố cổ; thương cảng lịch sử trải rộng hơn một ghim.",
+      "source": "https://whc.unesco.org/en/list/948/maps/",
+      "label": "UNESCO · Tọa độ phố cổ Hội An"
+    }
+  },
+  {
+    "id": "my-son",
+    "place": "Thánh địa Mỹ Sơn",
+    "historicPlace": "Khu đền tháp của Champa",
+    "city": "Đà Nẵng",
+    "coordinates": [
+      108.109169,
+      15.773843
+    ],
+    "event": "Hình thành trung tâm đền tháp Mỹ Sơn",
+    "date": "Thế kỷ IV–XIII",
+    "category": "Tín ngưỡng",
+    "people": [],
+    "aliases": [
+      "Chăm Pa",
+      "Champa",
+      "đền tháp"
+    ],
+    "summary": "Qua nhiều thế kỷ, các vương triều Champa xây dựng đền tháp ở thung lũng Mỹ Sơn.",
+    "context": "Những nhóm tháp gắn với tín ngưỡng Ấn Độ giáo. Các dấu tích cho thấy sự biến đổi của kiến trúc và nghệ thuật trong nhiều thế kỷ.",
+    "today": "Các cụm tháp gạch vẫn hiện diện trong thung lũng. Những phần còn lại cho phép quan sát kết cấu và họa tiết của kiến trúc Chăm.",
+    "photo": {
+      "file": "my-son.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Temple_of_My_Son.jpg",
+      "author": "Supanut Arunoprayote",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "archive": {
+      "source": "https://whc.unesco.org/en/list/949/gallery/"
+    },
+    "sources": [
+      {
+        "label": "UNESCO · Thánh địa Mỹ Sơn",
+        "url": "https://whc.unesco.org/en/list/949/"
+      }
+    ],
+    "location": {
+      "kind": "Điểm đại diện",
+      "note": "Dùng tọa độ danh mục UNESCO cho cả quần thể, không trỏ riêng đến một nhóm tháp.",
+      "source": "https://whc.unesco.org/en/list/949/maps/",
+      "label": "UNESCO · Tọa độ thánh địa Mỹ Sơn"
+    }
+  }
+]

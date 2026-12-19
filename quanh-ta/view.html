@@ -1,0 +1,87 @@
+    <a class="skip" href="#workspace">Đến nội dung khám phá</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Trang chủ Sử Quán">
+        <span class="brand-icon" data-icon="compass"></span><span>Sử Quán</span>
+      </a>
+      <form class="search" role="search" id="search-form">
+        <span data-icon="search"></span>
+        <input id="query" name="q" type="search" placeholder="Tìm địa danh, sự kiện hoặc tên đường…" aria-label="Tìm trên bản đồ" autocomplete="off" />
+        <kbd>/</kbd>
+      </form>
+      <div class="map-header-actions">
+        <details class="map-nav">
+          <summary aria-label="Mở điều hướng"><span data-icon="list"></span><span>Menu</span></summary>
+          <nav aria-label="Điều hướng Sử Quán">
+            <a href="/">Trang chủ</a><a href="/xua-va-nay">Xưa và nay</a><a href="/nhan-vat">Nhân vật</a>
+            <a href="/chuyen-lich-su">Chuyện lịch sử</a><a href="/tim-kiem">Tìm kiếm</a>
+          </nav>
+        </details>
+        <button class="about quiet" id="about" type="button" aria-label="Về bản đồ"><span data-icon="info"></span><span>Về bản đồ</span></button>
+      </div>
+    </header>
+    <main class="workspace" id="workspace" tabindex="-1">
+      <section class="map-area" aria-label="Bản đồ địa danh lịch sử">
+        <div id="map" aria-busy="true"></div>
+        <div id="map-loading" class="map-loading">
+          <span id="map-loading-label" role="status">Đang mở bản đồ…</span>
+          <progress id="map-progress" aria-labelledby="map-loading-label" max="2" value="0"></progress>
+        </div>
+        <button type="button" class="reopen" id="reopen" hidden><span data-icon="list"></span> Mở danh sách</button>
+        <div class="map-alert" id="map-alert" hidden><span id="map-message" role="status"></span><button id="reload-map" type="button">Thử lại</button></div>
+        <div class="pick-hint" id="pick-hint" hidden>Chạm vào bản đồ để chọn tâm khám phá <button type="button" id="cancel-pick">Hủy</button></div>
+        <div class="map-tools" aria-label="Điều khiển bản đồ">
+          <button type="button" id="map-locate" title="Định vị của tôi" aria-label="Định vị của tôi" data-icon="locate-fixed"></button>
+          <div class="zoom">
+            <button type="button" id="zoom-in" title="Phóng to" aria-label="Phóng to" data-icon="plus"></button>
+            <button type="button" id="zoom-out" title="Thu nhỏ" aria-label="Thu nhỏ" data-icon="minus"></button>
+          </div>
+        </div>
+        <div class="legend" aria-label="Chú giải bản đồ">
+          <b id="legend-places"><i></i> Địa danh</b>
+          <b id="legend-events"><i></i> Sự kiện</b>
+          <b id="legend-streets"><i></i> Tên đường</b>
+          <b id="legend-center"><i></i> Tâm khám phá</b>
+          <b id="legend-location" hidden><i></i> Vị trí của bạn</b>
+        </div>
+        <div id="street-fallback" class="street-fallback" hidden></div>
+      </section>
+      <aside class="sheet" aria-label="Khám phá địa điểm">
+        <button type="button" id="sheet-grip" aria-label="Mở rộng danh sách" class="sheet-grip"><span></span></button>
+        <section class="browse" id="browse">
+          <div class="intro">
+            <div class="intro-line">
+              <span><span data-icon="map-pin"></span> <span id="area-label">Hà Nội</span></span>
+              <button type="button" class="collapse quiet" id="collapse" title="Thu gọn danh sách" aria-label="Thu gọn danh sách" data-icon="panel-left-close"></button>
+            </div>
+            <h1 id="map-heading">Lịch sử ngay<br /> quanh bạn<span>.</span></h1>
+            <p id="map-intro">Khám phá câu chuyện ở những nơi bạn đi qua mỗi ngày.</p>
+            <button type="button" class="locate primary" id="locate"><span data-icon="locate-fixed"></span> <span id="locate-label">Khám phá lịch sử quanh tôi</span></button>
+          </div>
+          <div class="filters">
+            <div class="scope"><span data-icon="navigation"></span><span id="origin-label">Từ Hồ Hoàn Kiếm</span><button type="button" id="change-origin" class="text-button" aria-controls="choices" aria-expanded="false">Đổi điểm</button></div>
+            <div class="choices" id="choices" hidden role="group" aria-label="Chọn tỉnh hoặc thành phố">
+              <span id="region-options"></span>
+              <button type="button" id="pick" class="quiet"><span data-icon="mouse-pointer-2"></span>Chọn trên bản đồ</button>
+            </div>
+            <div class="radius" id="radius" aria-label="Bán kính khám phá"></div>
+            <fieldset class="map-layers" id="layers"><legend class="sr-only">Lớp bản đồ</legend>
+              <label><input type="checkbox" data-layer="places" checked> Địa danh</label>
+              <label><input type="checkbox" data-layer="events"> Sự kiện</label>
+              <label><input type="checkbox" data-layer="streets"> Tên đường</label>
+            </fieldset>
+            <p id="location-status" class="location-status" role="status" hidden></p>
+          </div>
+          <div class="results-heading"><strong id="result-title" aria-live="polite"></strong><span id="result-caption">Đường chim bay</span></div>
+          <div class="results" id="results"></div>
+        </section>
+      </aside>
+    </main>
+    <dialog id="info-dialog" class="dialog">
+      <form method="dialog"><button type="submit" class="quiet" aria-label="Đóng" data-icon="x"></button></form>
+      <h2>Về bản đồ</h2>
+      <p>Mỗi ghim nối một câu chuyện lịch sử với một địa điểm hiện nay. Hồ sơ ghi rõ ghim chỉ địa điểm của sự kiện, điểm tưởng niệm hay điểm đại diện cho một khu vực.</p>
+      <p>Khoảng cách đến địa danh đo theo đường chim bay. Với tên đường, khoảng cách đo đến đoạn tuyến gần nhất. “Toàn tỉnh/thành phố” dùng địa phương gắn với từng bản ghi.</p>
+      <p><a href="/tim-kiem">Tìm kiếm toàn bộ Sử Quán</a> · <a href="/xua-va-nay">Xưa và nay</a> · <a href="/nhan-vat">Nhân vật</a> · <a href="/chuyen-lich-su">Chuyện lịch sử</a></p>
+      <p>Khi bạn yêu cầu định vị, trình duyệt chỉ lấy vị trí một lần. Tọa độ được xử lý trong phiên đang mở, không được gửi tới máy chủ của ứng dụng. Khi bản đồ di chuyển, nhà cung cấp bản đồ nhận các yêu cầu tải ô của vùng đang xem.</p>
+      <p>Bản đồ nền <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> sử dụng dữ liệu <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> và lược đồ OpenMapTiles.</p>
+    </dialog>

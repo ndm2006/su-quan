@@ -1,0 +1,509 @@
+{
+  "sources": {
+    "diTich": {
+      "title": "Di tích quốc gia đặc biệt Cổ Loa",
+      "org": "Sở Văn hóa và Thể thao Hà Nội",
+      "url": "https://sovhttdl.hanoi.gov.vn/di-tich-lich-su-kien-truc-nghe-thuat-va-khao-co-co-loa-duo%CC%A3c-cong-nha%CC%A3n-di-tich-quoc-gia-da%CC%A3c-bie%CC%A3t/"
+    },
+    "duLich": {
+      "title": "Thành Cổ Loa và đền thờ An Dương Vương",
+      "org": "Cục Du lịch Quốc gia Việt Nam",
+      "url": "https://vietnamtourism.vn/index.php/tourism/items/380/17"
+    },
+    "trong": {
+      "title": "Trống đồng Cổ Loa",
+      "org": "Khu di tích Cổ Loa",
+      "url": "https://thanhcoloa.vn/en/co-loa-bronze-drum"
+    },
+    "baoVat": {
+      "title": "Quyết định công nhận bảo vật quốc gia",
+      "org": "Chính phủ Việt Nam",
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/12/2382.signed.pdf"
+    },
+    "tuong": {
+      "title": "Tượng An Dương Vương",
+      "org": "Kho dữ liệu Văn hóa số Quốc gia",
+      "url": "https://dt.gov.vn/data/tuong-an-duong-vuong"
+    },
+    "tan": {
+      "title": "Trung Quốc từ 1000 TCN đến 1 SCN",
+      "org": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/pt/toah/ht/04/eac.html"
+    },
+    "toaDo": {
+      "title": "Đền An Dương Vương trên bản đồ",
+      "org": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/776438252"
+    },
+    "kienTruc": {
+      "title": "Cặp rồng đá thành bậc đền Thượng",
+      "org": "Cục Di sản văn hóa",
+      "url": "https://dsvh.gov.vn/cap-rong-da-thanh-bac-den-thuong-co-loa-thoi-le-trung-hung-thanh-pho-ha-noi-22167"
+    },
+    "unesco": {
+      "title": "Hồ sơ dự kiến: Quần thể thành cổ Cổ Loa",
+      "org": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/tentativelists/7056/"
+    }
+  },
+  "media": {
+    "dinh": {
+      "src": "/media/dinh-co-loa.jpg",
+      "alt": "Mái đình Ngự Triều Di Quy trong khu di tích Cổ Loa",
+      "credit": "ZiYouXunLu · CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Citadelle_de_C%E1%BB%95_Loa.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "den": {
+      "src": "/media/den-thuong.jpg",
+      "alt": "Đền thờ An Dương Vương tại Cổ Loa",
+      "credit": "VuThiAnh · CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Den_tho_An_Duong_Vuong_tai_Co_Loa.JPG",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "drum": {
+      "src": "/media/trong-dong.jpg",
+      "alt": "Trống đồng Cổ Loa trưng bày tại Bảo tàng Hà Nội",
+      "credit": "Daaé · Phạm vi công cộng",
+      "url": "https://commons.wikimedia.org/wiki/File:Co_Loa_drums.JPG"
+    },
+    "statue": {
+      "src": "/media/an-duong-vuong.jpg",
+      "alt": "Tượng tưởng niệm An Dương Vương tại Thành phố Hồ Chí Minh",
+      "credit": "Amore Mio · CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:AnDuongVuong.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  "entities": [
+    {
+      "id": "dinh-do-co-loa",
+      "type": "event",
+      "title": "Âu Lạc định đô ở Cổ Loa",
+      "date": "Thế kỷ III TCN",
+      "year": -250,
+      "era": "ancient",
+      "lane": "vn",
+      "media": "dinh",
+      "place": "thanh-co-loa",
+      "summary": "Từ dấu tích ba vòng thành đất, tìm hiểu kinh đô Âu Lạc và những lớp ký ức còn lại ở Cổ Loa.",
+      "sections": [
+        [
+          "Bối cảnh",
+          "Cổ Loa nằm phía bắc sông Hồng. Theo cách trình bày của Cục Du lịch Quốc gia, An Dương Vương chọn nơi đây làm kinh đô nước Âu Lạc vào thế kỷ III TCN."
+        ],
+        [
+          "Dấu tích của kinh đô",
+          "Ba vòng thành đất còn để lại dấu vết trong cảnh quan ngày nay. Các di chỉ và hiện vật tìm thấy quanh khu thành cho thấy Cổ Loa có lịch sử cư trú kéo dài qua nhiều giai đoạn."
+        ],
+        [
+          "Kết quả và ý nghĩa",
+          "Việc định đô gắn Cổ Loa với lịch sử hình thành nhà nước Âu Lạc. Khảo cổ học giúp nhận diện các lớp cư trú và kỹ nghệ, còn truyền thuyết cho thấy cách hậu thế ghi nhớ địa danh này. Năm cụ thể của việc định đô còn có cách tính khác nhau."
+        ]
+      ],
+      "sources": [
+        "diTich",
+        "duLich"
+      ]
+    },
+    {
+      "id": "phat-hien-trong",
+      "type": "event",
+      "title": "Phát hiện trống đồng Cổ Loa",
+      "date": "1982",
+      "year": 1982,
+      "era": "modern",
+      "lane": "vn",
+      "media": "drum",
+      "place": "ma-tre",
+      "summary": "Một phát hiện tại Mả Tre hé mở câu chuyện về nghề đúc đồng và đời sống Đông Sơn.",
+      "sections": [
+        [
+          "Bối cảnh",
+          "Mả Tre là một điểm khảo cổ trong quần thể di tích Cổ Loa."
+        ],
+        [
+          "Phát hiện tại Mả Tre",
+          "Năm 1982, một trống đồng Đông Sơn được tìm thấy tại Mả Tre. Bên trong trống có nhiều hiện vật bằng đồng, trong đó có lưỡi cày và các công cụ."
+        ],
+        [
+          "Kết quả và ý nghĩa",
+          "Tổ hợp hiện vật cho phép nghiên cứu nghề đúc đồng, nông cụ và sinh hoạt thời Đông Sơn. Trống đồng Cổ Loa cùng bộ sưu tập lưỡi cày đồng được công nhận bảo vật quốc gia năm 2015."
+        ]
+      ],
+      "sources": [
+        "trong",
+        "baoVat"
+      ]
+    },
+    {
+      "id": "nha-tan",
+      "type": "period",
+      "title": "Nhà Tần",
+      "date": "221–206 TCN",
+      "year": -221,
+      "era": "ancient",
+      "lane": "world",
+      "summary": "Năm 221 TCN mở đầu thời Tần thống nhất ở Trung Quốc.",
+      "sections": [
+        [
+          "Bối cảnh",
+          "Sau thời Chiến Quốc, nhà Tần thống nhất các nước chư hầu năm 221 TCN. Nhà Tần kết thúc năm 206 TCN."
+        ],
+        [
+          "Đối chiếu niên đại",
+          "Mốc nhà Tần xuất hiện trong cùng khung thế kỷ với Âu Lạc. Hai dòng thời gian dùng để so sánh niên đại."
+        ]
+      ],
+      "sources": [
+        "tan"
+      ]
+    },
+    {
+      "id": "tay-han",
+      "type": "period",
+      "title": "Tây Hán",
+      "date": "206 TCN – 9 SCN",
+      "year": -206,
+      "era": "ancient",
+      "lane": "world",
+      "summary": "Triều Tây Hán nối tiếp thời Tần trong niên biểu Trung Quốc.",
+      "sections": [
+        [
+          "Niên đại",
+          "Niên biểu của The Met đặt Tây Hán từ 206 TCN đến năm 9 SCN."
+        ]
+      ],
+      "sources": [
+        "tan"
+      ]
+    },
+    {
+      "id": "au-lac",
+      "type": "period",
+      "title": "Thời Âu Lạc",
+      "date": "Thế kỷ III TCN",
+      "media": "dinh",
+      "summary": "Nhà nước gắn với An Dương Vương và kinh đô Cổ Loa.",
+      "sections": [
+        [
+          "Kinh đô Âu Lạc",
+          "Việc định đô ở Cổ Loa gắn liền với An Dương Vương. Niên đại trong bản demo được trình bày ở cấp thế kỷ."
+        ]
+      ],
+      "sources": [
+        "duLich",
+        "diTich"
+      ]
+    },
+    {
+      "id": "an-duong-vuong",
+      "type": "person",
+      "title": "An Dương Vương",
+      "aliases": "Thục Phán",
+      "date": "Thế kỷ III TCN",
+      "media": "statue",
+      "summary": "Thục Phán, vị vua gắn với sự hình thành nhà nước Âu Lạc và kinh đô Cổ Loa.",
+      "sections": [
+        [
+          "Tiểu sử",
+          "An Dương Vương, còn gọi là Thục Phán, được ghi nhớ là người lập nước Âu Lạc. Các nguồn phổ biến xác định ông hoạt động vào thế kỷ III TCN. Năm sinh và năm mất có nhiều cách ghi."
+        ],
+        [
+          "Dấu ấn còn lại",
+          "Truyền thống thờ An Dương Vương tại đền Thượng tiếp nối ký ức về vị vua lập quốc. Tượng thờ bằng đồng tại đền có niên đại 1897 và được công nhận là bảo vật quốc gia."
+        ]
+      ],
+      "life": [
+        [
+          "Thế kỷ III TCN",
+          "Gắn với sự hình thành nước Âu Lạc và việc định đô ở Cổ Loa."
+        ],
+        [
+          "1897 · hậu thế",
+          "Đúc tượng thờ An Dương Vương tại đền Thượng."
+        ]
+      ],
+      "sources": [
+        "duLich",
+        "tuong"
+      ]
+    },
+    {
+      "id": "thanh-co-loa",
+      "type": "place",
+      "title": "Thành Cổ Loa",
+      "date": "Hà Nội",
+      "media": "dinh",
+      "coords": [
+        21.11254,
+        105.87154
+      ],
+      "precision": "verified",
+      "mapName": "Đền Thượng, khu di tích Cổ Loa, Hà Nội",
+      "summary": "Quần thể di tích lịch sử, kiến trúc và khảo cổ. Ghim bản đồ đặt tại đền Thượng, một điểm tham quan trong khu di tích.",
+      "sections": [
+        [
+          "Địa danh xưa và nay",
+          "Loa Thành là tên gắn với kinh đô Âu Lạc. Ngày nay, khu di tích Cổ Loa nằm ở phía bắc Hà Nội."
+        ],
+        [
+          "Vị trí trên bản đồ",
+          "Tọa độ dẫn đến đền Thượng theo OpenStreetMap. Phạm vi các vòng thành rộng hơn điểm ghim."
+        ]
+      ],
+      "sources": [
+        "diTich",
+        "toaDo",
+        "unesco"
+      ]
+    },
+    {
+      "id": "ma-tre",
+      "type": "place",
+      "title": "Mả Tre",
+      "date": "Khu di tích Cổ Loa, Hà Nội",
+      "coords": [
+        21.1082,
+        105.873
+      ],
+      "precision": "representative",
+      "mapName": "Vùng lân cận khu Thành Nội, Cổ Loa",
+      "summary": "Điểm khảo cổ gắn với phát hiện trống đồng năm 1982. Ghim biểu thị khu vực lân cận.",
+      "sections": [
+        [
+          "Ghi chú vị trí",
+          "Tư liệu của Khu di tích Cổ Loa mô tả vị trí tương đối của Mả Tre. Ghim trên bản đồ được đặt để minh họa khu vực và có độ chính xác đại diện."
+        ]
+      ],
+      "sources": [
+        "trong"
+      ]
+    },
+    {
+      "id": "den-thuong",
+      "type": "space",
+      "title": "Đền Thượng Cổ Loa",
+      "date": "Không gian 3D",
+      "media": "den",
+      "model": "temple",
+      "summary": "Quan sát mô hình diễn giải kiến trúc đền thờ An Dương Vương qua những điểm chú giải.",
+      "sections": [
+        [
+          "Không gian thờ tự",
+          "Đền Thượng nằm trong Thành Nội, là nơi thờ An Dương Vương. Các hạng mục kiến trúc và hiện vật tại đền phản ánh nhiều giai đoạn trùng tu."
+        ],
+        [
+          "Phạm vi mô hình",
+          "Mô hình hình học minh họa sân, bậc và hệ mái của một không gian thờ tự. Kích thước và chi tiết được giản lược để phục vụ bài học."
+        ]
+      ],
+      "hotspots": [
+        [
+          "Sân đền",
+          "Khoảng sân mở tạo lối tiếp cận không gian thờ tự."
+        ],
+        [
+          "Bậc đá",
+          "Đền Thượng lưu giữ cặp rồng đá thành bậc thời Lê Trung hưng."
+        ],
+        [
+          "Hệ mái",
+          "Mô hình dùng các mảng mái nhiều lớp để phân biệt phần hiên và thân đền."
+        ]
+      ],
+      "sources": [
+        "kienTruc",
+        "duLich"
+      ]
+    },
+    {
+      "id": "trong-dong-co-loa",
+      "type": "artifact",
+      "title": "Trống đồng Cổ Loa",
+      "date": "Văn hóa Đông Sơn",
+      "category": "Đồng",
+      "media": "drum",
+      "model": "drum",
+      "summary": "Trên mặt trống, ngôi sao 14 cánh nằm giữa các vành hoa văn đồng tâm.",
+      "sections": [
+        [
+          "Hồ sơ hiện vật",
+          "Trống được phát hiện năm 1982 tại Mả Tre và hiện lưu giữ tại Bảo tàng Hà Nội. Hiện vật thuộc văn hóa Đông Sơn."
+        ],
+        [
+          "Quan sát hoa văn",
+          "Mặt trống có ngôi sao 14 cánh và các dải trang trí. Tư liệu di tích mô tả hình người, nhà và cảnh sinh hoạt trên các vành."
+        ],
+        [
+          "Phạm vi mô hình",
+          "Mô hình diễn giải hình khối và các vành đồng tâm. Hoa văn chi tiết được giản lược."
+        ]
+      ],
+      "hotspots": [
+        [
+          "Mặt trống",
+          "Ngôi sao 14 cánh nằm ở trung tâm mặt trống."
+        ],
+        [
+          "Thân trống",
+          "Quan sát sự chuyển tiếp giữa vai loe và phần thân."
+        ],
+        [
+          "Chân trống",
+          "Phần chân xòe tạo chân đế cho hiện vật."
+        ]
+      ],
+      "sources": [
+        "trong",
+        "baoVat"
+      ]
+    },
+    {
+      "id": "doc-dau-tich",
+      "type": "lesson",
+      "title": "Đọc dấu tích Cổ Loa",
+      "date": "Khoảng 5 phút",
+      "media": "dinh",
+      "summary": "Tập phân biệt một dấu tích khảo cổ, lời kể truyền thống và mốc niên đại ước lượng.",
+      "sections": [
+        [
+          "Quan sát một di tích",
+          "Đền Thượng là một công trình thờ tự còn có thể quan sát. Việc Âu Lạc định đô ở Cổ Loa là một câu hỏi lịch sử cần đối chiếu nhiều loại nguồn."
+        ],
+        [
+          "Đọc một hiện vật",
+          "Trống được tìm thấy năm 1982. Năm phát hiện và niên đại chế tác trả lời hai câu hỏi khác nhau."
+        ],
+        [
+          "Đọc vị trí trên bản đồ",
+          "Ghim xác minh dẫn đến địa điểm hiện đại có tọa độ đối chiếu được. Ghim đại diện chỉ biểu thị vùng lân cận khi nguồn mô tả vị trí tương đối."
+        ]
+      ],
+      "sources": [
+        "duLich",
+        "trong",
+        "toaDo"
+      ]
+    }
+  ],
+  "relations": [
+    [
+      "dinh-do-co-loa",
+      "au-lac"
+    ],
+    [
+      "dinh-do-co-loa",
+      "an-duong-vuong"
+    ],
+    [
+      "dinh-do-co-loa",
+      "thanh-co-loa"
+    ],
+    [
+      "dinh-do-co-loa",
+      "den-thuong"
+    ],
+    [
+      "dinh-do-co-loa",
+      "phat-hien-trong"
+    ],
+    [
+      "phat-hien-trong",
+      "trong-dong-co-loa"
+    ],
+    [
+      "phat-hien-trong",
+      "ma-tre"
+    ],
+    [
+      "an-duong-vuong",
+      "den-thuong"
+    ],
+    [
+      "thanh-co-loa",
+      "den-thuong"
+    ],
+    [
+      "thanh-co-loa",
+      "ma-tre"
+    ],
+    [
+      "dinh-do-co-loa",
+      "nha-tan"
+    ],
+    [
+      "nha-tan",
+      "tay-han"
+    ],
+    [
+      "doc-dau-tich",
+      "dinh-do-co-loa"
+    ],
+    [
+      "doc-dau-tich",
+      "trong-dong-co-loa"
+    ],
+    [
+      "doc-dau-tich",
+      "ma-tre"
+    ]
+  ],
+  "quizzes": {
+    "doc-dau-tich": [
+      {
+        "prompt": "Âu Lạc định đô tại đâu theo bài học?",
+        "options": [
+          "Hoa Lư",
+          "Cổ Loa",
+          "Phú Xuân"
+        ],
+        "correct": 1,
+        "explain": "Cổ Loa là kinh đô gắn với Âu Lạc và An Dương Vương."
+      },
+      {
+        "prompt": "Mốc 1982 trong hồ sơ trống đồng chỉ điều gì?",
+        "options": [
+          "Năm đúc trống",
+          "Năm xếp hạng bảo vật",
+          "Năm phát hiện tại Mả Tre"
+        ],
+        "correct": 2,
+        "explain": "1982 là năm phát hiện. Trống được chế tác từ thời văn hóa Đông Sơn."
+      },
+      {
+        "prompt": "Bạn có thể kết luận gì từ ghim đại diện tại Mả Tre?",
+        "options": [
+          "Ghim cho biết khu vực lân cận",
+          "Ghim là tọa độ hố khai quật chính xác",
+          "Ghim là vị trí trưng bày hiện vật"
+        ],
+        "correct": 0,
+        "explain": "Ghim đại diện cho biết khu vực lân cận khi tọa độ khảo cổ chưa được đối chiếu."
+      }
+    ]
+  },
+  "featured": {
+    "main": "dinh-do-co-loa",
+    "secondary": "trong-dong-co-loa",
+    "person": "an-duong-vuong",
+    "space": "den-thuong",
+    "lesson": "doc-dau-tich"
+  },
+  "eras": [
+    {
+      "id": "ancient",
+      "title": "Cổ đại",
+      "note": "Thế kỷ III TCN",
+      "center": -240,
+      "span": 160
+    },
+    {
+      "id": "modern",
+      "title": "Hiện đại",
+      "note": "Thế kỷ XX",
+      "center": 1980,
+      "span": 100
+    }
+  ]
+}
