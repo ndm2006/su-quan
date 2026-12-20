@@ -84,7 +84,7 @@ async function handleApi(request, env) {
   // Load related records and media metadata in batches. Public responses never load drafts.
   const publicMatch = path.match(/^\/api\/content\/([^/]+)\/([a-z0-9-]+)$/);
   const mediaMatch = path.match(/^\/api\/media\/(\d+)$/);
-  if (!admin && !(method === 'GET' && (path === '/api/content' || path === '/api/events/core' || publicMatch || mediaMatch))) throw fail('Không tìm thấy API.', 404);
+  if (!admin && !(method === 'GET' && (path === '/api/content' || path === '/api/events/core' || path === '/api/periods' || publicMatch || mediaMatch))) throw fail('Không tìm thấy API.', 404);
   if (mediaMatch && method === 'GET') {
     const id = Number(mediaMatch[1]), value = `media:${id}`;
     const item = await first('SELECT mime,bytes,asset_url FROM media WHERE id=?', id);
@@ -104,10 +104,11 @@ async function handleApi(request, env) {
   ]);
   const entities = entitiesResult.results, media = mediaResult.results;
   const entityById = new Map(entities.map(row => [row.id, row])), mediaById = new Map(media.map(row => [row.id, row]));
-  const { libraryItem, summary, backlinksFor, publicDocument, validate } = cmsDomain({ entityById, allRows: { all: () => entities }, mediaById });
+  const { libraryItem, summary, backlinksFor, publicDocument, periodEvents, periodOverview, validate } = cmsDomain({ entityById, allRows: { all: () => entities }, mediaById });
   const getRow = id => { const row = entityById.get(Number(id)); if (!row) throw fail('Không tìm thấy nội dung.', 404); return row; };
   if (path === '/api/content') return json(200, entities.filter(row => row.customized || (row.kind === 'events' && coreEventIds.includes(row.slug))).map(row => summary(row)));
   if (path === '/api/events/core') return json(200, coreEventIds.map(slug => entities.find(row => row.legacy_key === `events:${slug}`)).filter(Boolean).map(row => summary(row)));
+  if (path === '/api/periods') return json(200, periodOverview());
   if (publicMatch) {
     const kind = Object.keys(types).find(key => types[key] === publicMatch[1]);
     const row = entities.find(row => row.kind === kind && row.slug === publicMatch[2]);
@@ -168,7 +169,7 @@ async function handleApi(request, env) {
     if (method === 'GET' && match[2] === 'preview') return json(200, publicDocument(row, parse(row.draft)));
     if (method === 'POST' && match[2] === 'preview') return json(200, publicDocument(row, validate((await readBody(request)).document ?? {}, false)));
     if (method === 'GET' && match[2] === 'revisions') return json(200, (await all('SELECT id,action,created,document FROM revisions WHERE entity_id=? ORDER BY id DESC', row.id)).map(revision => ({ ...revision, document: parse(revision.document) })));
-    if (method === 'GET' && !match[2]) return json(200, { ...summary(row, true), document: normalizeRelated(parse(row.draft)), backlinks: backlinksFor(row) });
+    if (method === 'GET' && !match[2]) return json(200, { ...summary(row, true), document: normalizeRelated(parse(row.draft)), backlinks: backlinksFor(row), ...(row.kind === 'periods' ? { periodEvents: periodEvents(row.slug, true) } : {}) });
     if (method === 'PUT' && !match[2]) {
       const data = await readBody(request), publishing = data.action === 'publish', document = validate(data.document ?? {}, publishing), serialized = JSON.stringify(document);
       const writer = typeof data.writer === 'string' && /^[a-zA-Z0-9-]{1,80}$/.test(data.writer) ? data.writer : '';
@@ -198,6 +199,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/admin') return Response.redirect(new URL('/admin/', url), 302);
+    if (url.pathname === '/su-kien' || url.pathname === '/su-kien/') return Response.redirect(new URL('/chuyen-lich-su#su-kien-theo-thoi-ky', url), 302);
     if (!url.pathname.startsWith('/api/')) {
       if (/^\/(ho-so|su-kien|dia-danh|nhan-vat|ten-duong|bai-viet|thoi-ky|ban-do|xua-va-nay|chuyen-lich-su|tim-kiem)(\/|$)/.test(url.pathname)) return env.ASSETS.fetch(new URL('/', url));
       return env.ASSETS.fetch(request);

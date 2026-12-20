@@ -25,6 +25,8 @@ Nếu phiên Cloudflare hết hạn, chạy `npx wrangler login`. Mật khẩu h
 
 Chỉ cập nhật cấu trúc và dữ liệu mẫu trên D1 bằng các thay đổi SQL có phiên bản, giữ dữ liệu đã biên tập. Lệnh nhập bản sao ban đầu dành cho cơ sở dữ liệu D1 trống và không cần chạy lại mỗi khi triển khai mã nguồn.
 
+Migration `migrations/0001_period_layout.sql` thay dòng thời gian mẫu cũ bằng danh sách sự kiện tự cập nhật từ CMS và sửa mốc thời gian của hồ sơ chưa biên tập. Kiểm tra dữ liệu và sao lưu D1 trước khi chạy migration trên một cơ sở dữ liệu có sẵn.
+
 ## Sao lưu và kiểm thử
 
 Sao lưu D1 bằng Wrangler vào thư mục `.data` đã được loại khỏi Git.

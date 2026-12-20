@@ -83,10 +83,19 @@ h3 { font-size: clamp(1.45rem, 2.3vw, 2.1rem); letter-spacing: -.025em; }
 .sq-story-card a > div, .sq-person-card a > div { padding: 10px 0; border-bottom: 1px solid var(--sq-line); }
 .sq-story-card h3, .sq-person-card h3 { margin: .25rem 0 .4rem; }
 .sq-story-card p, .sq-person-card p { font-size: .87rem; color: var(--sq-muted); }
-.sq-period-grid a { border: 1px solid var(--sq-line); padding: 20px; text-decoration: none; position: relative; padding-right: 42px; border-radius: 4px; }
-.sq-period-grid a:hover { background: #eee7d8; }
+.sq-period-card { border: 1px solid var(--sq-line); border-radius: 4px; padding: 16px; min-width: 0; }
+.sq-period-title { display: block; padding: 4px 30px 12px 0; position: relative; text-decoration: none; }
+.sq-period-title:hover h3 { text-decoration: underline; }
 .sq-period-grid h3 { margin-top: .35rem; }
-.sq-period-grid .sq-icon { position: absolute; right: 15px; bottom: 18px; color: var(--sq-accent); }
+.sq-period-grid .sq-icon { position: absolute; right: 0; top: 12px; color: var(--sq-accent); }
+.sq-period-card ul { margin: 0; padding: 0; list-style: none; }
+.sq-period-card li { border-top: 1px solid var(--sq-line); }
+.sq-period-card li a { display: block; padding: 10px 2px; text-decoration: none; }
+.sq-period-card li a:hover { text-decoration: underline; }
+.sq-period-card li span, .sq-period-card li strong { display: block; }
+.sq-period-card li span { color: var(--sq-muted); font-size: .76rem; }
+.sq-period-card li strong { font-size: .9rem; font-weight: 600; }
+#su-kien-theo-thoi-ky { scroll-margin-top: 88px; }
 .sq-interior { min-height: 62vh; padding: clamp(30px, 5vw, 70px) 0 16px; }
 .sq-page-lead { max-width: 930px; margin: 0 0 clamp(20px, 4vw, 48px); }
 .sq-page-lead h1 { margin: .5rem 0 .65rem; }

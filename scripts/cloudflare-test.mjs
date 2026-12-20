@@ -4,6 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { resolve } from 'node:path';
 import { readingDocument, normalizeRelated } from '../src/history/article-document.js';
 import { coreEventIds } from '../src/history/data/core-events.js';
+import { byEvent, periods } from '../src/history/catalog.js';
 
 const base = process.argv[2] || 'http://127.0.0.1:8787';
 const writeTest = process.argv.includes('--write-test');
@@ -37,6 +38,17 @@ try {
   assert.deepEqual(admin.slice(0, existing.length).map(({ id, slug }) => [id, slug]), existing.map(({ id, slug }) => [id, slug]));
   const core = await api('/api/events/core');
   assert.deepEqual(core.map(row => row.slug), coreEventIds);
+  const periodOverview = await api('/api/periods');
+  assert.deepEqual(periodOverview.map(row => row.slug), periods.map(period => period.id));
+  assert.equal(periodOverview.flatMap(period => period.events).length, coreEventIds.length);
+  for (const period of periodOverview) {
+    const expected = core.filter(event => byEvent[event.slug].period === period.slug);
+    assert.deepEqual(period.events.map(event => event.id), expected.map(event => event.id));
+    const publicPeriod = await api(`/api/content/thoi-ky/${period.slug}`);
+    const adminPeriod = await api(`/api/admin/entities/${period.id}`, 'GET', undefined, true);
+    assert.deepEqual(publicPeriod.periodEvents.filter(event => event.core).map(event => event.id), expected.map(event => event.id));
+    assert.deepEqual(adminPeriod.periodEvents.filter(event => event.core).map(event => event.id), expected.map(event => event.id));
+  }
   for (const row of core) {
     const original = existing.find(item => item.id === row.id);
     const publicDoc = await api(`/api/content/su-kien/${row.slug}`);

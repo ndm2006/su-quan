@@ -55,9 +55,12 @@ export function readerMarkup(record, preview = false) {
   let body = '';
   for (const [index, block] of doc.blocks.entries()) { if (block.type === 'heading' && blockCount) body += flushSection(); body += blockMarkup(block, index); if (block.type !== 'related') blockCount++; }
   body += flushSection();
+  const periodEvents = record.periodEvents ?? [];
+  const eventList = (events, heading) => events.length ? `<section class="reader-period-events"><h2>${e(heading)}</h2><ol class="reader-timeline">${events.map(event => `<li data-event-id="${event.id}"><strong>${e(event.meta)}</strong><span><a href="${e(event.href)}">${e(event.title)}</a>${event.summary ? `<p>${e(event.summary)}</p>` : ''}</span></li>`).join('')}</ol></section>` : '';
+  const milestones = record.kind === 'periods' ? eventList(periodEvents.filter(event => event.core), 'Các sự kiện chính') + eventList(periodEvents.filter(event => !event.core), 'Sự kiện liên quan') : '';
   const conclusion = doc.conclusion ? `<section class="reader-conclusion"><h2>Kết luận</h2><p>${text(doc.conclusion)}</p></section>` : '';
   const allRelated = [...new Map([...Object.values(links), ...(record.backlinks ?? [])].filter(item => item.id !== record.id).map(item => [item.id, item])).values()];
-  const concepts = allRelated.filter(item => item.kind !== 'stories');
+  const concepts = allRelated.filter(item => item.kind !== 'stories' && !periodEvents.some(event => event.id === item.id));
   const conceptGroups = Object.keys(readerKinds).filter(kind => kind !== 'stories').map(kind => chips(concepts.filter(item => item.kind === kind), readerKinds[kind])).join('');
   const relatedNotes = (doc.relatedNotes ?? '').split('\n').filter(line => line.trim());
   const articles = allRelated.filter(item => item.kind === 'stories');
@@ -65,7 +68,7 @@ export function readerMarkup(record, preview = false) {
   return `<article class="reader" data-reader data-share-href="${e(record.href)}">
     ${preview ? '' : '<div class="reader-progress" aria-hidden="true"><span></span></div>'}
     <header class="reader-hero sq-wrap"><a class="reader-back" href="/chuyen-lich-su">← Khám phá lịch sử</a><p class="sq-eyebrow">${e(doc.meta || readerKinds[record.kind])}</p>${doc.headline !== doc.title ? `<p class="reader-title">${e(doc.title)}</p>` : ''}<h1>${e(doc.headline || doc.title)}</h1><p class="reader-summary">${e(doc.summary)}</p><div class="reader-meta"><span>${minutes} phút đọc</span>${mapPlace ? `<a href="/quanh-ta/?${mapQuery}">Xem trên bản đồ ↗</a>` : ''}<button type="button" data-reader-share>Chia sẻ ↗</button></div>${coverMedia ? `<figure>${libraryPhoto(coverMedia,'reader-cover','eager')}<figcaption>${libraryCredit(coverMedia)}</figcaption></figure>` : image?.photo ? `<figure>${photoMarkup(image.photo, image.place, 'reader-cover', 'eager')}<figcaption>${e(image.place)} · ${credit(image.photo)}</figcaption></figure>` : ''}</header>
-    <div class="reader-layout sq-wrap" id="noi-dung-bai-viet"><div class="reader-body">${body}${conclusion}${concepts.length || relatedNotes.length ? `<section class="reader-more"><h2>Tìm hiểu thêm</h2>${conceptGroups}${relatedNotes.map(note => `<p>${e(note)}</p>`).join('')}</section>` : ''}${relatedCards}
+    <div class="reader-layout sq-wrap" id="noi-dung-bai-viet"><div class="reader-body">${body}${milestones}${conclusion}${concepts.length || relatedNotes.length ? `<section class="reader-more"><h2>Tìm hiểu thêm</h2>${conceptGroups}${relatedNotes.map(note => `<p>${e(note)}</p>`).join('')}</section>` : ''}${relatedCards}
     <section id="nguon-tu-lieu" class="reader-sources"><h2>Nguồn tư liệu</h2>${doc.sources.length ? `<ol class="source-list">${doc.sources.map((source, index) => `<li id="nguon-${index + 1}">${/^https?:\/\//i.test(source.url) ? `<a href="${e(source.url)}" target="_blank" rel="noopener noreferrer">${e(source.label)} ↗</a>` : e(source.label || 'Nguồn đang bổ sung')}</li>`).join('')}</ol>` : '<p>Đang bổ sung nguồn tư liệu.</p>'}</section></div></div></article>`;
 }
 

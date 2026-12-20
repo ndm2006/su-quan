@@ -27,6 +27,7 @@ body { background: #f7f7f5; color: #181818; }
 #admin-app :is(input,textarea,select) { width: 100%; min-width: 0; border: 1px solid #d4d4d2; border-radius: 3px; background: white; padding: 10px; min-height: 41px; color: #181818; }
 #admin-app textarea { line-height: 1.7; resize: vertical; }
 .admin-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.admin-filters label:last-child { grid-column: 1 / -1; }
 .admin-count { color: #777; font-size: .72rem; margin: 12px 0 4px; }
 #admin-app .admin-list-row { width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left; padding: 12px 9px; border: 0; border-bottom: 1px solid #ececec; border-radius: 0; gap: 6px; }
 .admin-list-row strong { display: block; font-weight: 550; line-height: 1.5; }.admin-list-row small { display: block; font-size: .65rem; color: #777; }

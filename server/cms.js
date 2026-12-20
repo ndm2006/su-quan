@@ -239,6 +239,7 @@ export function cmsMiddleware() {
       }
       db.prepare("INSERT INTO metadata VALUES('core-events-v3')").run();
     }
+    if (!db.prepare("SELECT key FROM metadata WHERE key='period-layout-v1'").get()) db.exec(readFileSync(new URL('../migrations/0001_period_layout.sql', import.meta.url), 'utf8'));
     db.exec('COMMIT');
   } catch (error) { db.exec('ROLLBACK'); throw error; }
 
@@ -256,15 +257,17 @@ export function cmsMiddleware() {
   const getRow = id => { const row = entityById.get(Number(id)); if (!row) throw fail('Không tìm thấy nội dung.', 404); return row; };
   const mediaRows = db.prepare('SELECT id,name,source,author,license,mime,asset_key,asset_url,comparison_json FROM media ORDER BY id DESC');
   const mediaById = db.prepare('SELECT id,name,source,author,license,mime,asset_key,asset_url,comparison_json FROM media WHERE id=?');
-  const { libraryItem, mediaTokens, summary, backlinksFor, publicDocument, validate } = cmsDomain({ entityById, allRows, mediaById });
+  const { libraryItem, mediaTokens, summary, backlinksFor, publicDocument, periodEvents, periodOverview, validate } = cmsDomain({ entityById, allRows, mediaById });
   return async (req, res, next) => {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname === '/admin') { res.statusCode = 302; res.setHeader('Location', '/admin/'); res.end(); return; }
+    if (url.pathname === '/su-kien' || url.pathname === '/su-kien/') { res.statusCode = 302; res.setHeader('Location', '/chuyen-lich-su#su-kien-theo-thoi-ky'); res.end(); return; }
     if (!url.pathname.startsWith('/api/')) return next();
     const path = url.pathname, method = req.method;
     try {
       if (method === 'GET' && path === '/api/content') return send(res, 200, allRows.all().filter(row => row.published && (row.customized || (row.kind === 'events' && coreEventIds.includes(row.slug)))).map(row => summary(row)));
       if (method === 'GET' && path === '/api/events/core') return send(res, 200, coreEventIds.map(slug => entityByKey.get(`events:${slug}`)).filter(row => row?.published).map(row => summary(row)));
+      if (method === 'GET' && path === '/api/periods') return send(res, 200, periodOverview());
       const publicMatch = path.match(/^\/api\/content\/([^/]+)\/([a-z0-9-]+)$/);
       if (method === 'GET' && publicMatch) {
         const kind = Object.keys(types).find(key => types[key] === publicMatch[1]);
@@ -343,7 +346,7 @@ export function cmsMiddleware() {
         if (method === 'GET' && match[2] === 'preview') return send(res, 200, publicDocument(row, parse(row.draft)));
         if (method === 'POST' && match[2] === 'preview') return send(res, 200, publicDocument(row, validate((await readBody(req)).document ?? {}, false)));
         if (method === 'GET' && match[2] === 'revisions') return send(res, 200, db.prepare('SELECT id,action,created,document FROM revisions WHERE entity_id=? ORDER BY id DESC').all(row.id).map(revision => ({ ...revision, document: parse(revision.document) })));
-        if (method === 'GET' && !match[2]) return send(res, 200, { ...summary(row, true), document: normalizeRelated(parse(row.draft)), backlinks: backlinksFor(row) });
+        if (method === 'GET' && !match[2]) return send(res, 200, { ...summary(row, true), document: normalizeRelated(parse(row.draft)), backlinks: backlinksFor(row), ...(row.kind === 'periods' ? { periodEvents: periodEvents(row.slug, true) } : {}) });
         if (method === 'PUT' && !match[2]) {
           const data = await readBody(req), publishing = data.action === 'publish', document = validate(data.document ?? {}, publishing), serialized = JSON.stringify(document);
           const writer = typeof data.writer === 'string' && /^[a-zA-Z0-9-]{1,80}$/.test(data.writer) ? data.writer : '';

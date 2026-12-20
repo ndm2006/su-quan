@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { DatabaseSync } from 'node:sqlite';
 import { coreEvents } from '../src/history/data/core-events.js';
+import { periods } from '../src/history/catalog.js';
 import { cmsMiddleware } from '../server/cms.js';
 
 const base = 'http://127.0.0.1:4196';
@@ -52,8 +53,21 @@ try {
   await page.getByRole('heading', { name: 'Văn Miếu – Quốc Tử Giám', exact: true }).waitFor();
   const core = await (await page.request.get(base + '/api/events/core')).json();
   assert.deepEqual(core.map(row => row.slug), coreEvents.map(event => event.id));
+  const overview = await (await page.request.get(base + '/api/periods')).json();
+  assert.deepEqual(overview.map(row => row.slug), periods.map(period => period.id));
+  assert.equal(overview.flatMap(period => period.events).length, 25);
   await page.locator('#admin-kind').selectOption('core-events');
   assert.equal(await page.locator('#admin-list [data-edit]').count(), 25);
+  for (const period of overview) {
+    assert.deepEqual(period.events.map(event => event.slug), coreEvents.filter(event => event.period === period.slug).map(event => event.id));
+    await page.locator('#admin-period').selectOption(period.slug);
+    assert.equal(await page.locator('#admin-list [data-edit]').count(), period.events.length);
+    const publicPeriod = await (await page.request.get(base + `/api/content/thoi-ky/${period.slug}`)).json();
+    const adminPeriod = await (await page.request.get(base + `/api/admin/entities/${period.id}`)).json();
+    assert.deepEqual(publicPeriod.periodEvents.filter(event => event.core).map(event => event.id), period.events.map(event => event.id));
+    assert.deepEqual(adminPeriod.periodEvents.filter(event => event.core).map(event => event.id), period.events.map(event => event.id));
+  }
+  await page.locator('#admin-period').selectOption('');
   await page.locator('#admin-kind').selectOption('');
   for (const row of core) {
     const publicRecord = await (await page.request.get(base + '/api/content/su-kien/' + row.slug)).json();
@@ -78,8 +92,19 @@ try {
   }
   const visitor = await context.newPage();
   await visitor.goto(base + '/su-kien', { waitUntil: 'domcontentloaded' });
-  await visitor.locator('#core-event-list .sq-timeline li').first().waitFor();
-  assert.equal(await visitor.locator('#core-event-list .sq-timeline li').count(), 25);
+  await visitor.locator('#period-event-list .sq-period-card li').first().waitFor();
+  assert.equal(await visitor.locator('#period-event-list .sq-period-card li').count(), 25);
+  assert.equal(await visitor.getByText('Khám phá 25 sự kiện nòng cốt', { exact: true }).count(), 0);
+  assert.match(visitor.url(), /chuyen-lich-su/);
+  for (const period of overview) {
+    const card = visitor.locator(`[data-period="${period.slug}"]`);
+    assert.equal(await card.locator('li').count(), period.events.length);
+  }
+  for (const period of overview) {
+    await visitor.goto(base + period.href, { waitUntil: 'domcontentloaded' });
+    await visitor.locator('.reader-period-events').first().waitFor();
+    assert.deepEqual(await visitor.locator('.reader-period-events').first().locator('[data-event-id]').evaluateAll(nodes => nodes.map(node => Number(node.dataset.eventId))), period.events.map(event => event.id));
+  }
   for (const row of core) {
     await visitor.goto(base + row.href, { waitUntil: 'domcontentloaded' });
     await visitor.locator('.reader-hero h1').waitFor();
@@ -98,11 +123,13 @@ try {
   assert.equal((await savedDraft.json()).title, editedTitle);
   const readUrl = base + '/api/content/su-kien/bach-dang-938';
   assert.equal((await (await page.request.get(readUrl)).json()).title, selectedEvent.title);
+  assert.equal((await (await page.request.get(base + '/api/periods')).json()).flatMap(period => period.events).find(row => row.id === selectedEvent.id).title, selectedEvent.title);
   const current = await (await page.request.get(editEventUrl)).json();
   const eventPublished = await page.request.put(editEventUrl, { data: { action: 'publish', document: trial, updated: current.updated } });
   assert(eventPublished.ok());
   assert.equal((await (await page.request.get(readUrl)).json()).title, editedTitle);
   assert.equal((await (await page.request.get(base + '/api/events/core')).json()).find(row => row.id === selectedEvent.id).title, editedTitle);
+  assert.equal((await (await page.request.get(base + '/api/periods')).json()).flatMap(period => period.events).find(row => row.id === selectedEvent.id).title, editedTitle);
   console.log('CORE EVENTS PASS · 25 published profiles, admin parity, references, map links and browser rendering');
   if (screenshots) await page.screenshot({ path: join(screenshots, 'admin.png') });
   await page.getByRole('button', { name: 'Tạo nội dung' }).click();

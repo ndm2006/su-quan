@@ -1,14 +1,14 @@
 import { bindReader, readerKinds, readerMarkup } from '../history/reader.js';
 import { inlineReferenceIds, normalizeRelated } from '../history/article-document.js';
 import { escape as e, bindSharedControls, photoMarkup } from '../history/components.js';
-import { byPlace, places } from '../history/catalog.js';
+import { byPlace, byPeriod, periods, places } from '../history/catalog.js';
 import { mountComposer } from './composer.js';
 import { composePhotoComparison } from '../history/compose-image.js';
 
 const root = document.getElementById('admin-app');
 const placeOptions = (selected, type) => `<option value="">${type === 'header' ? 'Không hiển thị bản đồ đầu bài' : 'Chọn địa danh'}</option>${places.filter(place => type !== 'comparison' || place.archive).map(place => `<option value="${e(place.id)}"${selected === place.id ? ' selected' : ''}>${e(place.place)}</option>`).join('')}`;
 const kindOptions = selected => Object.entries(readerKinds).map(([kind, label]) => `<option value="${kind}"${kind === selected ? ' selected' : ''}>${label}</option>`).join('');
-let rows = [], mediaLibrary = [], edit = null, dirty = false, timer, saving = null, filterKind = '', filterQuery = '', filterState = '';
+let rows = [], mediaLibrary = [], edit = null, dirty = false, timer, saving = null, filterKind = '', filterQuery = '', filterState = '', filterPeriod = '';
 let composer, sequence = 0, pendingUploads = 0, inFlightPayload, dirtySince = 0, exitSequence = -1;
 const writer = crypto.randomUUID();
 const backupKey = id => `sq.draft.backup.${id}`;
@@ -38,14 +38,19 @@ function loginPage() {
 
 function normalize(value) { return value.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase(); }
 function renderList() {
-  const shown = rows.filter(row => (!filterKind || (filterKind === 'core-events' ? row.core : row.kind === filterKind)) && (!filterState || (filterState === 'published' ? row.published : !row.published)) && normalize([row.title, row.id, row.slug, ...(row.aliases ?? [])].join(' ')).includes(normalize(filterQuery)));
-  list.innerHTML = `<p class="admin-count">${shown.length} nội dung</p>${shown.map(row => `<button class="admin-list-row${edit?.id === row.id ? ' is-active' : ''}" type="button" data-edit="${row.id}"><span><strong>${e(row.title || 'Nội dung chưa đặt tên')}</strong><small>${readerKinds[row.kind]} · #${row.id}${row.core ? ' · Nòng cốt' : ''}</small></span><span class="admin-badge">${row.published ? row.changed ? 'Có nháp' : 'Đã đăng' : 'Nháp'}</span></button>`).join('') || '<p class="admin-muted">Không tìm thấy nội dung.</p>'}`;
+  const shown = rows.filter(row => (!filterKind || (filterKind === 'core-events' ? row.core : row.kind === filterKind)) && (!filterPeriod || row.period === filterPeriod || (row.kind === 'periods' && row.slug === filterPeriod)) && (!filterState || (filterState === 'published' ? row.published : !row.published)) && normalize([row.title, row.id, row.slug, ...(row.aliases ?? [])].join(' ')).includes(normalize(filterQuery)));
+  list.innerHTML = `<p class="admin-count">${shown.length} nội dung</p>${shown.map(row => `<button class="admin-list-row${edit?.id === row.id ? ' is-active' : ''}" type="button" data-edit="${row.id}"><span><strong>${e(row.title || 'Nội dung chưa đặt tên')}</strong><small>${readerKinds[row.kind]} · #${row.id}${row.period && byPeriod[row.period] ? ' · ' + e(byPeriod[row.period].name) : ''}${row.core ? ' · Nòng cốt' : ''}</small></span><span class="admin-badge">${row.published ? row.changed ? 'Có nháp' : 'Đã đăng' : 'Nháp'}</span></button>`).join('') || '<p class="admin-muted">Không tìm thấy nội dung.</p>'}`;
 }
 
 async function dashboard() {
   [rows, mediaLibrary] = await Promise.all([api('entities'), api('media')]);
   root.innerHTML = `<header class="admin-header"><a class="admin-wordmark" href="/">Sử Quán</a><span>Quản trị nội dung</span><div><a href="/" target="_blank" rel="noopener">Xem website ↗</a><button type="button" id="logout">Đăng xuất</button></div></header><div class="admin-workspace"><aside class="admin-sidebar"><div class="admin-sidebar-heading"><h1>Thư viện</h1><button class="admin-primary" type="button" id="new-content">+ Tạo nội dung</button></div><label class="admin-search"><span>Tìm trong thư viện</span><input id="admin-query" type="search" placeholder="Tên, ID hoặc tên gọi khác"></label><div class="admin-filters"><label>Loại<select id="admin-kind"><option value="">Tất cả loại</option><option value="core-events">25 sự kiện nòng cốt</option>${kindOptions('')}</select></label><label>Trạng thái<select id="admin-state"><option value="">Tất cả</option><option value="published">Đã xuất bản</option><option value="draft">Bản nháp</option></select></label></div><div id="admin-list"></div></aside><main id="admin-editor" class="admin-editor"><div class="admin-empty"><h2>Chọn nội dung để biên tập</h2><p>Soạn hồ sơ, gắn tư liệu và kết nối các đối tượng lịch sử.</p></div></main></div><dialog id="admin-modal" class="admin-modal"></dialog>`;
   list = root.querySelector('#admin-list'); modal = root.querySelector('#admin-modal');
+  const periodFilter = document.createElement('label');
+  periodFilter.innerHTML = `<span>Thời kỳ</span><select id="admin-period"><option value="">Tất cả thời kỳ</option>${periods.map(period => `<option value="${e(period.id)}">${e(rows.find(row => row.kind === 'periods' && row.slug === period.id)?.publishedTitle || period.name)}</option>`).join('')}</select>`;
+  root.querySelector('.admin-filters').append(periodFilter);
+  periodFilter.querySelector('select').value = filterPeriod;
+  periodFilter.addEventListener('change', event => { filterPeriod = event.target.value; renderList(); });
   root.querySelector('#admin-query').addEventListener('input', event => { filterQuery = event.target.value; renderList(); });
   root.querySelector('#admin-kind').addEventListener('change', event => { filterKind = event.target.value; renderList(); });
   root.querySelector('#admin-state').addEventListener('change', event => { filterState = event.target.value; renderList(); });
@@ -95,6 +100,15 @@ function renderEditor() {
   <section><div class="admin-section-top"><h3>Nguồn tham khảo</h3><button type="button" data-action="add-source">+ Thêm nguồn</button></div><div id="admin-sources"></div><p class="admin-muted">Dùng tùy chọn bên cạnh đoạn văn để gắn số thứ tự nguồn vào nội dung.</p></section></div>`;
   saveNotice = root.querySelector('#save-notice');
   const editor = root.querySelector('#admin-editor');
+  if (edit.period && byPeriod[edit.period]) editor.querySelector('.admin-kicker').append(` · ${byPeriod[edit.period].name}`);
+  if (edit.kind === 'periods') {
+    const timeline = document.createElement('section');
+    timeline.className = 'admin-period-events';
+    const entries = edit.periodEvents ?? rows.filter(row => row.kind === 'events' && row.period === edit.slug);
+    const group = (records, title) => records.length ? `<h3>${e(title)}</h3><div class="admin-related-items">${records.map(row => `<div class="admin-related-item"><div><strong>${e(row.publishedTitle || row.title)}</strong><small>${e(row.meta)} · ${row.published ? 'Đã xuất bản' : 'Bản nháp'}</small></div><button type="button" data-action="open-period-event" data-index="${row.id}">Biên tập</button></div>`).join('')}</div>` : '';
+    timeline.innerHTML = group(entries.filter(row => row.core), 'Các sự kiện chính') + group(entries.filter(row => !row.core), 'Sự kiện liên quan');
+    editor.querySelector('.admin-writing').after(timeline);
+  }
   composer = mountComposer(root.querySelector('#admin-composer'), doc, { changed, reference: referenceDialog, related: () => { root.querySelector('.admin-related').scrollIntoView({ block: 'center' }); relatedDialog(); }, placeOptions, imageMarkup, notice: message => status(message, true) });
   updateLinkCount();
   renderRelated();
@@ -111,6 +125,7 @@ function renderEditor() {
     if (action === 'draft' || action === 'publish') { await save(action); return; }
     if (action === 'preview') { preview(); return; }
     if (action === 'history') { historyDialog(); return; }
+    if (action === 'open-period-event') { await selectContent(index); return; }
     if (action === 'conclusion-link') { conclusionReference(); return; }
     if (action === 'remove-cover') { doc.cover = ''; root.querySelector('#cover-upload').innerHTML = imageMarkup('', 'cover', true); changed(); return; }
     if (action === 'add-related') { relatedDialog(); return; }

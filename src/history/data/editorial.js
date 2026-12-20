@@ -28,7 +28,7 @@ export const sources = {
 };
 
 export const periods = [
-  { id: 'co-dai', name: 'Thời dựng nước', years: 'Trước thế kỷ X', description: 'Dấu tích của những cộng đồng và nhà nước sớm.' },
+  { id: 'co-dai', name: 'Thời dựng nước và Bắc thuộc', years: 'Từ thời cổ đại đến 938', description: 'Từ những nhà nước đầu tiên đến chiến thắng Bạch Đằng năm 938, mở ra thời kỳ độc lập tự chủ.' },
   { id: 'dinh-tien-le', name: 'Đinh – Tiền Lê', years: '968–1009', description: 'Từ kinh đô Hoa Lư nhìn lại buổi đầu của Đại Cồ Việt.' },
   { id: 'ly-tran', name: 'Lý – Trần', years: '1009–1400', description: 'Hành trình dời đô và những thiết chế giáo dục ở Thăng Long.' },
   { id: 'le-so', name: 'Lê sơ', years: '1428–1527', description: 'Từ khởi nghĩa Lam Sơn đến việc dựng bia ghi danh tiến sĩ.' },

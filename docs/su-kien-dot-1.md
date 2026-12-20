@@ -2,7 +2,7 @@
 
 Ngày rà soát 20/12/2026. Danh mục 25 hồ sơ theo phụ lục A của kế hoạch mở rộng Sử Quán, có 18 hồ sơ nâng cấp và 7 hồ sơ mới. Tổng số sự kiện lưu giữ là 36 (25 nòng cốt và 11 hồ sơ phụ). Các hồ sơ phụ tiếp tục truy cập từ URL cũ. Mục soạn Tuyên ngôn Độc lập được giữ cùng đường dẫn và liên kết tới bài gộp. Có 7 điểm địa danh hỗ trợ được bổ sung, tổng 38 địa danh.
 
-Danh mục công khai `/su-kien` và bộ lọc admin **25 sự kiện nòng cốt** dùng chung SQLite. ID trong bảng thuộc cơ sở dữ liệu cục bộ lúc bàn giao; khóa `events:slug` dùng để tái tạo và giải quyết liên kết trên cơ sở dữ liệu khác.
+Mục **Sự kiện theo thời kỳ** tại `/chuyen-lich-su#su-kien-theo-thoi-ky` và bộ lọc admin **Thời kỳ** dùng chung dữ liệu CMS. ID trong bảng thuộc cơ sở dữ liệu cục bộ lúc bàn giao; khóa `events:slug` dùng để tái tạo và giải quyết liên kết trên cơ sở dữ liệu khác.
 
 | ID | Sự kiện / slug | Trạng thái | Nguồn | Hồ sơ tiếp nối | Ghim và vai trò |
 |---:|---|---|---:|---|---|

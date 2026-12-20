@@ -134,14 +134,12 @@ function searchPage(searchQuery) {
 function articles() {
   return `<div class="sq-wrap sq-interior">${lead('Chuyện lịch sử','Chuyện kể từ những điều quen thuộc','Theo dấu một địa danh, một câu hỏi hay một nhân vật để tìm hiểu bối cảnh của những sự kiện đã qua.')}
     <div class="reader-feature"><a href="/ho-so/dia-danh/van-mieu">${photoMarkup(byPlace['van-mieu'].archive, 'Văn Miếu xưa')}<div><p class="sq-eyebrow">Hồ sơ địa danh · Hà Nội</p><h2>Khi tri thức trở thành nền móng của một quốc gia</h2><p>Khám phá Văn Miếu – Quốc Tử Giám qua gần một nghìn năm lịch sử.</p><span>Đọc câu chuyện ↗</span></div></a></div><div id="cms-recent" class="sq-story-grid"></div>
-    ${storyCards(stories)}${section('Sự kiện theo thời kỳ', `${button('/su-kien', 'Khám phá 25 sự kiện nòng cốt')}<div class="sq-period-grid">${periods.map(period =>
-      `<a href="${pathFor.periods(period.id)}"><small>${e(period.years)}</small><h3>${e(period.name)}</h3>${icon('arrow')}</a>`).join('')}</div>`)}
+    ${storyCards(stories)}${section('Sự kiện theo thời kỳ', '<div id="period-event-list" class="sq-period-grid" aria-live="polite"><p>Đang tải các thời kỳ…</p></div>', 'su-kien-theo-thoi-ky')}
     </div>`;
 }
 
-function eventList() {
-  return `<div class="sq-wrap sq-interior">${lead('Sự kiện lịch sử', '25 sự kiện nòng cốt', 'Từ Cổ Loa đến năm 1975, khám phá những dấu mốc qua câu chuyện, tư liệu và địa danh.')}
-    <div id="core-event-list" aria-live="polite"><p>Đang tải sự kiện…</p></div></div>`;
+function periodCards(rows) {
+  return rows.map(period => `<article class="sq-period-card" data-period="${e(period.slug)}"><a class="sq-period-title" href="${e(period.href)}"><small>${e(period.meta)}</small><h3>${e(period.title)}</h3>${icon('arrow')}</a><ul>${period.events.map(event => `<li><a href="${e(event.href)}"><span>${e(event.meta)}</span><strong>${e(event.title)}</strong></a></li>`).join('')}</ul></article>`).join('');
 }
 
 const legacyArticleKinds = { 'nhan-vat': 'nhan-vat', 'su-kien': 'su-kien', 'thoi-ky': 'thoi-ky', 'chuyen-lich-su': 'bai-viet' };
@@ -161,7 +159,7 @@ function renderPage(route, params, searchQuery) {
   if (page === 'xua-va-nay' && !id) return [gallery(params), 'Xưa và nay'];
   if (page === 'nhan-vat' && !id) return [personList(params), 'Nhân vật'];
   if (page === 'chuyen-lich-su' && !id) return [articles(), 'Chuyện lịch sử'];
-  if (page === 'su-kien' && !id) return [eventList(), 'Sự kiện lịch sử'];
+  if (page === 'su-kien' && !id) return [articles(), 'Chuyện lịch sử'];
   if (route.length === 2 && Object.hasOwn(legacyArticleKinds, page)) return [readerLoading, 'Hồ sơ lịch sử'];
   if (page === 'tim-kiem' && !id) return [searchPage(searchQuery), 'Tìm kiếm'];
   if (page === 'ho-so' && route.length === 3) return [readerLoading, 'Hồ sơ lịch sử'];
@@ -171,6 +169,7 @@ function renderPage(route, params, searchQuery) {
 if (location.pathname.replace(/\/$/, '') === '/ban-do') {
   history.replaceState(history.state, '', '/quanh-ta/' + location.search + location.hash);
 }
+if (location.pathname.replace(/\/$/, '') === '/su-kien') history.replaceState(history.state, '', '/chuyen-lich-su#su-kien-theo-thoi-ky');
 const app = document.getElementById('app');
 app.innerHTML = `<div id="sq-site-view">
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
@@ -371,17 +370,15 @@ function showPage() {
       else if (history.state?.sqScroll !== undefined) scrollToPage(history.state.sqScroll);
     }).catch(showFallback);
   }
-  const coreList = document.getElementById('core-event-list');
-  if (coreList) fetch('/api/events/core').then(response => {
-    if (!response.ok) throw new Error('Không tải được sự kiện.');
+  const periodList = document.getElementById('period-event-list');
+  if (periodList) fetch('/api/periods').then(response => {
+    if (!response.ok) throw new Error('Không tải được thời kỳ.');
     return response.json();
   }).then(rows => {
-    if (!coreList.isConnected) return;
-    coreList.innerHTML = periods.map(period => {
-      const entries = rows.filter(row => byEvent[row.slug]?.period === period.id);
-      return entries.length ? section(period.name, `<ol class="sq-timeline">${entries.map(row => `<li><span>${e(row.meta)}</span><div>${rowLink(row.href, row.title)}<p>${e(row.summary)}</p></div></li>`).join('')}</ol>`) : '';
-    }).join('');
-  }).catch(() => { if (coreList.isConnected) coreList.innerHTML = noResults('Không tải được sự kiện. Vui lòng tải lại trang.'); });
+    if (!periodList.isConnected) return;
+    periodList.innerHTML = periodCards(rows);
+    if (location.hash === '#su-kien-theo-thoi-ky') scrollToPage();
+  }).catch(() => { if (periodList.isConnected) periodList.innerHTML = noResults('Không tải được thời kỳ. Vui lòng tải lại trang.'); });
   const recent = document.getElementById('cms-recent');
   if (recent) fetch('/api/content').then(response => response.ok ? response.json() : []).then(rows => {
     if (!recent.isConnected) return;
@@ -401,6 +398,7 @@ function scrollToPage(scroll) {
 function navigate(href) {
   const url = new URL(href, location.origin);
   if (url.pathname.replace(/\/$/, '') === '/ban-do') url.pathname = '/quanh-ta/';
+  if (url.pathname.replace(/\/$/, '') === '/su-kien') { url.pathname = '/chuyen-lich-su'; url.hash = 'su-kien-theo-thoi-ky'; }
   if (url.href === location.href) { scrollToPage(); return; }
   const wasHome = displayedHome;
   if (wasHome) homeScroll = window.scrollY;
