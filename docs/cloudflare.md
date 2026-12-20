@@ -27,6 +27,14 @@ Chỉ cập nhật cấu trúc và dữ liệu mẫu trên D1 bằng các thay �
 
 Migration `migrations/0001_period_layout.sql` thay dòng thời gian mẫu cũ bằng danh sách sự kiện tự cập nhật từ CMS và sửa mốc thời gian của hồ sơ chưa biên tập. Kiểm tra dữ liệu và sao lưu D1 trước khi chạy migration trên một cơ sở dữ liệu có sẵn.
 
+Migration `migrations/0002_expanded_profiles.sql` bổ sung nội dung 108 hồ sơ, liên kết thêm 25 sự kiện nòng cốt và tạo 16 hồ sơ mới. Kịch bản sinh từ các tập dữ liệu trong `src/history/data/` bằng `node scripts/generate-profile-migration.mjs`. ID được giải theo khóa ổn định trong cơ sở dữ liệu đích. Migration bỏ qua hồ sơ đã có lịch sử chỉnh sửa hay bản nháp khác bản đã xuất bản và chỉ chạy một lần. Không nhập lại bản sao SQLite vào D1 trực tuyến.
+
+```powershell
+npx wrangler d1 export DB --remote --output=.data/d1-before-expanded-profiles.sql
+npx wrangler d1 execute DB --remote --file=migrations/0002_expanded_profiles.sql
+npm run deploy:cloudflare
+```
+
 ## Sao lưu và kiểm thử
 
 Sao lưu D1 bằng Wrangler vào thư mục `.data` đã được loại khỏi Git.
@@ -48,3 +56,10 @@ npm run test:cloudflare -- https://su-quan.ndmuoi06.workers.dev
 ```
 
 Kiểm thử chỉ đọc trên website thật xác nhận các sự kiện và dữ liệu đã chuyển từ máy cục bộ, thử đăng nhập và đăng xuất. Kiểm thử ghi chỉ chạy trên localhost và tạo dữ liệu thử nghiệm trong D1 cục bộ.
+
+```powershell
+node scripts/profile-audit.mjs https://su-quan.ndmuoi06.workers.dev
+node scripts/profile-browser-test.mjs https://su-quan.ndmuoi06.workers.dev
+```
+
+Kiểm kê mở rộng kiểm tra 134 bản xuất bản, 100 hồ sơ nòng cốt, nguồn, liên kết, số trích dẫn, hình học và sự nhất quán giữa Admin/người đọc. Tùy chọn `--write-test` của `profile-audit.mjs` tạo và xuất bản sáu loại hồ sơ khi chạy với một cơ sở dữ liệu kiểm thử cục bộ riêng.

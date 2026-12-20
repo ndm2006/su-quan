@@ -120,10 +120,10 @@ export function mountMapView(placeDialog, navigate) {
   function resultRow(kind, row) {
     const isPlace = kind === 'place';
     const isStreet = kind === 'street';
-    const item = isPlace ? row : isStreet ? byPerson[row.person] : byPlace[row.place];
+    const item = isPlace ? row : isStreet ? byPerson[row.person] ?? {} : byPlace[row.place];
     const name = isPlace ? row.place : row.name;
     const summary = isPlace ? eventsForPlace(row.id).slice(0, 1).map(location => byEvent[location.event].name).join('') : isStreet ?
-      byPerson[row.person].name + ' · ' + (row.area ?? byRegion[row.region].name) : item.place + ' · ' + positionRoles[row.role];
+      (byPerson[row.person]?.name ?? 'Tên đường') + ' · ' + (row.area ?? byRegion[row.region].name) : item.place + ' · ' + positionRoles[row.role];
     const label = isPlace ? row.category : isStreet ? 'Tên đường' : 'Sự kiện';
     return `<button type="button" class="place-row" data-${kind}="${escape(row.id)}">
       ${item.photo ? photoMarkup(item.photo,'','thumb') : `<span class="thumb photo-placeholder">${icon(isStreet ? 'navigation' : 'landmark')}</span>`}
@@ -288,11 +288,11 @@ export function mountMapView(placeDialog, navigate) {
     content.dataset.streetId = id;
     content.innerHTML = `<button class="map-popup-close" type="button" aria-label="Đóng tuyến đường">${icon('x')}</button>
       <p class="kind">${escape(street.name)} · ${escape(street.area ?? byRegion[street.region].name)}</p>
-      <div class="map-person-intro">${photoMarkup(person.photo, 'Hình ảnh tư liệu về ' + person.name)}
-        <div><h2>${escape(person.name)}</h2><p>${escape(person.years)} · ${escape(byPeriod[person.period].name)}</p></div></div>
+      ${person ? `<div class="map-person-intro">${photoMarkup(person.photo, 'Hình ảnh tư liệu về ' + person.name)}
+        <div><h2>${escape(person.name)}</h2><p>${escape(person.years)} · ${escape(byPeriod[person.period]?.name)}</p></div></div>
       <p>${escape(person.intro)}</p><p><strong>${escape(person.question)}</strong></p>
       ${person.photo ? `<small>${credit(person.photo)}</small>` : ''}
-      <a class="sq-button" href="${pathFor.people(person.id)}">Khám phá cuộc đời ${icon('chevron-right')}</a>
+      <a class="sq-button" href="${pathFor.people(person.id)}">Khám phá cuộc đời ${icon('chevron-right')}</a>` : `<h2>${escape(street.name)}</h2><p>${escape(street.summary)}</p>`}
       <a class="sq-row-link" href="/ho-so/ten-duong/${escape(street.id)}">Đọc câu chuyện tên đường ↗</a>`;
     content.querySelector('button').addEventListener('click', () => {
       closeStreet();

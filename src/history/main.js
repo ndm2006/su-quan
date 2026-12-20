@@ -2,7 +2,7 @@ import { bindExhibition, home } from './exhibition.js';
 import { mountMapView } from '../../quanh-ta/main.js';
 import mapViewMarkup from '../../quanh-ta/view.html?raw';
 import { byEvent, byPeriod, byPerson, byPlace, byRegion, byStory, everyday, events, eventsForPerson,
-  kinds, pairs, pathFor, people, periods, placesForPerson, positionRoles, regions, searchHistory, storySources, stories, streets } from './catalog.js';
+  kinds, pairs, pathFor, people, periods, placesForPerson, positionRoles, regions, searchHistory, storySources, stories, streets, includePublishedCatalog } from './catalog.js';
 import { bindSharedControls, comparison, credit, escape as e, eventLink, mountPlaceDialog, personLink,
   photoMarkup, placeButton, sourcesMarkup } from './components.js';
 import { normalize } from '../../quanh-ta/geography.js';
@@ -71,7 +71,7 @@ function personList(params) {
       <label>Tên người hoặc tên đường <input type="search" name="person-query" placeholder="Ví dụ: Phan Chu Trinh"></label>
       <label>Thời kỳ <select name="period">${option('','Tất cả thời kỳ')}${periods.map(period => option(period.id, period.name)).join('')}</select></label>
       <label>Chủ đề <select name="topic">${option('','Tất cả chủ đề')}${[...new Set(people.map(person => person.topic))].map(topic => option(topic, topic)).join('')}</select></label>
-      ${button('/quanh-ta/?lop=duong','Khám phá trên bản đồ')}</div><div id="people-results" aria-live="polite"></div></div>`;
+      ${button('/ten-duong','Đọc hồ sơ tên đường')}${button('/quanh-ta/?lop=duong','Khám phá trên bản đồ')}</div><div id="people-results" aria-live="polite"></div></div>`;
 }
 
 function profile(person) {
@@ -133,9 +133,27 @@ function searchPage(searchQuery) {
 
 function articles() {
   return `<div class="sq-wrap sq-interior">${lead('Chuyện lịch sử','Chuyện kể từ những điều quen thuộc','Theo dấu một địa danh, một câu hỏi hay một nhân vật để tìm hiểu bối cảnh của những sự kiện đã qua.')}
-    <div class="reader-feature"><a href="/ho-so/dia-danh/van-mieu">${photoMarkup(byPlace['van-mieu'].archive, 'Văn Miếu xưa')}<div><p class="sq-eyebrow">Hồ sơ địa danh · Hà Nội</p><h2>Khi tri thức trở thành nền móng của một quốc gia</h2><p>Khám phá Văn Miếu – Quốc Tử Giám qua gần một nghìn năm lịch sử.</p><span>Đọc câu chuyện ↗</span></div></a></div><div id="cms-recent" class="sq-story-grid"></div>
-    ${storyCards(stories)}${section('Sự kiện theo thời kỳ', '<div id="period-event-list" class="sq-period-grid" aria-live="polite"><p>Đang tải các thời kỳ…</p></div>', 'su-kien-theo-thoi-ky')}
+    <div class="reader-feature"><a href="/ho-so/dia-danh/van-mieu">${photoMarkup(byPlace['van-mieu'].archive, 'Văn Miếu xưa')}<div><p class="sq-eyebrow">Hồ sơ địa danh · Hà Nội</p><h2>Khi tri thức trở thành nền móng của một quốc gia</h2><p>Khám phá Văn Miếu – Quốc Tử Giám qua gần một nghìn năm lịch sử.</p><span>Đọc câu chuyện ↗</span></div></a></div>
+    <div class="sq-filters">${button('/dia-danh','Địa danh')}${button('/nhan-vat','Nhân vật')}${button('/ten-duong','Tên đường')}</div>
+    <section class="sq-block"><h2>Chuyên đề lịch sử</h2><div id="cms-recent">${storyCards(stories)}</div></section>
+    ${section('Sự kiện theo thời kỳ', '<div id="period-event-list" class="sq-period-grid" aria-live="polite"><p>Đang tải các thời kỳ…</p></div>', 'su-kien-theo-thoi-ky')}
     </div>`;
+}
+
+const directories = { 'dia-danh': ['places', 'Địa danh lịch sử'], 'ten-duong': ['streets', 'Chuyện từ tên đường'] };
+function directoryPage(page) {
+  const [kind, title] = directories[page];
+  return `<div class="sq-wrap sq-interior">${lead(readerKinds[kind], title, 'Tra cứu hồ sơ và đọc những câu chuyện lịch sử gắn với từng địa điểm.')}
+    <div class="sq-filters" id="directory-filters"><label>Tìm hồ sơ <input type="search" placeholder="Nhập tên hoặc địa phương"></label><label>Danh mục <select><option value="">Tất cả hồ sơ</option><option value="priority">Hồ sơ nòng cốt</option></select></label>${button('/quanh-ta/' + (kind === 'streets' ? '?lop=duong' : ''), 'Xem bản đồ')}</div>
+    <div id="directory-results" data-kind="${kind}" aria-live="polite"><p>Đang tải hồ sơ…</p></div></div>`;
+}
+function cmsCards(rows, person = false) {
+  return `<div class="${person ? 'sq-people-grid' : 'sq-story-grid'}">${rows.map(row => {
+    const href = person ? pathFor.people(row.slug) : row.kind === 'stories' ? pathFor.stories(row.slug) : row.href;
+    const imageClass = person ? 'sq-portrait' : 'sq-story-image';
+    const photo = row.kind === 'people' ? byPerson[row.slug]?.photo : byPlace[row.cover]?.photo;
+    return `<article class="${person ? 'sq-person-card' : 'sq-story-card'}"><a href="${e(href)}">${row.coverMedia ? libraryPhoto(row.coverMedia, imageClass) : photo ? photoMarkup(photo, row.title, imageClass) : ''}<div><small>${e(row.meta || readerKinds[row.kind])}</small><h3>${e(row.title)}</h3><p>${e(row.headline === row.title ? row.summary : row.headline || row.summary)}</p></div></a></article>`;
+  }).join('')}</div>`;
 }
 
 function periodCards(rows) {
@@ -158,6 +176,7 @@ function renderPage(route, params, searchQuery) {
   if (!page && !id) return [home(), 'Sử Quán'];
   if (page === 'xua-va-nay' && !id) return [gallery(params), 'Xưa và nay'];
   if (page === 'nhan-vat' && !id) return [personList(params), 'Nhân vật'];
+  if (Object.hasOwn(directories, page) && !id) return [directoryPage(page), directories[page][1]];
   if (page === 'chuyen-lich-su' && !id) return [articles(), 'Chuyện lịch sử'];
   if (page === 'su-kien' && !id) return [articles(), 'Chuyện lịch sử'];
   if (route.length === 2 && Object.hasOwn(legacyArticleKinds, page)) return [readerLoading, 'Hồ sơ lịch sử'];
@@ -206,16 +225,36 @@ function updatePeople(peopleFilters) {
   const query = normalize(peopleFilters.querySelector('input').value);
   const period = peopleFilters.querySelector('[name="period"]').value;
   const topic = peopleFilters.querySelector('[name="topic"]').value;
-  const rows = people.filter(person => {
+  const cms = publishedIndex.filter(row => row.kind === 'people');
+  const staticRows = people.filter(person => !cms.some(row => row.slug === person.id)).filter(person => {
     const names = normalize([person.name, ...person.aliases, ...streets.filter(street => street.person === person.id).map(street => street.name)].join(' '));
     return (!period || person.period === period) && (!topic || person.topic === topic) && query.split(' ').every(word => names.includes(word));
   });
-  document.getElementById('people-results').innerHTML = rows.length ? periods.filter(period => rows.some(person => person.period === period.id))
-    .map(period => `<section class="sq-group"><h2>${e(period.id === 'can-dai' ? 'Một thế hệ đi tìm con đường mới' : period.name)}</h2>${peopleCards(rows.filter(person => person.period === period.id))}</section>`).join('')
+  const rows = cms.filter(person => {
+    const original = byPerson[person.slug];
+    const names = normalize([person.title, ...person.aliases, ...streets.filter(street => street.person === person.slug).map(street => street.name)].join(' '));
+    return (!period || person.period === period) && (!topic || original?.topic === topic) && query.split(' ').every(word => names.includes(word));
+  });
+  const groups = [...periods, { id: '', name: 'Nhân vật khác' }];
+  document.getElementById('people-results').innerHTML = rows.length || staticRows.length ? groups.filter(group => rows.some(person => person.period === group.id) || staticRows.some(person => person.period === group.id))
+    .map(group => `<section class="sq-group"><h2>${e(group.id === 'can-dai' ? 'Một thế hệ đi tìm con đường mới' : group.name)}</h2>${cmsCards(rows.filter(person => person.period === group.id), true)}${staticRows.some(person => person.period === group.id) ? peopleCards(staticRows.filter(person => person.period === group.id)) : ''}</section>`).join('')
     : noResults('Chưa tìm thấy nhân vật. Hãy thử tên gọi khác hoặc đổi bộ lọc.');
 }
 
 let publishedIndex = [];
+let indexRequest;
+function loadIndex() {
+  return indexRequest ??= fetch('/api/content').then(response => {
+    if (!response.ok) throw new Error('Không tải được thư viện.');
+    return response.json();
+  }).then(rows => { publishedIndex = rows; includePublishedCatalog(rows); return rows; }).catch(error => { indexRequest = null; throw error; });
+}
+
+function updateDirectory(host, filters) {
+  const query = normalize(filters.querySelector('input').value), onlyPriority = filters.querySelector('select').value;
+  const rows = publishedIndex.filter(row => row.kind === host.dataset.kind && (!onlyPriority || row.priority) && query.split(' ').every(word => normalize([row.title, row.meta, ...row.aliases].join(' ')).includes(word)));
+  host.innerHTML = rows.length ? `<p class="sq-result-count">${rows.length} hồ sơ</p>` + cmsCards(rows) : noResults('Không tìm thấy hồ sơ phù hợp.');
+}
 function updateSearch(searchResults, value) {
   const query = value.trim();
   const results = searchHistory(query);
@@ -227,6 +266,7 @@ function updateSearch(searchResults, value) {
     const result = { id: row.slug, kind: row.kind, name: row.title, href: row.href, description: row.summary, cms: true };
     if (existing >= 0) {
       if (row.kind === 'events') results[existing] = result;
+      else results[existing] = { ...results[existing], name: row.title, description: row.summary };
     } else if (words.every(word => haystack.includes(word))) results.push(result);
   }
   searchResults.innerHTML = !query ? noResults('Nhập tên nhân vật, địa danh, sự kiện, tên đường hoặc từ khóa.') :
@@ -302,7 +342,10 @@ function showPage() {
   displayedMap = mapRoute;
   displayedHome = homeRoute;
   if (mapRoute) {
-    if (routeChanged || !mapController) showMap();
+    if (routeChanged || !mapController) {
+      if (publishedIndex.length) showMap();
+      else loadIndex().catch(() => {}).then(() => { if (isMap()) showMap(); });
+    }
     else placeDialog.sync();
     return;
   }
@@ -335,18 +378,30 @@ function showPage() {
   if (peopleFilters) {
     peopleFilters.addEventListener('input', () => updatePeople(peopleFilters));
     updatePeople(peopleFilters);
+    loadIndex().then(() => { if (peopleFilters.isConnected) {
+      const select = peopleFilters.querySelector('[name="period"]');
+      select.innerHTML = option('', 'Tất cả thời kỳ', select.value) + periods.map(period => option(period.id, period.name, select.value)).join('');
+      updatePeople(peopleFilters);
+    } }).catch(() => {});
+  }
+  const directory = document.getElementById('directory-results');
+  if (directory) {
+    const filters = document.getElementById('directory-filters');
+    filters.addEventListener('input', () => updateDirectory(directory, filters));
+    loadIndex().then(() => { if (directory.isConnected) updateDirectory(directory, filters); }).catch(() => { if (directory.isConnected) directory.innerHTML = noResults('Không tải được hồ sơ. Vui lòng tải lại trang.'); });
   }
   if (searchResults) {
     const input = searchResults.parentElement.querySelector('input');
     input.addEventListener('input', () => updateSearch(searchResults, input.value));
     updateSearch(searchResults, searchQuery);
-    fetch('/api/content').then(response => response.ok ? response.json() : []).then(rows => { publishedIndex = rows; if (searchResults.isConnected) updateSearch(searchResults, input.value); }).catch(() => {});
+    loadIndex().then(() => { if (searchResults.isConnected) updateSearch(searchResults, input.value); }).catch(() => {});
   }
   if (route[0] === 'ho-so' && route.length === 3) {
     fetch(`/api/content/${encodeURIComponent(route[1])}/${encodeURIComponent(route[2])}`).then(response => {
       if (!response.ok) throw new Error('Không tìm thấy hồ sơ.');
       return response.json();
-    }).then(record => {
+    }).then(async record => {
+      await loadIndex().catch(() => {});
       if (displayedPage !== key) return;
       main.innerHTML = readerMarkup(record);
       document.title = `${record.title} · Sử Quán`;
@@ -360,7 +415,8 @@ function showPage() {
   if (route.length === 2 && Object.hasOwn(legacyArticleKinds, route[0])) {
     const family = legacyArticleKinds[route[0]];
     const showFallback = () => { if (displayedPage === key) { const [html, title] = legacyArticleFallback(route); main.innerHTML = html; document.title = `${title} · Sử Quán`; } };
-    fetch(`/api/content/${family}/${encodeURIComponent(route[1])}`).then(response => response.ok ? response.json() : null).then(record => {
+    fetch(`/api/content/${family}/${encodeURIComponent(route[1])}`).then(response => response.ok ? response.json() : null).then(async record => {
+      await loadIndex().catch(() => {});
       if (displayedPage !== key) return;
       if (!record) { showFallback(); return; }
       main.innerHTML = readerMarkup(record);
@@ -380,9 +436,9 @@ function showPage() {
     if (location.hash === '#su-kien-theo-thoi-ky') scrollToPage();
   }).catch(() => { if (periodList.isConnected) periodList.innerHTML = noResults('Không tải được thời kỳ. Vui lòng tải lại trang.'); });
   const recent = document.getElementById('cms-recent');
-  if (recent) fetch('/api/content').then(response => response.ok ? response.json() : []).then(rows => {
+  if (recent) loadIndex().then(rows => {
     if (!recent.isConnected) return;
-    recent.innerHTML = rows.filter(row => !(row.kind === 'places' && row.slug === 'van-mieu') && !(row.kind === 'events' && byEvent[row.slug]?.core)).map(row => `<article class="sq-story-card"><a href="${e(row.href)}">${row.coverMedia ? libraryPhoto(row.coverMedia, 'sq-story-image') : row.cover ? photoMarkup(byPlace[row.cover]?.photo, row.title, 'sq-story-image') : ''}<div><small>${e(readerKinds[row.kind])}</small><h3>${e(row.headline || row.title)}</h3><p>${e(row.summary)}</p></div></a></article>`).join('');
+    recent.innerHTML = cmsCards(rows.filter(row => row.kind === 'stories'));
   }).catch(() => {});
   placeDialog.sync();
 }
@@ -407,7 +463,7 @@ function navigate(href) {
   showPage();
   const heading = url.hash ? document.getElementById(url.hash.slice(1)) : null;
   const destination = isMap() ? document.getElementById('workspace') : (heading?.matches('[tabindex]') ? heading : main);
-  if (!document.querySelector('dialog[open]') && !url.searchParams.has('kham-pha')) destination.focus({ preventScroll: true });
+  if (!document.querySelector('dialog[open]') && !url.searchParams.has('kham-pha')) destination?.focus({ preventScroll: true });
   scrollToPage(!wasHome && displayedHome && !url.hash ? homeScroll : undefined);
 }
 

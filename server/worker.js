@@ -106,7 +106,7 @@ async function handleApi(request, env) {
   const entityById = new Map(entities.map(row => [row.id, row])), mediaById = new Map(media.map(row => [row.id, row]));
   const { libraryItem, summary, backlinksFor, publicDocument, periodEvents, periodOverview, validate } = cmsDomain({ entityById, allRows: { all: () => entities }, mediaById });
   const getRow = id => { const row = entityById.get(Number(id)); if (!row) throw fail('Không tìm thấy nội dung.', 404); return row; };
-  if (path === '/api/content') return json(200, entities.filter(row => row.customized || (row.kind === 'events' && coreEventIds.includes(row.slug))).map(row => summary(row)));
+  if (path === '/api/content') return json(200, entities.map(row => summary(row)));
   if (path === '/api/events/core') return json(200, coreEventIds.map(slug => entities.find(row => row.legacy_key === `events:${slug}`)).filter(Boolean).map(row => summary(row)));
   if (path === '/api/periods') return json(200, periodOverview());
   if (publicMatch) {
@@ -153,7 +153,8 @@ async function handleApi(request, env) {
     const data = await readBody(request), title = cleanText(data.title, 180), kind = data.kind;
     if (!Object.hasOwn(types, kind) || !title) throw fail('Hãy chọn loại và tên nội dung.');
     const base = slugify(title); if (!base) throw fail('Tên cần có chữ hoặc số.');
-    const document = JSON.stringify({ title, headline: '', summary: '', meta: '', cover: '', aliases: [], blocks: [], sources: [] });
+    const draft = { title, headline: '', summary: '', meta: '', cover: '', aliases: [], blocks: [], sources: [], ...(kind !== 'periods' && data.period ? { period: data.period } : {}) };
+    const document = JSON.stringify(validate(draft, false));
     let slug = base, suffix = 2;
     while (entities.some(row => row.kind === kind && row.slug === slug)) slug = `${base}-${suffix++}`;
     for (let retry = 0; retry < 8; retry++) {
@@ -167,11 +168,11 @@ async function handleApi(request, env) {
   if (match) {
     const row = getRow(match[1]);
     if (method === 'GET' && match[2] === 'preview') return json(200, publicDocument(row, parse(row.draft)));
-    if (method === 'POST' && match[2] === 'preview') return json(200, publicDocument(row, validate((await readBody(request)).document ?? {}, false)));
+    if (method === 'POST' && match[2] === 'preview') return json(200, publicDocument(row, validate((await readBody(request)).document ?? {}, false, row)));
     if (method === 'GET' && match[2] === 'revisions') return json(200, (await all('SELECT id,action,created,document FROM revisions WHERE entity_id=? ORDER BY id DESC', row.id)).map(revision => ({ ...revision, document: parse(revision.document) })));
     if (method === 'GET' && !match[2]) return json(200, { ...summary(row, true), document: normalizeRelated(parse(row.draft)), backlinks: backlinksFor(row), ...(row.kind === 'periods' ? { periodEvents: periodEvents(row.slug, true) } : {}) });
     if (method === 'PUT' && !match[2]) {
-      const data = await readBody(request), publishing = data.action === 'publish', document = validate(data.document ?? {}, publishing), serialized = JSON.stringify(document);
+      const data = await readBody(request), publishing = data.action === 'publish', document = validate(data.document ?? {}, publishing, row), serialized = JSON.stringify(document);
       const writer = typeof data.writer === 'string' && /^[a-zA-Z0-9-]{1,80}$/.test(data.writer) ? data.writer : '';
       const sequence = Number.isSafeInteger(data.sequence) && data.sequence > 0 ? data.sequence : 0;
       // Optimistic version check plus atomic revision/update batch prevents concurrent stale writes.

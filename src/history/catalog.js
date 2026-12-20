@@ -153,7 +153,46 @@ export function explore({ origin, region, radius, query, layers, compare = false
     row => [row.place, row.historicPlace, row.city, ...row.aliases, ...row.people, ...eventsForPlace(row.id).map(location => byEvent[location.event].name)], pointDistance) : [];
   const nearbyEvents = layers.events && !compare ? filter(occurrences,
     row => [row.name, byPlace[row.place].place, ...byEvent[row.event].people.map(id => byPerson[id].name)], pointDistance) : [];
-  const nearbyStreets = layers.streets && !compare ? filter(streets, row => [row.name, byRegion[row.region].name, byPerson[row.person].name, ...byPerson[row.person].aliases],
+  const nearbyStreets = layers.streets && !compare ? filter(streets, row => [row.name, byRegion[row.region].name, byPerson[row.person]?.name, ...(byPerson[row.person]?.aliases ?? [])],
     row => distanceToStreet(origin, row.geometry)) : [];
   return { places: nearbyPlaces, events: nearbyEvents, streets: nearbyStreets };
+}
+
+// CMS-created records enter the map only after publication and only with sourced geometry.
+// This runs in the browser; the server's seed catalog remains immutable.
+export function includePublishedCatalog(rows) {
+  for (const row of rows.filter(row => row.kind === 'periods')) {
+    if (!byPeriod[row.slug]) {
+      const period = { id: row.slug, name: row.title, years: row.meta, description: row.summary };
+      periods.push(period); byPeriod[row.slug] = period;
+    } else if (row.customized) Object.assign(byPeriod[row.slug], {name: row.title, years: row.meta, description: row.summary});
+  }
+  for (const row of rows.filter(row => row.kind === 'people')) {
+    if (!byPerson[row.slug]) {
+      const person = { id: row.slug, name: row.title, period: row.period, years: row.meta, topic: '', aliases: row.aliases, question: row.headline, intro: row.summary, stages: [], legacy: '', related: [], sources: [] };
+      byPerson[row.slug] = person;
+    } else if (row.customized) Object.assign(byPerson[row.slug], {name: row.title, period: row.period, years: row.meta, aliases: row.aliases, question: row.headline, intro: row.summary});
+  }
+  for (const row of rows.filter(row => row.kind === 'places' && row.geo?.coordinates && byRegion[row.geo.region])) {
+    const { region, coordinates, address, source } = row.geo;
+    const detail = { id: row.slug, place: row.title, historicPlace: row.title, region, city: byRegion[region].name, coordinates, address, category: 'Lịch sử', summary: row.summary, aliases: row.aliases, people: [], sources: [{ label: 'Nguồn vị trí', url: source }], location: { source, label: 'Nguồn vị trí hiện đại', note: '' }, directionsVerified: false };
+    if (byPlace[row.slug]) Object.assign(byPlace[row.slug], { place: row.title, region, city: byRegion[region].name, coordinates, address, location: { source, label: 'Nguồn vị trí hiện đại', note: '' }, directionsVerified: false });
+    else { places.push(detail); byPlace[row.slug] = detail; }
+  }
+  for (const row of rows.filter(row => row.kind === 'events')) {
+    if (byEvent[row.slug] && !row.customized) continue;
+    const locations = [...new Map([...(row.mapPlace ? [[row.mapPlace, 'representative']] : []), ...(row.mapLocations ?? [])].map(location => [location[0], location])).values()].filter(([id]) => byPlace[id]);
+    if (!locations.length || !byPeriod[row.period]) continue;
+    const event = { id: row.slug, name: row.title, date: row.meta, context: row.summary, period: row.period, significance: '', people: byEvent[row.slug]?.people ?? [], locations, sources: byEvent[row.slug]?.sources ?? [], aliases: row.aliases };
+    if (byEvent[row.slug]) {
+      Object.assign(byEvent[row.slug], event);
+      for (let index = occurrences.length - 1; index >= 0; index--) if (occurrences[index].event === row.slug) occurrences.splice(index, 1);
+    } else { events.push(event); byEvent[row.slug] = event; }
+    occurrences.push(...locations.map(([id, role]) => ({ id: row.slug + ':' + id, event: row.slug, place: id, role, name: row.title, region: byPlace[id].region, coordinates: byPlace[id].coordinates })));
+  }
+  for (const row of rows.filter(row => row.kind === 'streets' && row.geo?.geometry && byRegion[row.geo.region])) {
+    const detail = { id: row.slug, name: row.title, region: row.geo.region, area: row.geo.address, geometry: row.geo.geometry, person: row.geo.person, source: row.geo.source, summary: row.summary };
+    if (byStreet[row.slug]) Object.assign(byStreet[row.slug], detail);
+    else { streets.push(detail); byStreet[row.slug] = detail; }
+  }
 }

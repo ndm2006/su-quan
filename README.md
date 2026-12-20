@@ -21,6 +21,8 @@ Sử Quán giúp người đọc bắt đầu từ những địa danh, tuyến 
 | Tìm kiếm | Tra cứu tên, tên gọi khác và từ khóa tiếng Việt có dấu hoặc không dấu. |
 | Quản trị nội dung | Đăng nhập riêng, tạo và chỉnh sửa hồ sơ, tự lưu nháp, lịch sử chỉnh sửa, xem trước và xuất bản; quản lý ảnh tư liệu dùng lại. |
 
+Thư viện có 134 hồ sơ đã xuất bản, trong đó 100 hồ sơ nòng cốt gồm 25 sự kiện, 25 địa danh, 18 nhân vật, 13 tuyến đường, 10 chuyên đề và 9 thời kỳ. Các bài bổ trợ vẫn có đường dẫn và liên kết đọc tiếp. Mọi danh mục đọc dữ liệu đã xuất bản từ CMS; người quản trị có thể tạo hồ sơ mới, phân thời kỳ và bổ sung hình học có nguồn cho địa danh hoặc đường phố. Xem [kiểm kê hồ sơ](docs/kiem-ke-noi-dung.md).
+
 Giao diện sử dụng tông đen, trắng và trắng ngà, với phông chữ Be Vietnam Pro và Newsreader. Bố cục thích ứng với màn hình máy tính và điện thoại.
 
 ## Cài đặt và chạy
@@ -47,6 +49,8 @@ npm run dev
 | [/quanh-ta/](http://127.0.0.1:4173/quanh-ta/) | Bản đồ lịch sử |
 | [/xua-va-nay](http://127.0.0.1:4173/xua-va-nay) | Bộ sưu tập ảnh |
 | [/nhan-vat](http://127.0.0.1:4173/nhan-vat) | Danh mục nhân vật |
+| [/dia-danh](http://127.0.0.1:4173/dia-danh) | Danh mục địa danh |
+| [/ten-duong](http://127.0.0.1:4173/ten-duong) | Danh mục tên đường |
 | [/chuyen-lich-su#su-kien-theo-thoi-ky](http://127.0.0.1:4173/chuyen-lich-su#su-kien-theo-thoi-ky) | Sự kiện theo thời kỳ |
 | [/chuyen-lich-su](http://127.0.0.1:4173/chuyen-lich-su) | Chuyện lịch sử |
 | [/ho-so/dia-danh/van-mieu](http://127.0.0.1:4173/ho-so/dia-danh/van-mieu) | Hồ sơ mẫu Văn Miếu – Quốc Tử Giám |

@@ -240,6 +240,7 @@ export function cmsMiddleware() {
       db.prepare("INSERT INTO metadata VALUES('core-events-v3')").run();
     }
     if (!db.prepare("SELECT key FROM metadata WHERE key='period-layout-v1'").get()) db.exec(readFileSync(new URL('../migrations/0001_period_layout.sql', import.meta.url), 'utf8'));
+    if (!db.prepare("SELECT key FROM metadata WHERE key='expanded-profiles-v1'").get()) db.exec(readFileSync(new URL('../migrations/0002_expanded_profiles.sql', import.meta.url), 'utf8'));
     db.exec('COMMIT');
   } catch (error) { db.exec('ROLLBACK'); throw error; }
 
@@ -265,7 +266,7 @@ export function cmsMiddleware() {
     if (!url.pathname.startsWith('/api/')) return next();
     const path = url.pathname, method = req.method;
     try {
-      if (method === 'GET' && path === '/api/content') return send(res, 200, allRows.all().filter(row => row.published && (row.customized || (row.kind === 'events' && coreEventIds.includes(row.slug)))).map(row => summary(row)));
+      if (method === 'GET' && path === '/api/content') return send(res, 200, allRows.all().filter(row => row.published).map(row => summary(row)));
       if (method === 'GET' && path === '/api/events/core') return send(res, 200, coreEventIds.map(slug => entityByKey.get(`events:${slug}`)).filter(row => row?.published).map(row => summary(row)));
       if (method === 'GET' && path === '/api/periods') return send(res, 200, periodOverview());
       const publicMatch = path.match(/^\/api\/content\/([^/]+)\/([a-z0-9-]+)$/);
@@ -334,21 +335,22 @@ export function cmsMiddleware() {
       if (path === '/api/admin/entities' && method === 'GET') return send(res, 200, allRows.all().map(row => summary(row, true)));
       if (path === '/api/admin/entities' && method === 'POST') {
         const data = await readBody(req), title = cleanText(data.title, 180), kind = data.kind;
-        if (!types[kind] || !title) throw fail('Hãy chọn loại và tên nội dung.');
+        if (!Object.hasOwn(types, kind) || !title) throw fail('Hãy chọn loại và tên nội dung.');
         const base = slugify(title); if (!base) throw fail('Tên cần có chữ hoặc số.');
         let slug = base; for (let suffix = 2; db.prepare('SELECT id FROM entities WHERE kind=? AND slug=?').get(kind, slug); suffix++) slug = `${base}-${suffix}`;
-        const document = JSON.stringify({ title, headline: '', summary: '', meta: '', cover: '', aliases: [], blocks: [], sources: [] });
+        const draft = { title, headline: '', summary: '', meta: '', cover: '', aliases: [], blocks: [], sources: [], ...(kind !== 'periods' && data.period ? { period: data.period } : {}) };
+        const document = JSON.stringify(validate(draft, false));
         const result = insert.run(kind, slug, null, document, null, now()); return send(res, 201, summary(getRow(result.lastInsertRowid), true));
       }
       const match = path.match(/^\/api\/admin\/entities\/(\d+)(?:\/(preview|revisions))?$/);
       if (match) {
         const row = getRow(match[1]);
         if (method === 'GET' && match[2] === 'preview') return send(res, 200, publicDocument(row, parse(row.draft)));
-        if (method === 'POST' && match[2] === 'preview') return send(res, 200, publicDocument(row, validate((await readBody(req)).document ?? {}, false)));
+        if (method === 'POST' && match[2] === 'preview') return send(res, 200, publicDocument(row, validate((await readBody(req)).document ?? {}, false, row)));
         if (method === 'GET' && match[2] === 'revisions') return send(res, 200, db.prepare('SELECT id,action,created,document FROM revisions WHERE entity_id=? ORDER BY id DESC').all(row.id).map(revision => ({ ...revision, document: parse(revision.document) })));
         if (method === 'GET' && !match[2]) return send(res, 200, { ...summary(row, true), document: normalizeRelated(parse(row.draft)), backlinks: backlinksFor(row), ...(row.kind === 'periods' ? { periodEvents: periodEvents(row.slug, true) } : {}) });
         if (method === 'PUT' && !match[2]) {
-          const data = await readBody(req), publishing = data.action === 'publish', document = validate(data.document ?? {}, publishing), serialized = JSON.stringify(document);
+          const data = await readBody(req), publishing = data.action === 'publish', document = validate(data.document ?? {}, publishing, row), serialized = JSON.stringify(document);
           const writer = typeof data.writer === 'string' && /^[a-zA-Z0-9-]{1,80}$/.test(data.writer) ? data.writer : '';
           const sequence = Number.isSafeInteger(data.sequence) && data.sequence > 0 ? data.sequence : 0;
           db.exec('BEGIN');

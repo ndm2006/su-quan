@@ -1,13 +1,14 @@
 import { bindReader, readerKinds, readerMarkup } from '../history/reader.js';
 import { inlineReferenceIds, normalizeRelated } from '../history/article-document.js';
 import { escape as e, bindSharedControls, photoMarkup } from '../history/components.js';
-import { byPlace, byPeriod, periods, places } from '../history/catalog.js';
+import { byPlace, byPeriod, regions, places, includePublishedCatalog } from '../history/catalog.js';
 import { mountComposer } from './composer.js';
 import { composePhotoComparison } from '../history/compose-image.js';
 
 const root = document.getElementById('admin-app');
 const placeOptions = (selected, type) => `<option value="">${type === 'header' ? 'Không hiển thị bản đồ đầu bài' : 'Chọn địa danh'}</option>${places.filter(place => type !== 'comparison' || place.archive).map(place => `<option value="${e(place.id)}"${selected === place.id ? ' selected' : ''}>${e(place.place)}</option>`).join('')}`;
 const kindOptions = selected => Object.entries(readerKinds).map(([kind, label]) => `<option value="${kind}"${kind === selected ? ' selected' : ''}>${label}</option>`).join('');
+const periodOptions = selected => '<option value="">Chưa phân thời kỳ</option>' + rows.filter(row => row.kind === 'periods').map(row => `<option value="${e(row.slug)}"${selected === row.slug ? ' selected' : ''}>${e(row.title)}</option>`).join('');
 let rows = [], mediaLibrary = [], edit = null, dirty = false, timer, saving = null, filterKind = '', filterQuery = '', filterState = '', filterPeriod = '';
 let composer, sequence = 0, pendingUploads = 0, inFlightPayload, dirtySince = 0, exitSequence = -1;
 const writer = crypto.randomUUID();
@@ -44,10 +45,11 @@ function renderList() {
 
 async function dashboard() {
   [rows, mediaLibrary] = await Promise.all([api('entities'), api('media')]);
+  includePublishedCatalog(rows.filter(row => row.published && !row.changed));
   root.innerHTML = `<header class="admin-header"><a class="admin-wordmark" href="/">Sử Quán</a><span>Quản trị nội dung</span><div><a href="/" target="_blank" rel="noopener">Xem website ↗</a><button type="button" id="logout">Đăng xuất</button></div></header><div class="admin-workspace"><aside class="admin-sidebar"><div class="admin-sidebar-heading"><h1>Thư viện</h1><button class="admin-primary" type="button" id="new-content">+ Tạo nội dung</button></div><label class="admin-search"><span>Tìm trong thư viện</span><input id="admin-query" type="search" placeholder="Tên, ID hoặc tên gọi khác"></label><div class="admin-filters"><label>Loại<select id="admin-kind"><option value="">Tất cả loại</option><option value="core-events">25 sự kiện nòng cốt</option>${kindOptions('')}</select></label><label>Trạng thái<select id="admin-state"><option value="">Tất cả</option><option value="published">Đã xuất bản</option><option value="draft">Bản nháp</option></select></label></div><div id="admin-list"></div></aside><main id="admin-editor" class="admin-editor"><div class="admin-empty"><h2>Chọn nội dung để biên tập</h2><p>Soạn hồ sơ, gắn tư liệu và kết nối các đối tượng lịch sử.</p></div></main></div><dialog id="admin-modal" class="admin-modal"></dialog>`;
   list = root.querySelector('#admin-list'); modal = root.querySelector('#admin-modal');
   const periodFilter = document.createElement('label');
-  periodFilter.innerHTML = `<span>Thời kỳ</span><select id="admin-period"><option value="">Tất cả thời kỳ</option>${periods.map(period => `<option value="${e(period.id)}">${e(rows.find(row => row.kind === 'periods' && row.slug === period.id)?.publishedTitle || period.name)}</option>`).join('')}</select>`;
+  periodFilter.innerHTML = `<span>Thời kỳ</span><select id="admin-period">${periodOptions(filterPeriod).replace('Chưa phân thời kỳ','Tất cả thời kỳ')}</select>`;
   root.querySelector('.admin-filters').append(periodFilter);
   periodFilter.querySelector('select').value = filterPeriod;
   periodFilter.addEventListener('change', event => { filterPeriod = event.target.value; renderList(); });
@@ -100,6 +102,12 @@ function renderEditor() {
   <section><div class="admin-section-top"><h3>Nguồn tham khảo</h3><button type="button" data-action="add-source">+ Thêm nguồn</button></div><div id="admin-sources"></div><p class="admin-muted">Dùng tùy chọn bên cạnh đoạn văn để gắn số thứ tự nguồn vào nội dung.</p></section></div>`;
   saveNotice = root.querySelector('#save-notice');
   const editor = root.querySelector('#admin-editor');
+  const settings = document.createElement('section');
+  settings.className = 'admin-fields';
+  settings.innerHTML = `<h3>Phân loại và bản đồ</h3>${edit.kind !== 'periods' ? `<label>Thời kỳ<select data-field="period">${periodOptions(doc.period ?? edit.period)}</select></label>` : ''}
+    <label><input type="checkbox" data-field="priority"${doc.priority || edit.priority ? ' checked' : ''}> Hồ sơ nòng cốt</label>
+    ${['places','streets'].includes(edit.kind) ? `<div><button type="button" data-action="geography">${doc.geo ? 'Sửa vị trí và nguồn bản đồ' : 'Thêm vị trí và nguồn bản đồ'}</button><p class="admin-muted">${doc.geo ? e(doc.geo.address || doc.geo.region) : 'Có thể thêm vị trí đã xác minh để xuất hiện trên bản đồ.'}</p></div>` : ''}`;
+  editor.querySelector('.admin-form > section').after(settings);
   if (edit.period && byPeriod[edit.period]) editor.querySelector('.admin-kicker').append(` · ${byPeriod[edit.period].name}`);
   if (edit.kind === 'periods') {
     const timeline = document.createElement('section');
@@ -114,7 +122,7 @@ function renderEditor() {
   renderRelated();
   editor.oninput = editor.onchange = event => {
     const target = event.target;
-    if (target.dataset.field) { const key = target.dataset.field; doc[key] = key === 'aliases' ? target.value.split(',').map(value => value.trim()).filter(Boolean) : target.value; changed(); if (key === 'cover') root.querySelector('#cover-upload').innerHTML = imageMarkup(doc.cover, 'cover', true); }
+    if (target.dataset.field) { const key = target.dataset.field; doc[key] = target.type === 'checkbox' ? target.checked : key === 'aliases' ? target.value.split(',').map(value => value.trim()).filter(Boolean) : target.value; changed(); if (key === 'cover') root.querySelector('#cover-upload').innerHTML = imageMarkup(doc.cover, 'cover', true); }
     else if (target.dataset.block !== undefined && target.dataset.prop === 'citations') { doc.blocks[Number(target.dataset.block)].citations = target.value.split(',').map(value => Number(value.trim())).filter(Boolean); changed(); }
     else if (target.dataset.source !== undefined) { doc.sources[Number(target.dataset.source)][target.dataset.prop] = target.value; changed(); }
     else if (target.dataset.credit) { const token = target.dataset.token; doc.mediaCredits[token] ??= mediaCredits(token); doc.mediaCredits[token][target.dataset.credit] = target.value; changed(); }
@@ -125,6 +133,7 @@ function renderEditor() {
     if (action === 'draft' || action === 'publish') { await save(action); return; }
     if (action === 'preview') { preview(); return; }
     if (action === 'history') { historyDialog(); return; }
+    if (action === 'geography') { geographyDialog(); return; }
     if (action === 'open-period-event') { await selectContent(index); return; }
     if (action === 'conclusion-link') { conclusionReference(); return; }
     if (action === 'remove-cover') { doc.cover = ''; root.querySelector('#cover-upload').innerHTML = imageMarkup('', 'cover', true); changed(); return; }
@@ -206,6 +215,7 @@ async function save(action) {
     try {
       const updated = await api(`entities/${current.id}`, 'PUT', payload);
       current.updated = updated.updated; current.published = updated.published; current.changed = updated.changed;
+      current.period = updated.period; current.priority = updated.priority;
       dirty = sequence !== sentSequence;
       dirtySince = dirty ? Date.now() : 0;
       if (dirty) backupDraft(); else removeLocal(backupKey(current.id));
@@ -301,8 +311,43 @@ function openMediaLibrary(onPick, requestedKind = '') {
   render();
 }
 function createDialog() {
-  showModal('Tạo nội dung', `<form id="create-form" class="admin-modal-form"><label>Loại nội dung<select name="kind">${kindOptions('stories')}</select></label><label>Tên nội dung<input name="title" required></label><p class="admin-muted">Mã ID và đường dẫn được tạo tự động.</p><button type="submit" class="admin-primary">Tạo bản nháp</button><p role="alert" class="admin-message"></p></form>`);
-  modal.querySelector('form').addEventListener('submit', async event => { event.preventDefault(); try { const row = await api('entities', 'POST', Object.fromEntries(new FormData(event.target))); rows.push(row); modal.close(); await selectContent(row.id); } catch (error) { modal.querySelector('[role=alert]').textContent = error.message; } });
+  showModal('Thêm đối tượng lịch sử', `<form id="create-form" class="admin-modal-form"><label>Loại nội dung<select name="kind">${kindOptions(Object.hasOwn(readerKinds, filterKind) ? filterKind : 'stories')}</select></label><label>Tên nội dung<input name="title" required maxlength="180"></label><label>Thời kỳ<select name="period">${periodOptions(filterPeriod)}</select></label><p class="admin-muted">Mã ID và đường dẫn được tạo tự động. Hồ sơ được lưu nháp trước khi xuất bản.</p><button type="submit" class="admin-primary">Tạo bản nháp</button><p role="alert" class="admin-message"></p></form>`);
+  modal.querySelector('form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.target, button = form.querySelector('button');
+    button.disabled = true;
+    try {
+      if (!(await flushDraft())) throw new Error('Hãy giải quyết bản nháp đang viết trước.');
+      const row = await api('entities', 'POST', Object.fromEntries(new FormData(form)));
+      rows.push(row); modal.close(); await selectContent(row.id);
+      root.querySelector('#admin-period').innerHTML = periodOptions(filterPeriod).replace('Chưa phân thời kỳ','Tất cả thời kỳ');
+    } catch (error) { form.querySelector('[role=alert]').textContent = error.message; button.disabled = false; }
+  });
+}
+function geographyDialog() {
+  const geo = edit.document.geo ?? {};
+  const street = edit.kind === 'streets';
+  showModal(street ? 'Hình học tuyến đường' : 'Vị trí địa danh', `<form class="admin-modal-form"><label>Địa phương<select name="region" required><option value="">Chọn địa phương</option>${regions.map(region => `<option value="${e(region.id)}"${geo.region === region.id ? ' selected' : ''}>${e(region.name)}</option>`).join('')}</select></label><label>Địa chỉ hoặc khu vực<input name="address" value="${e(geo.address)}"></label>${street ? `<label>Tọa độ tuyến (GeoJSON LineString, kinh độ trước vĩ độ)<textarea name="geometry" rows="5" required>${e(geo.geometry ? JSON.stringify(geo.geometry) : '')}</textarea></label><label>Nhân vật được đặt tên (nếu có)<select name="person"><option value="">Không chọn</option>${rows.filter(row => row.kind === 'people' && row.published).map(row => `<option value="${e(row.slug)}"${row.slug === geo.person ? ' selected' : ''}>${e(row.title)}</option>`).join('')}</select></label>` : `<label>Kinh độ<input name="lng" type="number" step="any" min="-180" max="180" value="${e(geo.coordinates?.[0])}" required></label><label>Vĩ độ<input name="lat" type="number" step="any" min="-90" max="90" value="${e(geo.coordinates?.[1])}" required></label>`}<label>Nguồn xác minh vị trí (URL)<input name="source" type="url" required value="${e(geo.source)}"></label><button type="submit" class="admin-primary">Lưu vị trí vào bản nháp</button><p role="alert"></p></form>`);
+  modal.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.target, data = Object.fromEntries(new FormData(form));
+    try {
+      const value = { region: data.region, address: data.address, source: data.source };
+      if (street) {
+        value.geometry = JSON.parse(data.geometry); value.person = data.person;
+        const lines = value.geometry.type === 'LineString' ? [value.geometry.coordinates] : value.geometry.type === 'MultiLineString' ? value.geometry.coordinates : [];
+        if (!lines.length || lines.some(line => line.length < 2 || line.some(point => point.length !== 2 || !point.every(Number.isFinite) || Math.abs(point[0]) > 180 || Math.abs(point[1]) > 90))) throw new Error('Hãy nhập GeoJSON LineString hoặc MultiLineString hợp lệ.');
+        if (JSON.stringify(value.geometry) === JSON.stringify(geo.geometry) && value.source === geo.source) value.tiles = geo.tiles;
+      }
+      else value.coordinates = [Number(data.lng), Number(data.lat)];
+      edit.document.geo = value;
+      if (!street && !byPlace[edit.slug]) {
+        includePublishedCatalog([{ ...edit, slug: edit.slug, kind: 'places', title: edit.document.title, aliases: edit.document.aliases ?? [], summary: edit.document.summary, geo: value }]);
+        edit.document.mapPlace = edit.slug;
+      }
+      modal.close(); renderEditor(); changed();
+    } catch (error) { form.querySelector('[role=alert]').textContent = error.message; }
+  });
 }
 function chooseReference(title, onPick, excluded = []) {
   showModal(title, '<div class="admin-modal-form"><label>Tìm tên hoặc ID<input type="search" id="ref-query" autofocus placeholder="Ví dụ: Chu Văn An"></label><label>Loại<select id="ref-kind"><option value="">Tất cả</option>'+kindOptions('')+'</select></label><div id="ref-list" class="admin-ref-list"></div></div>');

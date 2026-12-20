@@ -63,6 +63,7 @@ export const people = [
 export const regions = [
   { id: 'ha-noi', name: 'Hà Nội', center: [105.8523, 21.0288], centerName: 'Hồ Hoàn Kiếm' },
   { id: 'ninh-binh', name: 'Ninh Bình', center: [105.970031, 20.2708912], centerName: 'Quảng trường Đinh Tiên Hoàng' },
+  { id: 'thanh-hoa', name: 'Thanh Hóa', center: [105.407094, 19.929851], centerName: 'Lam Kinh' },
   { id: 'hue', name: 'Huế', center: [107.578, 16.468], centerName: 'Kinh thành Huế' },
   { id: 'da-nang', name: 'Đà Nẵng', center: [108.328, 15.877], centerName: 'Phố cổ Hội An' },
   { id: 'hai-phong', name: 'Hải Phòng', center: [106.76353, 20.9637], centerName: 'Bạch Đằng Giang' },
