@@ -179,3 +179,17 @@ Bản phát hành đầu tiên có dữ liệu biên tập mẫu gồm 31 địa
 - Quản trị nội dung một tài khoản; người đọc có thể sử dụng website mà không cần đăng nhập.
 - Hồ sơ nội dung có thể mở rộng qua CMS. Việc mở rộng hình học, marker và tuyến phố trên bản đồ sử dụng dữ liệu biên tập trong mã nguồn.
 - Kho mã này lưu phiên bản đầu tiên của dự án. Các dữ liệu cục bộ và bản sao lưu của quản trị viên cần được quản lý riêng.
+
+## Hồ sơ cuối kỳ nhóm 57
+
+- [Website demo – vai trò người đọc](https://su-quan.ndmuoi06.workers.dev/) (không cần tài khoản).
+- [Video demo đã quay](https://youtu.be/bSF1dqLusP0).
+- [Quản trị CMS](https://su-quan.ndmuoi06.workers.dev/admin/) – bản trực tuyến yêu cầu tài khoản quản trị được nhóm cấp riêng; có thể trải nghiệm quản trị cục bộ qua hướng dẫn cài đặt phía trên.
+- [Khai báo sử dụng AI](AI_USAGE.md), [kết quả kiểm thử thủ công](report/Test_Report.md), [khảo sát người dùng](report/User_Survey.md), [review chéo nhóm 26](report/ReviewCheo_N26.md), [ảnh minh chứng](docs/minh-chung-cuoi-ky/README.md), [hồ sơ kỹ thuật bổ sung](report/HoSo_KyThuat.md).
+
+| Đã làm | Chưa làm / cần hoàn thiện |
+|---|---|
+| Website công khai, bản đồ, tìm kiếm, hồ sơ liên kết, ảnh Xưa và Nay | Bộ lọc toàn bản đồ theo mốc thời gian; đồ thị tri thức trực quan |
+| 134 hồ sơ xuất bản, CMS quản trị và nguồn tư liệu | Bổ sung ảnh đại diện, nâng chất lượng một số hồ sơ |
+| Khảo sát 7 phản hồi, video demo, kiểm thử thủ công 24 bước | Kiểm thử lại TC-01.5 (Fail); khảo sát mở rộng, kiểm thử tải và phục hồi theo mục tiêu |
+| Kiểm thử tự động được ghi nhận tại docs và tài liệu liên quan | Xác nhận PR môn học, CI và commit nộp chính thức |
