@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "su-quan",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-12-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "account_id": "9318f9aa097c66961079f8b632f14bf5",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/admin", "/ho-so/*", "/su-kien*", "/dia-danh/*", "/nhan-vat*", "/ten-duong/*", "/bai-viet/*", "/thoi-ky*", "/ban-do", "/xua-va-nay*", "/chuyen-lich-su*", "/tim-kiem*"]
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "su-quan-db",
+    "database_id": "68f31f52-f686-4cf7-be85-16c651f730c9"
+  }],
+  "vars": { "SU_QUAN_ADMIN_USER": "admin" }
+}

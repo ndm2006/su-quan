@@ -2,6 +2,8 @@
 
 **Phiên bản 1.0.0** · Website tương tác về lịch sử Việt Nam, xây dựng bằng JavaScript, MapLibre và SQLite.
 
+Website công khai trên Cloudflare Workers và D1 tại [Sử Quán](https://su-quan.ndmuoi06.workers.dev/). Trang [quản trị trực tuyến](https://su-quan.ndmuoi06.workers.dev/admin/) sử dụng chung D1 với trang người đọc.
+
 Sử Quán giúp người đọc bắt đầu từ những địa danh, tuyến phố hoặc hình ảnh quen thuộc để khám phá các sự kiện và nhân vật lịch sử gắn với chúng. Trải nghiệm kết hợp bản đồ hiện đại, ảnh tư liệu xưa và nay, hồ sơ lịch sử một cột và các liên kết tri thức giữa nội dung.
 
 ![Giao diện trang chủ Sử Quán 1.0.0](docs/v1-screenshots/trang-chu.png)
@@ -22,6 +24,8 @@ Sử Quán giúp người đọc bắt đầu từ những địa danh, tuyến 
 Giao diện sử dụng tông đen, trắng và trắng ngà, với phông chữ Be Vietnam Pro và Newsreader. Bố cục thích ứng với màn hình máy tính và điện thoại.
 
 ## Cài đặt và chạy
+
+Hướng dẫn vận hành, triển khai lại và sao lưu dữ liệu trực tuyến có tại [Cloudflare Workers và D1](docs/cloudflare.md).
 
 ### Yêu cầu
 
