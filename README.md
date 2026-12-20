@@ -23,7 +23,7 @@ Sử Quán giúp người đọc bắt đầu từ những địa danh, tuyến 
 
 Thư viện có 134 hồ sơ đã xuất bản, trong đó 100 hồ sơ nòng cốt gồm 25 sự kiện, 25 địa danh, 18 nhân vật, 13 tuyến đường, 10 chuyên đề và 9 thời kỳ. Các bài bổ trợ vẫn có đường dẫn và liên kết đọc tiếp. Mọi danh mục đọc dữ liệu đã xuất bản từ CMS; người quản trị có thể tạo hồ sơ mới, phân thời kỳ và bổ sung hình học có nguồn cho địa danh hoặc đường phố. Xem [kiểm kê hồ sơ](docs/kiem-ke-noi-dung.md).
 
-Giao diện sử dụng tông đen, trắng và trắng ngà, với phông chữ Be Vietnam Pro và Newsreader. Bố cục thích ứng với màn hình máy tính và điện thoại.
+Giao diện dùng bảng màu sáng thống nhất từ Bản đồ lịch sử, nền trắng và xám ngà, chữ than đậm, liên kết xanh cổ vịt và các trạng thái bản đồ có màu phân biệt. Phông chữ Be Vietnam Pro và Newsreader, bố cục thích ứng với màn hình máy tính và điện thoại.
 
 ## Cài đặt và chạy
 

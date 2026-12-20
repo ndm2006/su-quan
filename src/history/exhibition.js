@@ -16,7 +16,7 @@ const arrow = '<span aria-hidden="true" class="sq-exhibit-arrow">↗</span>';
 export function home() {
   const feature = byStory['qua-cau-long-bien'];
   return `<div class="sq-exhibition">
-    <div class="sq-exhibit-dark">
+    <div class="sq-exhibit-main">
       <div class="sq-exhibit-grid sq-wrap">
         <section class="sq-exhibit-intro" data-exhibit-section="intro">
           <p class="sq-exhibit-kicker">Hà Nội · Văn Miếu – Quốc Tử Giám</p>

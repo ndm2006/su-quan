@@ -152,7 +152,8 @@ function cmsCards(rows, person = false) {
     const href = person ? pathFor.people(row.slug) : row.kind === 'stories' ? pathFor.stories(row.slug) : row.href;
     const imageClass = person ? 'sq-portrait' : 'sq-story-image';
     const photo = row.kind === 'people' ? byPerson[row.slug]?.photo : byPlace[row.cover]?.photo;
-    return `<article class="${person ? 'sq-person-card' : 'sq-story-card'}"><a href="${e(href)}">${row.coverMedia ? libraryPhoto(row.coverMedia, imageClass) : photo ? photoMarkup(photo, row.title, imageClass) : ''}<div><small>${e(row.meta || readerKinds[row.kind])}</small><h3>${e(row.title)}</h3><p>${e(row.headline === row.title ? row.summary : row.headline || row.summary)}</p></div></a></article>`;
+    const description = ['places','streets'].includes(row.kind) ? row.summary || row.headline : row.headline === row.title ? row.summary : row.headline || row.summary;
+    return `<article class="${person ? 'sq-person-card' : 'sq-story-card'}"><a href="${e(href)}">${row.coverMedia ? libraryPhoto(row.coverMedia, imageClass) : photo ? photoMarkup(photo, row.title, imageClass) : ''}<div><small>${e(row.meta || readerKinds[row.kind])}</small><h3>${e(row.title)}</h3><p>${e(description)}</p></div></a></article>`;
   }).join('')}</div>`;
 }
 
