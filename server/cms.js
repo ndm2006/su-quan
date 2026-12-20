@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { places, people, events, streets, stories, periods, pairs, byPlace, byPerson, storySources, comparisonPhoto, positionRoles, eventsForPerson, eventsForPlace, placesForPerson } from '../src/history/catalog.js';
 import { vanMieu } from './van-mieu.js';
+import { coreEvents, coreEventIds } from '../src/history/data/core-events.js';
 import { articleReferenceIds, normalizeRelated, readingDocument } from '../src/history/article-document.js';
 
 const types = { places: 'dia-danh', people: 'nhan-vat', events: 'su-kien', streets: 'ten-duong', stories: 'bai-viet', periods: 'thoi-ky' };
@@ -205,6 +206,44 @@ export function cmsMiddleware() {
       }
       db.prepare("INSERT INTO metadata VALUES('article-relations-v1')").run();
     }
+    if (!db.prepare("SELECT key FROM metadata WHERE key='core-events-v3'").get()) {
+      const hasRevision = db.prepare('SELECT 1 FROM revisions WHERE entity_id=? LIMIT 1');
+      const update = db.prepare('UPDATE entities SET draft=?,published=?,updated=? WHERE id=?');
+      for (const event of coreEvents) {
+        const row = entityByKey.get(`events:${event.id}`);
+        if (!row || row.customized || hasRevision.get(row.id) || row.draft !== row.published || !row.published) continue;
+        const mapPlace = event.locations[0]?.[0] ?? '';
+        const coverPhoto = byPlace[mapPlace]?.photo;
+        const coverAsset = coverPhoto && assetByKey.get(`photo:${photoPath(coverPhoto)}`);
+        const blocks = event.sections.flatMap(([heading, body, citations]) => [
+          { type: 'heading', text: heading, citations: [] },
+          ...body.split('\n\n').map(text => ({ type: 'paragraph', text, citations })),
+        ]);
+        blocks.push({ type: 'heading', text: 'Các mốc chính', citations: [] },
+          { type: 'timeline', text: event.timeline, citations: event.sources.map((_, index) => index + 1) });
+        blocks.push(...event.locations.map(([text, mapRole]) => ({ type: 'map', text, mapRole, citations: [] })));
+        const keys = [...event.related, ...event.people.map(id => `people:${id}`),
+          ...event.locations.map(([id]) => `places:${id}`), `periods:${event.period}`];
+        const relatedIds = [...new Set(keys.map(key => entityByKey.get(key)).filter(target => target?.published).map(target => Number(target.id)))].filter(id => id !== Number(row.id));
+        const doc = resolveSeedLinks({ title: event.title, headline: event.headline, summary: event.summary,
+          conclusion: event.conclusion, meta: event.date, aliases: event.aliases,
+          cover: coverAsset?.source && coverAsset?.author && coverAsset?.license ? `media:${coverAsset.id}` : '',
+          mapPlace, blocks, sources: event.sources, relatedIds, relatedNotes: '', mediaCredits: {} });
+        if (/\[\[\w+:[a-z0-9-]+\|/.test(JSON.stringify(doc))) throw new Error(`Unresolved event link: ${event.id}`);
+        const content = JSON.stringify(doc);
+        update.run(content, content, now(), row.id);
+      }
+      // Keep the earlier Hàng Ngang record and URL, and connect it to the expanded profile.
+      const previous = entityByKey.get('events:soan-tuyen-ngon');
+      const combined = entityByKey.get('events:cong-bo-tuyen-ngon');
+      if (previous && combined?.published && !previous.customized && !hasRevision.get(previous.id) && previous.draft === previous.published) {
+        const doc = normalizeRelated(parse(previous.draft));
+        doc.relatedIds = [...new Set([...doc.relatedIds, Number(combined.id)])];
+        const content = JSON.stringify(doc);
+        update.run(content, content, now(), previous.id);
+      }
+      db.prepare("INSERT INTO metadata VALUES('core-events-v3')").run();
+    }
     db.exec('COMMIT');
   } catch (error) { db.exec('ROLLBACK'); throw error; }
 
@@ -231,7 +270,7 @@ export function cmsMiddleware() {
   const summary = (row, admin = false) => {
     const doc = parse(admin ? row.draft : row.published);
     const cover = customMedia(doc.cover);
-    return { id: Number(row.id), kind: row.kind, slug: row.slug, href: hrefFor(row), title: doc.title, headline: doc.headline, summary: doc.summary, cover: doc.cover, ...(cover ? { coverMedia: creditedMedia(doc, cover) } : {}), meta: doc.meta, aliases: doc.aliases ?? [], updated: row.updated, customized: !!row.customized, ...(admin ? { published: !!row.published, publishedTitle: parse(row.published)?.title ?? '', changed: row.draft !== row.published, draftWriter: row.draft_writer, draftSequence: row.draft_sequence } : {}) };
+    return { id: Number(row.id), kind: row.kind, slug: row.slug, href: hrefFor(row), title: doc.title, headline: doc.headline, summary: doc.summary, cover: doc.cover, ...(cover ? { coverMedia: creditedMedia(doc, cover) } : {}), meta: doc.meta, aliases: doc.aliases ?? [], updated: row.updated, customized: !!row.customized, core: row.kind === 'events' && coreEventIds.includes(row.slug), ...(admin ? { published: !!row.published, publishedTitle: parse(row.published)?.title ?? '', changed: row.draft !== row.published, draftWriter: row.draft_writer, draftSequence: row.draft_sequence } : {}) };
   };
   const references = articleReferenceIds;
   const backlinksFor = row => allRows.all().filter(target => target.published && target.id !== row.id && references(parse(target.published)).includes(Number(row.id))).map(target => summary(target));
@@ -305,7 +344,8 @@ export function cmsMiddleware() {
     if (!url.pathname.startsWith('/api/')) return next();
     const path = url.pathname, method = req.method;
     try {
-      if (method === 'GET' && path === '/api/content') return send(res, 200, allRows.all().filter(row => row.published && row.customized).map(row => summary(row)));
+      if (method === 'GET' && path === '/api/content') return send(res, 200, allRows.all().filter(row => row.published && (row.customized || (row.kind === 'events' && coreEventIds.includes(row.slug)))).map(row => summary(row)));
+      if (method === 'GET' && path === '/api/events/core') return send(res, 200, coreEventIds.map(slug => entityByKey.get(`events:${slug}`)).filter(row => row?.published).map(row => summary(row)));
       const publicMatch = path.match(/^\/api\/content\/([^/]+)\/([a-z0-9-]+)$/);
       if (method === 'GET' && publicMatch) {
         const kind = Object.keys(types).find(key => types[key] === publicMatch[1]);

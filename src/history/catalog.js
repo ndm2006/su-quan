@@ -3,6 +3,7 @@ import portraits from './data/portraits.json' with { type: 'json' };
 import placeAreas from './data/place-areas.json' with { type: 'json' };
 import streets from './data/streets.json' with { type: 'json' };
 import { additionalPlaces, events as authoredEvents, everyday, pairs, people as authoredPeople, periods, positionRoles, regions, sources, stories } from './data/editorial.js';
+import { coreEvents, coreEventIds } from './data/core-events.js';
 import { haversine, linesOf, normalize } from '../../quanh-ta/geography.js';
 
 const index = rows => Object.assign(Object.create(null), Object.fromEntries(rows.map(row => [row.id, row])));
@@ -57,7 +58,7 @@ export const places = [...original, ...additionalPlaces.map(place => ({
 }))];
 export const byPlace = index(places);
 
-export const events = [...authoredEvents, ...original.filter(place => mappedLegacy[place.id]).map(place => ({
+const legacyEvents = [...authoredEvents, ...original.filter(place => mappedLegacy[place.id]).map(place => ({
   id: place.id,
   name: place.event,
   date: place.date,
@@ -71,6 +72,15 @@ export const events = [...authoredEvents, ...original.filter(place => mappedLega
   ...event,
   sources: unique([...sourcesFor(event.refs), ...event.locations.flatMap(([id]) => byPlace[id].sources)]),
 }));
+const coreCatalog = coreEvents.map(event => ({
+  id: event.id, name: event.title, date: event.date, period: event.period,
+  context: event.summary, significance: event.conclusion.replace(/\[\[[^|]+\|([^\]]+)\]\]/g, '$1'),
+  people: event.people, locations: event.locations, sources: event.sources, aliases: event.aliases, core: true,
+}));
+const coreById = index(coreCatalog);
+export const events = [...legacyEvents.map(event => coreById[event.id] ?? event),
+  ...coreCatalog.filter(event => !legacyEvents.some(previous => previous.id === event.id))];
+export { coreEventIds };
 export const byEvent = index(events);
 export const occurrences = events.flatMap(event => event.locations.map(([id, role, geometry]) => ({
   id: `${event.id}:${id}`, event: event.id, place: id, role, name: event.name,
@@ -99,7 +109,7 @@ function searchable(kind, row, name, fields = []) {
 const searchIndex = [
   ...people.map(row => searchable('people', row, row.name, [row.intro, ...row.aliases])),
   ...places.map(row => searchable('places', row, row.place, [row.city, row.historicPlace, ...row.aliases])),
-  ...events.map(row => searchable('events', row, row.name, [row.date, ...row.people.map(id => byPerson[id].name)])),
+  ...events.map(row => searchable('events', row, row.name, [row.date, ...(row.aliases ?? []), ...row.people.map(id => byPerson[id].name)])),
   ...streets.map(row => searchable('streets', row, row.name, [byRegion[row.region].name, byPerson[row.person].name, row.area])),
   ...stories.map(row => searchable('stories', row, row.title, [row.topic])),
   ...periods.map(row => searchable('periods', row, row.name, [row.years])),

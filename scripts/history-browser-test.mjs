@@ -186,7 +186,7 @@ try {
         assert.match(await page.locator('[data-caption=now]').innerText(), /2014.*Văn Miếu/);
         assert.equal(await page.locator('.sq-exhibit-range').count(), 0);
         await page.getByRole('button', { name: 'Thế kỷ XIV' }).click();
-        await page.getByRole('heading', { name: 'Chu Văn An và việc dạy học thời Trần' }).waitFor();
+        await page.getByRole('heading', { name: 'Chu Văn An và giáo dục thời Trần' }).waitFor();
         const reading = page.getByRole('button', { name: 'Đọc hồ sơ' });
         await reading.scrollIntoViewIfNeeded();
         const savedScroll = await page.evaluate(() => scrollY);
@@ -455,6 +455,22 @@ try {
     await goto(page, '/su-kien/tong-khoi-nghia');
     assert.match(await page.locator('.reader-body').innerText(), /Nơi diễn ra sự kiện/);
     assert(await page.locator('.source-list a').count() > 0);
+  });
+
+  await test('Sự kiện nòng cốt · tìm kiếm và bản đồ liên vùng', async () => {
+    await goto(page, '/su-kien/bach-dang-1288');
+    await page.locator('.reader-map').first().waitFor();
+    await page.locator('.reader-map a[href*="vi-tri=bai-coc-yen-giang"]').click();
+    await page.locator('#area-label').filter({ hasText: 'Quảng Ninh' }).waitFor();
+    assert(await page.locator('[data-event]').count() > 0);
+    await page.goBack();
+    await page.locator('.reader-map a[href*="vi-tri=bach-dang-giang"]').click();
+    await page.locator('#area-label').filter({ hasText: 'Hải Phòng' }).waitFor();
+    assert(await page.locator('[data-event]').count() > 0);
+    for (const query of ['Điện Biên Phủ', 'dien bien phu']) {
+      await goto(page, '/tim-kiem?q=' + encodeURIComponent(query));
+      await page.locator('#search-results a[href="/ho-so/su-kien/dien-bien-phu"]').waitFor();
+    }
   });
 
   await test('TC-02–03 · GPS chủ động, cấp quyền mô phỏng và từ chối', async () => {

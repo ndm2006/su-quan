@@ -1,4 +1,11 @@
 export const sources = {
+  bachDangGiang: ['Cục Di sản văn hóa · Khu di tích Bạch Đằng Giang', 'https://dsvh.gov.vn/khu-di-tich-bach-dang-giang-thanh-pho-hai-phong-22042'],
+  yenGiang: ['Hồ sơ đề cử di sản Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc, mục 18', 'https://uongbi.gov.vn/ckfinder/userfiles/files/H%E1%BB%93%20s%C6%A1%20UNESCO%20g%E1%BB%ADi%20tr%C3%ACnh.pdf#page=130'],
+  rachGam: ['Cục Di sản văn hóa · Di tích chiến thắng Rạch Gầm – Xoài Mút', 'https://dsvh.gov.vn/di-tich-lich-su-dia-diem-chien-thang-rach-gam-xoai-mut-2986'],
+  dienHai: ['Kho dữ liệu Văn hóa số Quốc gia · Thành Điện Hải', 'https://dt.gov.vn/data/thanh-dien-hai'],
+  doiA1: ['Ban Quản lý di tích Điện Biên · Di tích Đồi A1', 'https://bqldt.svhttdl.dienbien.gov.vn/portal/pages/2022-1-17/Di-tich-Doi-A1-duoc-cong-nhan-la-diem-du-lich-cua-hjkyc3brzqc2.aspx'],
+  dinhDocLap: ['Di tích lịch sử Dinh Độc Lập · Thông tin tham quan', 'https://dinhdoclap.gov.vn/gio-tham-quan/'],
+  phanBoiChauMemorial: ['Khám phá Huế · Khu lưu niệm danh nhân Phan Bội Châu', 'https://khamphahue.com.vn/Hue-24h/Thong-bao/tid/Khu-luu-niem-danh-nhan-Phan-Boi-Chau.html/pid/234/cid/147'],
   hoaLu: ['Cục Di sản văn hóa · Cố đô Hoa Lư', 'https://dsvh.gov.vn/di-tich-lich-su-va-kien-truc-nghe-thuat-co-do-hoa-lu-2952'],
   trangAn: ['UNESCO · Quần thể danh thắng Tràng An', 'https://whc.unesco.org/en/list/1438/'],
   thangLong: ['Trung tâm Bảo tồn di sản Thăng Long – Hà Nội · Quá trình chọn kinh đô', 'https://hoangthanhthanglong.vn/qua-trinh-tim-chon-kinh-do-muon-doi-cua-dat-nuoc/'],
@@ -29,7 +36,7 @@ export const periods = [
   { id: 'tay-son', name: 'Tây Sơn', years: '1778–1802', description: 'Dấu vết chiến thắng mùa xuân Kỷ Dậu trên bản đồ ngày nay.' },
   { id: 'nguyen', name: 'Triều Nguyễn', years: '1802–1945', description: 'Từ kinh thành Huế đến những thay đổi ở Hà Nội thế kỷ XIX.' },
   { id: 'can-dai', name: 'Việt Nam đầu thế kỷ XX', years: '1900–1945', description: 'Đô thị, trường học và những con đường tìm đổi thay.' },
-  { id: 'doc-lap', name: 'Độc lập và kháng chiến', years: '1945–1954', description: 'Những nơi gắn với Cách mạng tháng Tám, ngày Độc lập và tiếp quản Thủ đô.' },
+  { id: 'doc-lap', name: 'Độc lập và kháng chiến', years: '1945–1975', description: 'Những nơi gắn với Cách mạng tháng Tám, ngày Độc lập, kháng chiến và thống nhất đất nước.' },
 ];
 
 const person = (id, name, years, period, topic, aliases, question, intro, stages, legacy, related, refs) =>
@@ -58,12 +65,24 @@ export const regions = [
   { id: 'ninh-binh', name: 'Ninh Bình', center: [105.970031, 20.2708912], centerName: 'Quảng trường Đinh Tiên Hoàng' },
   { id: 'hue', name: 'Huế', center: [107.578, 16.468], centerName: 'Kinh thành Huế' },
   { id: 'da-nang', name: 'Đà Nẵng', center: [108.328, 15.877], centerName: 'Phố cổ Hội An' },
+  { id: 'hai-phong', name: 'Hải Phòng', center: [106.76353, 20.9637], centerName: 'Bạch Đằng Giang' },
+  { id: 'quang-ninh', name: 'Quảng Ninh', center: [106.795833, 20.948611], centerName: 'Bãi cọc Yên Giang' },
+  { id: 'dong-thap', name: 'Đồng Tháp', center: [106.24792, 10.32506], centerName: 'Rạch Gầm – Xoài Mút' },
+  { id: 'dien-bien', name: 'Điện Biên', center: [103.01786, 21.38317], centerName: 'Đồi A1' },
+  { id: 'ho-chi-minh', name: 'TP. Hồ Chí Minh', center: [106.695274, 10.776944], centerName: 'Dinh Độc Lập' },
 ];
 
 const place = (id, name, region, coordinates, category, address, summary, today, refs, coordinateSource, extra = {}) =>
   ({ id, place: name, historicPlace: name, region, coordinates, category, address, summary, today, refs, coordinateSource, ...extra });
 
 export const additionalPlaces = [
+  place('bach-dang-giang', 'Khu di tích Bạch Đằng Giang', 'hai-phong', [106.76353,20.9637], 'Tưởng niệm', 'Khu vực Tràng Kênh, Hải Phòng', 'Khu di tích tưởng niệm các chiến thắng trên sông Bạch Đằng và các nhân vật gắn với lịch sử vùng sông.', 'Điểm tọa độ chỉ khu tưởng niệm hiện đại, không xác định trận địa cọc năm 938 hoặc 1288.', ['bachDangGiang'], 'https://www.openstreetmap.org/way/1121560749', { directionsVerified: false }),
+  place('bai-coc-yen-giang', 'Bãi cọc Yên Giang', 'quang-ninh', [106.795833,20.948611], 'Lịch sử', 'Khu vực Yên Giang, Quảng Ninh', 'Một trong các bãi cọc thuộc Khu di tích lịch sử Bạch Đằng, gắn với trận thủy chiến năm 1288.', 'Tọa độ từ hồ sơ đề cử di sản (20°56′55″B, 106°47′45″Đ), chỉ điểm bãi cọc hiện tại.', ['yenGiang'], 'https://uongbi.gov.vn/ckfinder/userfiles/files/H%E1%BB%93%20s%C6%A1%20UNESCO%20g%E1%BB%ADi%20tr%C3%ACnh.pdf#page=130', { directionsVerified: false }),
+  place('rach-gam-xoai-mut', 'Khu di tích Rạch Gầm – Xoài Mút', 'dong-thap', [106.24792,10.32506], 'Tưởng niệm', 'Khu vực Kim Sơn, Đồng Tháp', 'Di tích tưởng niệm chiến thắng năm 1785 của lực lượng Tây Sơn trên sông Tiền.', 'Điểm ghim theo công viên tưởng niệm hiện đại; chiến trường trải rộng trên sông.', ['rachGam'], 'https://www.openstreetmap.org/node/2722754966', { directionsVerified: false }),
+  place('thanh-dien-hai', 'Thành Điện Hải', 'da-nang', [108.2218,16.0763], 'Lịch sử', 'Khu vực thành Điện Hải, Đà Nẵng', 'Thành ghi dấu hoạt động phòng thủ trong cuộc chiến 1858–1860.', 'Điểm ghim di tích hiện đại theo dữ liệu văn hóa số. Thành đã thay đổi qua nhiều giai đoạn sử dụng.', ['dienHai'], 'https://dt.gov.vn/data/thanh-dien-hai', { directionsVerified: false }),
+  place('doi-a1', 'Đồi A1 – Điện Biên Phủ', 'dien-bien', [103.01786,21.38317], 'Lịch sử', 'Khu vực đồi A1, Điện Biên', 'Đồi A1 là di tích thành phần của chiến trường Điện Biên Phủ.', 'Điểm ghim chỉ khu di tích hiện nay, một phần của chiến trường năm 1954.', ['doiA1'], 'https://www.openstreetmap.org/way/640290256', { directionsVerified: false }),
+  place('dinh-doc-lap', 'Dinh Độc Lập', 'ho-chi-minh', [106.695274,10.776944], 'Lịch sử', 'Dinh Độc Lập, phường Bến Thành, TP. Hồ Chí Minh', 'Dinh ghi dấu sự kiện kết thúc chiến tranh ngày 30/4/1975.', 'Điểm đại diện khuôn viên di tích hiện nay.', ['dinhDocLap'], 'https://www.latlong.net/place/independence-palace-ho-chi-minh-city-vietnam-1279.html', { directionsVerified: false }),
+  place('nha-luu-niem-phan-boi-chau', 'Nhà lưu niệm Phan Bội Châu tại Huế', 'hue', [107.582497,16.451372], 'Tưởng niệm', '119 đường Phan Bội Châu, Huế', 'Nơi Phan Bội Châu sống trong những năm bị quản thúc, lưu giữ ký ức về cuộc đời và hoạt động của ông.', 'Vị trí tương đối theo ảnh định vị năm 2024; chưa xác minh điểm vào. Đây không phải nơi diễn ra phong trào Đông Du.', ['phanBoiChauMemorial'], 'https://commons.wikimedia.org/wiki/File:Hu%E1%BA%BF_-_Nh%C3%A0_l%C6%B0u_ni%E1%BB%87m_C%E1%BB%A5_Phan_B%E1%BB%99i_Ch%C3%A2u_(2024)_-_img_02.jpg', { directionsVerified: false }),
   place('hoa-lu', 'Cố đô Hoa Lư', 'ninh-binh', [105.9055,20.2847], 'Kiến trúc', 'Khu di tích Cố đô Hoa Lư, Ninh Bình', 'Hoa Lư là kinh đô của Đại Cồ Việt dưới thời Đinh và Tiền Lê.', 'Điểm ghim dẫn vào khu đền vua Đinh và vua Lê. Ranh giới hiển thị là khu di tích hiện được ghi nhận trong OpenStreetMap.', ['hoaLu','trangAn'], 'https://www.openstreetmap.org/way/1362974362', { historicPlace: 'Kinh đô Hoa Lư' }),
   place('den-vua-dinh', 'Đền vua Đinh Tiên Hoàng', 'ninh-binh', [105.90555,20.28470], 'Tưởng niệm', 'Khu di tích Cố đô Hoa Lư, Ninh Bình', 'Đền thờ Đinh Tiên Hoàng được dựng trong khu vực cố đô.', 'Đây là điểm tưởng niệm. Tọa độ chỉ ngôi đền hiện nay.', ['hoaLu'], 'https://www.openstreetmap.org/way/772041809'),
   place('den-vua-le', 'Đền vua Lê Đại Hành', 'ninh-binh', [105.90578,20.28623], 'Tưởng niệm', 'Khu di tích Cố đô Hoa Lư, Ninh Bình', 'Đền tưởng niệm vua Lê Đại Hành và các nhân vật triều Tiền Lê.', 'Có thể tìm hiểu việc chuyển giao từ nhà Đinh sang Tiền Lê tại đây.', ['hoaLu'], 'https://www.openstreetmap.org/way/772041801'),

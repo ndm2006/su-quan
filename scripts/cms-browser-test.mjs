@@ -4,6 +4,9 @@ import { access, mkdtemp, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
+import { DatabaseSync } from 'node:sqlite';
+import { coreEvents } from '../src/history/data/core-events.js';
+import { cmsMiddleware } from '../server/cms.js';
 
 const base = 'http://127.0.0.1:4196';
 const dataDir = await mkdtemp(join(tmpdir(), 'su-quan-cms-'));
@@ -47,6 +50,60 @@ try {
   await page.getByLabel('Mật khẩu').fill('local-test-password');
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
   await page.getByRole('heading', { name: 'Văn Miếu – Quốc Tử Giám', exact: true }).waitFor();
+  const core = await (await page.request.get(base + '/api/events/core')).json();
+  assert.deepEqual(core.map(row => row.slug), coreEvents.map(event => event.id));
+  await page.locator('#admin-kind').selectOption('core-events');
+  assert.equal(await page.locator('#admin-list [data-edit]').count(), 25);
+  await page.locator('#admin-kind').selectOption('');
+  for (const row of core) {
+    const publicRecord = await (await page.request.get(base + '/api/content/su-kien/' + row.slug)).json();
+    const adminRecord = await (await page.request.get(base + '/api/admin/entities/' + row.id)).json();
+    assert.equal(publicRecord.id, adminRecord.id);
+    assert.equal(publicRecord.document.title, adminRecord.document.title);
+    assert.equal(publicRecord.document.summary, adminRecord.document.summary);
+    assert.equal(publicRecord.document.conclusion, adminRecord.document.conclusion);
+    assert.deepEqual(publicRecord.document.blocks, adminRecord.document.blocks);
+    assert.deepEqual(publicRecord.document.sources, adminRecord.document.sources);
+    assert(publicRecord.document.blocks.filter(block => block.type === 'heading').length >= 4);
+    assert(publicRecord.document.blocks.some(block => block.type === 'timeline'));
+    assert(publicRecord.document.blocks.some(block => block.type === 'map' && block.mapRole));
+    assert(publicRecord.document.sources.length >= 2);
+    assert(publicRecord.backlinks.some(link => core.some(other => other.id === link.id)));
+    assert(Object.keys(publicRecord.links).length >= 2);
+    for (const block of publicRecord.document.blocks) {
+      assert(block.citations.every(index => publicRecord.document.sources[index - 1]));
+      for (const match of block.text.matchAll(/\[\[(\d+)\|[^\]]+\]\]/g)) assert(publicRecord.links[match[1]]);
+    }
+    assert(!/\[\[\w+:/.test(JSON.stringify(publicRecord.document)));
+  }
+  const visitor = await context.newPage();
+  await visitor.goto(base + '/su-kien', { waitUntil: 'domcontentloaded' });
+  await visitor.locator('#core-event-list .sq-timeline li').first().waitFor();
+  assert.equal(await visitor.locator('#core-event-list .sq-timeline li').count(), 25);
+  for (const row of core) {
+    await visitor.goto(base + row.href, { waitUntil: 'domcontentloaded' });
+    await visitor.locator('.reader-hero h1').waitFor();
+    assert.equal(await visitor.locator('.reader-hero h1').innerText(), row.headline);
+    assert(await visitor.locator('.reader-sources li').count() >= 2);
+    assert(await visitor.locator('.reader-map a.sq-button').count() >= 1);
+  }
+  await visitor.close();
+  const selectedEvent = core.find(row => row.slug === 'bach-dang-938');
+  const editEventUrl = base + '/api/admin/entities/' + selectedEvent.id;
+  const eventDocument = await (await page.request.get(editEventUrl)).json();
+  const editedTitle = eventDocument.document.title + ' (kiểm thử)';
+  const trial = { ...eventDocument.document, title: editedTitle };
+  const savedDraft = await page.request.put(editEventUrl, { data: { action: 'draft', document: trial, updated: eventDocument.updated } });
+  assert(savedDraft.ok());
+  assert.equal((await savedDraft.json()).title, editedTitle);
+  const readUrl = base + '/api/content/su-kien/bach-dang-938';
+  assert.equal((await (await page.request.get(readUrl)).json()).title, selectedEvent.title);
+  const current = await (await page.request.get(editEventUrl)).json();
+  const eventPublished = await page.request.put(editEventUrl, { data: { action: 'publish', document: trial, updated: current.updated } });
+  assert(eventPublished.ok());
+  assert.equal((await (await page.request.get(readUrl)).json()).title, editedTitle);
+  assert.equal((await (await page.request.get(base + '/api/events/core')).json()).find(row => row.id === selectedEvent.id).title, editedTitle);
+  console.log('CORE EVENTS PASS · 25 published profiles, admin parity, references, map links and browser rendering');
   if (screenshots) await page.screenshot({ path: join(screenshots, 'admin.png') });
   await page.getByRole('button', { name: 'Tạo nội dung' }).click();
   await page.locator('#create-form input').fill('Bài thử nghiệm CMS');
@@ -182,5 +239,25 @@ try {
   await page.getByRole('heading', { name: 'Câu hỏi lịch sử thử nghiệm' }).waitFor();
   assert.equal(await articleContent(page.locator('.reader')), previewMarkup);
   assert.deepEqual(errors, []);
+  // Repeat the migration on an existing test database with admin edits and an old seed.
+  const db = new DatabaseSync(join(dataDir, 'history.sqlite'));
+  const legacy = core.find(row => row.slug === 'co-loa');
+  const legacyDoc = JSON.stringify({ title: legacy.title, headline: legacy.title, summary: 'Bản mẫu cũ', blocks: [], sources: [] });
+  db.prepare('UPDATE entities SET draft=?,published=? WHERE id=?').run(legacyDoc, legacyDoc, legacy.id);
+  db.prepare("DELETE FROM metadata WHERE key='core-events-v3'").run();
+  const previousDataDir = process.env.SU_QUAN_DATA_DIR;
+  process.env.SU_QUAN_DATA_DIR = dataDir;
+  try { cmsMiddleware(); }
+  finally {
+    if (previousDataDir === undefined) delete process.env.SU_QUAN_DATA_DIR;
+    else process.env.SU_QUAN_DATA_DIR = previousDataDir;
+  }
+  const getSeed = db.prepare('SELECT id,draft,published FROM entities WHERE id=?');
+  assert.equal(JSON.parse(getSeed.get(legacy.id).published).headline, legacy.headline);
+  assert.equal(JSON.parse(getSeed.get(selectedEvent.id).published).title, editedTitle);
+  assert.equal(JSON.parse(getSeed.get(selectedEvent.id).draft).title, editedTitle);
+  assert.equal(db.prepare("SELECT count(*) AS count FROM entities WHERE kind='events'").get().count, 36);
+  db.close();
+  console.log('MIGRATION PASS · existing IDs, edited records and older seed preserved appropriately');
   console.log('CMS PASS · article layout, keyword selection, central media upload, 16:9 comparison, autosave recovery, auth, preview, publish');
 } finally { await browser?.close(); server.kill(); }

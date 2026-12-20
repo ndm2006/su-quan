@@ -134,9 +134,14 @@ function searchPage(searchQuery) {
 function articles() {
   return `<div class="sq-wrap sq-interior">${lead('Chuyện lịch sử','Chuyện kể từ những điều quen thuộc','Theo dấu một địa danh, một câu hỏi hay một nhân vật để tìm hiểu bối cảnh của những sự kiện đã qua.')}
     <div class="reader-feature"><a href="/ho-so/dia-danh/van-mieu">${photoMarkup(byPlace['van-mieu'].archive, 'Văn Miếu xưa')}<div><p class="sq-eyebrow">Hồ sơ địa danh · Hà Nội</p><h2>Khi tri thức trở thành nền móng của một quốc gia</h2><p>Khám phá Văn Miếu – Quốc Tử Giám qua gần một nghìn năm lịch sử.</p><span>Đọc câu chuyện ↗</span></div></a></div><div id="cms-recent" class="sq-story-grid"></div>
-    ${storyCards(stories)}${section('Sự kiện theo thời kỳ', `<div class="sq-period-grid">${periods.map(period =>
+    ${storyCards(stories)}${section('Sự kiện theo thời kỳ', `${button('/su-kien', 'Khám phá 25 sự kiện nòng cốt')}<div class="sq-period-grid">${periods.map(period =>
       `<a href="${pathFor.periods(period.id)}"><small>${e(period.years)}</small><h3>${e(period.name)}</h3>${icon('arrow')}</a>`).join('')}</div>`)}
     </div>`;
+}
+
+function eventList() {
+  return `<div class="sq-wrap sq-interior">${lead('Sự kiện lịch sử', '25 sự kiện nòng cốt', 'Từ Cổ Loa đến năm 1975, khám phá những dấu mốc qua câu chuyện, tư liệu và địa danh.')}
+    <div id="core-event-list" aria-live="polite"><p>Đang tải sự kiện…</p></div></div>`;
 }
 
 const legacyArticleKinds = { 'nhan-vat': 'nhan-vat', 'su-kien': 'su-kien', 'thoi-ky': 'thoi-ky', 'chuyen-lich-su': 'bai-viet' };
@@ -156,6 +161,7 @@ function renderPage(route, params, searchQuery) {
   if (page === 'xua-va-nay' && !id) return [gallery(params), 'Xưa và nay'];
   if (page === 'nhan-vat' && !id) return [personList(params), 'Nhân vật'];
   if (page === 'chuyen-lich-su' && !id) return [articles(), 'Chuyện lịch sử'];
+  if (page === 'su-kien' && !id) return [eventList(), 'Sự kiện lịch sử'];
   if (route.length === 2 && Object.hasOwn(legacyArticleKinds, page)) return [readerLoading, 'Hồ sơ lịch sử'];
   if (page === 'tim-kiem' && !id) return [searchPage(searchQuery), 'Tìm kiếm'];
   if (page === 'ho-so' && route.length === 3) return [readerLoading, 'Hồ sơ lịch sử'];
@@ -216,9 +222,13 @@ function updateSearch(searchResults, value) {
   const results = searchHistory(query);
   const words = normalize(query).split(' ');
   for (const row of publishedIndex) {
-    if (!query || results.some(item => item.kind === row.kind && item.id === row.slug)) continue;
+    if (!query) continue;
+    const existing = results.findIndex(item => item.kind === row.kind && item.id === row.slug);
     const haystack = normalize([row.title, row.headline, row.summary, ...row.aliases].join(' '));
-    if (words.every(word => haystack.includes(word))) results.push({ id: row.slug, kind: row.kind, name: row.title, href: row.href, description: row.summary, cms: true });
+    const result = { id: row.slug, kind: row.kind, name: row.title, href: row.href, description: row.summary, cms: true };
+    if (existing >= 0) {
+      if (row.kind === 'events') results[existing] = result;
+    } else if (words.every(word => haystack.includes(word))) results.push(result);
   }
   searchResults.innerHTML = !query ? noResults('Nhập tên nhân vật, địa danh, sự kiện, tên đường hoặc từ khóa.') :
     !results.length ? noResults('Chưa tìm thấy kết quả phù hợp.') :
@@ -361,10 +371,21 @@ function showPage() {
       else if (history.state?.sqScroll !== undefined) scrollToPage(history.state.sqScroll);
     }).catch(showFallback);
   }
+  const coreList = document.getElementById('core-event-list');
+  if (coreList) fetch('/api/events/core').then(response => {
+    if (!response.ok) throw new Error('Không tải được sự kiện.');
+    return response.json();
+  }).then(rows => {
+    if (!coreList.isConnected) return;
+    coreList.innerHTML = periods.map(period => {
+      const entries = rows.filter(row => byEvent[row.slug]?.period === period.id);
+      return entries.length ? section(period.name, `<ol class="sq-timeline">${entries.map(row => `<li><span>${e(row.meta)}</span><div>${rowLink(row.href, row.title)}<p>${e(row.summary)}</p></div></li>`).join('')}</ol>`) : '';
+    }).join('');
+  }).catch(() => { if (coreList.isConnected) coreList.innerHTML = noResults('Không tải được sự kiện. Vui lòng tải lại trang.'); });
   const recent = document.getElementById('cms-recent');
   if (recent) fetch('/api/content').then(response => response.ok ? response.json() : []).then(rows => {
     if (!recent.isConnected) return;
-    recent.innerHTML = rows.filter(row => !(row.kind === 'places' && row.slug === 'van-mieu')).map(row => `<article class="sq-story-card"><a href="${e(row.href)}">${row.coverMedia ? libraryPhoto(row.coverMedia, 'sq-story-image') : row.cover ? photoMarkup(byPlace[row.cover]?.photo, row.title, 'sq-story-image') : ''}<div><small>${e(readerKinds[row.kind])}</small><h3>${e(row.headline || row.title)}</h3><p>${e(row.summary)}</p></div></a></article>`).join('');
+    recent.innerHTML = rows.filter(row => !(row.kind === 'places' && row.slug === 'van-mieu') && !(row.kind === 'events' && byEvent[row.slug]?.core)).map(row => `<article class="sq-story-card"><a href="${e(row.href)}">${row.coverMedia ? libraryPhoto(row.coverMedia, 'sq-story-image') : row.cover ? photoMarkup(byPlace[row.cover]?.photo, row.title, 'sq-story-image') : ''}<div><small>${e(readerKinds[row.kind])}</small><h3>${e(row.headline || row.title)}</h3><p>${e(row.summary)}</p></div></a></article>`).join('');
   }).catch(() => {});
   placeDialog.sync();
 }

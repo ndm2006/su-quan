@@ -457,7 +457,8 @@ export function mountMapView(placeDialog, navigate) {
     const place = byPlace[incoming.get('vi-tri') ?? incoming.get('dia-danh')];
     const street = byStreet[incoming.get('duong')];
     const event = byEvent[incoming.get('su-kien')];
-    const region = byRegion[incoming.get('khu-vuc') ?? street?.region];
+    const eventRegion = event && (place?.region ?? byPlace[event.locations[0]?.[0]]?.region);
+    const region = byRegion[incoming.get('khu-vuc') ?? street?.region ?? eventRegion];
     const comparing = incoming.get('xua-nay') === '1';
     const streetMode = Boolean(street || incoming.get('lop') === 'duong');
     const key = JSON.stringify([region?.id, comparing, streetMode, event?.id, incoming.get('chu-de')]);

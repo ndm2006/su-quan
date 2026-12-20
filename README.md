@@ -43,6 +43,7 @@ npm run dev
 | [/quanh-ta/](http://127.0.0.1:4173/quanh-ta/) | Bản đồ lịch sử |
 | [/xua-va-nay](http://127.0.0.1:4173/xua-va-nay) | Bộ sưu tập ảnh |
 | [/nhan-vat](http://127.0.0.1:4173/nhan-vat) | Danh mục nhân vật |
+| [/su-kien](http://127.0.0.1:4173/su-kien) | Danh mục 25 sự kiện nòng cốt |
 | [/chuyen-lich-su](http://127.0.0.1:4173/chuyen-lich-su) | Chuyện lịch sử |
 | [/ho-so/dia-danh/van-mieu](http://127.0.0.1:4173/ho-so/dia-danh/van-mieu) | Hồ sơ mẫu Văn Miếu – Quốc Tử Giám |
 | [/admin/](http://127.0.0.1:4173/admin/) | Trang quản trị |
@@ -155,7 +156,7 @@ npm test
 
 ## Dữ liệu, nguồn và ghi công
 
-Bản phát hành đầu tiên có dữ liệu biên tập mẫu gồm 31 địa danh, 29 sự kiện, 12 nhân vật, 18 tuyến đường, 5 câu chuyện và 9 thời kỳ. Phạm vi dữ liệu lịch sử vẫn đang được mở rộng. Địa danh có vai trò cụ thể như nơi diễn ra sự kiện, điểm đại diện, di tích còn tồn tại, vị trí ước lượng hoặc điểm tưởng niệm.
+Bản phát hành đầu tiên có dữ liệu biên tập mẫu gồm 31 địa danh, 29 sự kiện, 12 nhân vật, 18 tuyến đường, 5 câu chuyện và 9 thời kỳ. Đợt mở rộng sự kiện hoàn thiện 25 hồ sơ nòng cốt, lưu các hồ sơ sự kiện trước đây và bổ sung điểm bản đồ có nguồn. Danh mục [/su-kien](http://127.0.0.1:4173/su-kien) và bộ lọc **25 sự kiện nòng cốt** trong admin sử dụng cùng hồ sơ SQLite. Dữ liệu mới được khởi tạo bằng migration có phiên bản, giải quyết ID liên kết theo `legacy_key` và giữ các bài admin đã chỉnh sửa. Xem [bảng bàn giao sự kiện](docs/su-kien-dot-1.md). Phạm vi dữ liệu lịch sử vẫn đang được mở rộng. Địa danh có vai trò cụ thể như nơi diễn ra sự kiện, điểm đại diện, di tích còn tồn tại, vị trí ước lượng hoặc điểm tưởng niệm.
 
 - Bản đồ nền sử dụng [OpenFreeMap](https://openfreemap.org/) và dữ liệu [OpenStreetMap](https://www.openstreetmap.org/copyright) © OpenStreetMap contributors, theo ODbL.
 - Nguồn lịch sử được ghi trong từng hồ sơ, ưu tiên cơ quan bảo tồn, bảo tàng, UNESCO và cơ quan văn hóa.
