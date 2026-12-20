@@ -61,3 +61,17 @@ Rủi ro còn lại: tải lớp nền trên mạng chậm, độ chính xác s�
 - [Kiểm thử](Test_Report.md), [khảo sát](User_Survey.md), [review N26](ReviewCheo_N26.md), [AI](../AI_USAGE.md), [video](https://youtu.be/bSF1dqLusP0), [ảnh](../docs/minh-chung-cuoi-ky/README.md).
 - Cài đặt/chạy/test: [README](../README.md). PDF Bài kiểm tra 3 phục vụ nộp riêng trên Teams.
 - Mã case study chính thức, PR môn học và commit chấm chưa được cung cấp; cần điền sau khi nhóm tạo bản nộp đúng repository môn học. Repo Sử Quán hiện tại là nơi lưu hồ sơ dự án riêng tư theo yêu cầu của nhóm.
+
+## Thiết kế API (đối chiếu báo cáo chương 5 và 7)
+
+| Endpoint | Nghiệp vụ và dữ liệu | Điều kiện, kết quả |
+|---|---|---|
+| GET /api/content/:type/:slug | Lấy hồ sơ đã xuất bản theo loại và slug, links, backlinks, media | Trả hồ sơ công khai; xử lý đường dẫn không tìm thấy |
+| POST /api/admin/login | Nhận thông tin xác thực quản trị | Kiểm tra phiên, giới hạn đăng nhập sai; tạo cookie phiên hoặc từ chối |
+| POST /api/admin/entities | Tạo hồ sơ mới | Cần phiên quản trị, sinh ID/slug hợp lệ |
+| PUT /api/admin/entities/:id | Lưu nháp/xuất bản; draft_writer và draft_sequence | Kiểm tra phiên, nguồn và xung đột; Hình 10 mô tả HTTP 200/409/400 |
+| POST /api/admin/entities/:id/preview | Xem trước bản nháp | Phiên quản trị hợp lệ, bố cục theo bản công khai |
+| GET /api/periods | Lấy danh mục 9 thời kỳ | Sắp xếp thời kỳ và đồng bộ hồ sơ xuất bản |
+| POST /api/admin/media | Tải tư liệu ảnh | Kiểm tra thông tin tác giả, URL, giấy phép, định dạng/kích thước |
+
+Nguồn: đặc tả UC-02, UC-03, UC-04 và Sequence Diagram Hình 10 trong báo cáo Word của nhóm. Đây là endpoint được tài liệu hóa, chưa xác minh HTTP độc lập trong đợt rà soát hồ sơ; kiểm thử đầu cuối đã được trình bày riêng.

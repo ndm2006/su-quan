@@ -193,3 +193,5 @@ Bản phát hành đầu tiên có dữ liệu biên tập mẫu gồm 31 địa
 | 134 hồ sơ xuất bản, CMS quản trị và nguồn tư liệu | Bổ sung ảnh đại diện, nâng chất lượng một số hồ sơ |
 | Khảo sát 7 phản hồi, video demo, kiểm thử thủ công 24 bước | Kiểm thử lại TC-01.5 (Fail); khảo sát mở rộng, kiểm thử tải và phục hồi theo mục tiêu |
 | Kiểm thử tự động được ghi nhận tại docs và tài liệu liên quan | Xác nhận PR môn học, CI và commit nộp chính thức |
+
+Tài liệu bảo vệ và bài kiểm tra: [Báo cáo Word](report/BaoCaoCuoiKy_N57.docx), [Slide bảo vệ PDF](report/SlideBaoVe_N57.pdf), [Bài kiểm tra 3 PDF](report/BaiKiemTra3_N57.pdf), [báo cáo bảo mật](report/Security_Report.md), [checklist nộp bài](report/Submission_Checklist.md).

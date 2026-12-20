@@ -9,7 +9,7 @@
 | Test thủ công | 24 bước, 21 Pass/1 Fail/2 N/A; chưa có kết quả retest lỗi |
 | AI_USAGE.md | Đủ 8 mục khai báo theo thông tin đã có |
 | Review chéo | ReviewCheo_N26.md và ảnh quan sát CampusShelf; chưa đủ bằng chứng xác minh API/luồng giao dịch |
-| Hồ sơ kỹ thuật | HoSo_KyThuat.md và Security_Report.md; phần API, chỉ mục, phục hồi còn cần chứng từ bổ sung |
+| Hồ sơ kỹ thuật | HoSo_KyThuat.md và Security_Report.md; đã đối chiếu đường dẫn API trong báo cáo; chỉ mục, phục hồi và kiểm thử API độc lập còn cần chứng từ bổ sung |
 | Slide bảo vệ | SlideBaoVe_N57.pdf |
 | Bài kiểm tra 3 | BaiKiemTra3_N57.pdf gồm 10 câu; mã case study/PR/commit chấm chưa có |
 | submission.json | Chưa tạo bản chính thức: cần mẫu từ repo môn học và mã case study chính thức trước khi điền |
@@ -19,3 +19,4 @@
 | Phản biện | Hoàn thiện PHAN_BIEN.md dựa trên phản biện thực tế sau khi nhận nhận xét, trước hạn quy định |
 
 Không đưa dữ liệu khảo sát cá nhân, MSSV hoặc thông tin xác thực vào repository công khai. Bài kiểm tra 3 có thông tin sinh viên dành cho nộp riêng theo yêu cầu giảng viên.
+
