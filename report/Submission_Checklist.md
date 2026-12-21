@@ -1,6 +1,6 @@
 # Checklist bản nộp cuối kỳ nhóm 57
 
-Thông tin hồ sơ: lớp 173820, **case CS-8 (`ke_hoach_hoc_tap`)** theo đăng ký trước đây của nhóm đã được giảng viên duyệt. PR nộp bài [#103](https://github.com/fossbk-spec/ktpmud-project/pull/103), commit kiểm tra cấu trúc thành công `198abd3a8c68ae80605383b2c7db651d78875f55`.
+Thông tin hồ sơ: lớp 173820, **case CS-8 (`ke_hoach_hoc_tap`)** theo đăng ký trước đây của nhóm đã được giảng viên duyệt. PR nộp bài [#103](https://github.com/fossbk-spec/ktpmud-project/pull/103), commit nộp nội dung đã qua kiểm tra cấu trúc `979595fa9449881d8b3d6e42f63811897d09bbad`.
 
 ## Kết quả hoàn thiện hồ sơ
 
@@ -20,7 +20,7 @@ Thông tin hồ sơ: lớp 173820, **case CS-8 (`ke_hoach_hoc_tap`)** theo đăn
 | Minh chứng | Ảnh Sử Quán, review CampusShelf, bảo mật | [Ảnh minh chứng](../docs/minh-chung-cuoi-ky/README.md) |
 | Bài kiểm tra 3 | Có PDF 10 câu, thông tin PR và commit chấm | [BaiKiemTra3_N57.pdf](BaiKiemTra3_N57.pdf) |
 | Metadata bài nộp | Giữ nguyên CS-8, slug `ke_hoach_hoc_tap`, mã nhóm `173820_n57`, mã thành viên `173820_n57_tv1`, `173820_n57_tv2` | [PR #103](https://github.com/fossbk-spec/ktpmud-project/pull/103) |
-| CI | Kiểm tra cấu trúc bản nộp thành công | [Kết quả validate](https://github.com/fossbk-spec/ktpmud-project/actions/runs/50654170182/job/156302193391) |
+| CI | Kiểm tra cấu trúc tại mốc nộp nội dung thành công | [Kết quả validate](https://github.com/fossbk-spec/ktpmud-project/actions/runs/50816604007/job/156828127508) |
 | Xác nhận nộp Teams | Cần đối chiếu trạng thái Assignment và PDF đã nộp | [Microsoft Teams](https://teams.microsoft.com/) |
 | Phản biện | Thực hiện theo câu hỏi và lịch của giảng viên | PR môn học |
 
@@ -28,3 +28,4 @@ Báo cáo bảo mật đã có biên bản kiểm thử thực tế. Những c�
 
 Nhóm sử dụng mã thành viên trong metadata công khai và quản lý riêng thông tin đăng nhập, dữ liệu cá nhân và bảng phản hồi khảo sát chi tiết. PDF Bài kiểm tra 3 dành cho nộp riêng qua Teams.
 
+Theo dõi các lần cập nhật tiếp theo tại [danh sách commit của PR #103](https://github.com/fossbk-spec/ktpmud-project/pull/103/commits).

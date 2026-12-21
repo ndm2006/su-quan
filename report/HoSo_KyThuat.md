@@ -11,9 +11,9 @@ Nhóm 57 – lớp 173820, học phần Kỹ thuật phần mềm ứng dụng. 
 | Mã nhóm | `173820_n57` |
 | Nhánh nộp bài | `submit/ke_hoach_hoc_tap-173820_n57` |
 | Thư mục bài nộp | `submissions/ke_hoach_hoc_tap_173820_n57/` |
-| Phiên bản PR đã qua CI | `198abd3a8c68ae80605383b2c7db651d78875f55` |
+| Commit nộp nội dung đã qua CI | `979595fa9449881d8b3d6e42f63811897d09bbad` |
 
-Nhóm giữ mã case CS-8 và slug đã đăng ký trong hồ sơ trước đây theo case study đã được giảng viên duyệt. Quá trình chuyển đổi đề tài từ DocLint, Góc Học Tập đến sản phẩm cuối kỳ Sử Quán được trình bày đầy đủ trong báo cáo và timeline. [PR nộp bài #103](https://github.com/fossbk-spec/ktpmud-project/pull/103), [kết quả CI](https://github.com/fossbk-spec/ktpmud-project/actions/runs/50654170182/job/156302193391).
+Nhóm giữ mã case CS-8 và slug đã đăng ký trong hồ sơ trước đây theo case study đã được giảng viên duyệt. Quá trình chuyển đổi đề tài từ DocLint, Góc Học Tập đến sản phẩm cuối kỳ Sử Quán được trình bày đầy đủ trong báo cáo và timeline. [PR nộp bài #103](https://github.com/fossbk-spec/ktpmud-project/pull/103), [kết quả CI](https://github.com/fossbk-spec/ktpmud-project/actions/runs/50816604007/job/156828127508).
 
 ## Project Charter và SDLC
 
@@ -73,7 +73,7 @@ Nhóm đã kiểm chứng xác thực, phân quyền, kiểm tra đầu vào, b�
 - Báo cáo chính: [BaoCaoCuoiKy_N57.docx](BaoCaoCuoiKy_N57.docx); slide: [SlideBaoVe_N57.pptx](SlideBaoVe_N57.pptx).
 - [Kiểm thử](Test_Report.md), [khảo sát](User_Survey.md), [review N26](ReviewCheo_N26.md), [AI](../AI_USAGE.md), [video](https://youtu.be/bSF1dqLusP0), [ảnh](../docs/minh-chung-cuoi-ky/README.md).
 - Cài đặt/chạy/test: [README](../README.md). PDF Bài kiểm tra 3 phục vụ nộp riêng trên Teams.
-- Case study chính thức giữ nguyên **CS-8 (`ke_hoach_hoc_tap`)** như hồ sơ nộp đã được giảng viên duyệt trước đây. [PR #103](https://github.com/fossbk-spec/ktpmud-project/pull/103) và commit `198abd3a8c68ae80605383b2c7db651d78875f55` là bản nộp GitHub đã qua kiểm tra cấu trúc. Kho dự án nhóm: [ndm2006/su-quan](https://github.com/ndm2006/su-quan).
+- Case study chính thức giữ nguyên **CS-8 (`ke_hoach_hoc_tap`)** như hồ sơ nộp đã được giảng viên duyệt trước đây. [PR #103](https://github.com/fossbk-spec/ktpmud-project/pull/103) và commit `979595fa9449881d8b3d6e42f63811897d09bbad` là mốc hoàn thiện nội dung đã qua kiểm tra cấu trúc. Kho dự án nhóm: [ndm2006/su-quan](https://github.com/ndm2006/su-quan), [mốc hoàn thiện nội dung 1589f0d](https://github.com/ndm2006/su-quan/commit/1589f0d1edce7f4d922d394d737f93a372e78fb9).
 
 ## Thiết kế API (đối chiếu báo cáo chương 5 và 7)
 
@@ -88,3 +88,5 @@ Nhóm đã kiểm chứng xác thực, phân quyền, kiểm tra đầu vào, b�
 | POST /api/admin/media | Tải tư liệu ảnh | Kiểm tra thông tin tác giả, URL, giấy phép, định dạng/kích thước |
 
 Nguồn: đặc tả UC-02, UC-03, UC-04 và Sequence Diagram Hình 10 trong báo cáo Word. Nhóm đã kiểm tra GET /api/content/:type/:slug và GET /api/periods trên production, đăng nhập POST /api/admin/login, tạo và xuất bản hồ sơ thử nghiệm qua CMS cục bộ. Kết quả: nội dung công khai 200, hồ sơ không tồn tại 404, khách truy cập API quản trị 401, tạo dữ liệu thiếu 400, hồ sơ nháp mới 201, xuất bản thiếu nguồn/nội dung 400 và bản nháp vẫn trả 404 ở API công khai. Các API kho ảnh, xem trước và migration được nghiệm thu thêm qua bộ kiểm thử CMS. [Báo cáo kiểm thử bảo mật](Security_Report.md).
+
+Theo dõi các lần cập nhật tiếp theo tại [danh sách commit của PR #103](https://github.com/fossbk-spec/ktpmud-project/pull/103/commits).
