@@ -1,6 +1,19 @@
 # Hồ sơ quy trình và kỹ thuật – Nhóm 57
 
-Tài liệu đối chiếu yêu cầu môn học với báo cáo và tài liệu đã có. Kiến trúc và thông số kỹ thuật trích từ báo cáo nhóm, README và các tài liệu thiết kế; chưa rà lại mã nguồn trong đợt nghiệm thu này.
+Nhóm 57 – lớp 173820, học phần Kỹ thuật phần mềm ứng dụng. Hồ sơ này tổng hợp quy trình phát triển, yêu cầu, thiết kế kỹ thuật và kết quả nghiệm thu sản phẩm Sử Quán.
+
+## Thông tin case study và hồ sơ đã nộp
+
+| Thông tin | Nội dung |
+|---|---|
+| Mã case study | **CS-8** |
+| Slug đã đăng ký | `ke_hoach_hoc_tap` |
+| Mã nhóm | `173820_n57` |
+| Nhánh nộp bài | `submit/ke_hoach_hoc_tap-173820_n57` |
+| Thư mục bài nộp | `submissions/ke_hoach_hoc_tap_173820_n57/` |
+| Phiên bản PR đã qua CI | `198abd3a8c68ae80605383b2c7db651d78875f55` |
+
+Nhóm giữ mã case CS-8 và slug đã đăng ký trong hồ sơ trước đây theo case study đã được giảng viên duyệt. Quá trình chuyển đổi đề tài từ DocLint, Góc Học Tập đến sản phẩm cuối kỳ Sử Quán được trình bày đầy đủ trong báo cáo và timeline. [PR nộp bài #103](https://github.com/fossbk-spec/ktpmud-project/pull/103), [kết quả CI](https://github.com/fossbk-spec/ktpmud-project/actions/runs/50654170182/job/156302193391).
 
 ## Project Charter và SDLC
 
@@ -9,9 +22,9 @@ Mục tiêu: giúp học sinh, sinh viên, giáo viên và người quan tâm l�
 | Giai đoạn | Đầu vào | Đầu ra | Phụ trách theo phân công |
 |---|---|---|---|
 | 09–05/10, tuần 1–4 | Bài toán định dạng Word | DocLint SRS, khảo sát 15 SV, FHD/DFD, Decision Table | Nhóm |
-| 10–27/10, tuần 5–7 | Phản hồi và độ khó OOXML | DocLintV1 thu hẹp chuẩn ĐATN, 87 pytest được ghi nhận | Mười và Lương |
-| 27/11–09/12, tuần 8–10 | Bài toán quản lý học tập | Góc Học Tập, LMS triển khai Cloudflare | Mười backend, Lương giao diện/QA |
-| 10–16/12, tuần 11–13 | Phân tích mô hình bản đồ lịch sử | Sử Quán MVP, v1.0.0 (6883c66) | Mười dữ liệu/kiến trúc, Lương giao diện/bản đồ |
+| 10–27/10, tuần 5–7 | Phản hồi và độ khó OOXML | DocLintV1 thu hẹp chuẩn ĐATN, 87 pytest được ghi nhận | tv1 và tv2 |
+| 27/11–09/12, tuần 8–10 | Bài toán quản lý học tập | Góc Học Tập, LMS triển khai Cloudflare | tv1 backend, tv2 giao diện/QA |
+| 10–16/12, tuần 11–13 | Phân tích mô hình bản đồ lịch sử | Sử Quán MVP, v1.0.0 (6883c66) | tv1 dữ liệu/kiến trúc, tv2 giao diện/bản đồ |
 | 16–20/12, tuần 14–15 | MVP và phản hồi | 134 hồ sơ, Cloudflare, khảo sát, kiểm thử, demo và tài liệu nghiệm thu | Cả hai |
 
 ## Backlog, User Story và điều kiện nghiệm thu
@@ -46,21 +59,21 @@ Kiến trúc: [mô tả MVP](../docs/mvp-kien-truc.md), sơ đồ kiến trúc, 
 
 | Biện pháp được báo cáo | Minh chứng hoặc cách kiểm tra | Trạng thái xác minh |
 |---|---|---|
-| CMS xác thực cookie HttpOnly, SameSite=Strict, Secure, rate limit, kiểm tra Origin | Báo cáo NFR-06, README, bộ test CMS được ghi nhận | Đã ghi trong tài liệu; chưa thử tấn công lại production |
-| Quyền đọc công khai, sửa/xuất bản cần quản trị | Hai lối vào / và /admin/; kiểm thử CMS cô lập trước đó | Luồng công khai đã quan sát; chưa cấp quyền demo admin trực tuyến |
-| Validation tiêu đề, nội dung, nguồn URL, ID liên kết và tọa độ | FR-09/10; báo cáo kiểm kê 134 hồ sơ | Đã ghi nhận kiểm kê; chưa xác minh mọi trường hợp đầu vào lại |
-| Kiểm soát xung đột nháp và revisions, migration có phiên bản | NFR-05, Sequence Diagram chương 7 | Theo báo cáo; chưa có biên bản tải đồng thời độc lập |
-| Bí mật và dữ liệu cục bộ ngoài repo | README mô tả biến môi trường, dữ liệu cục bộ; không đưa mật khẩu vào hồ sơ | Cần nhóm kiểm tra trước commit nộp chính thức |
-| Backup/Restore | [Hướng dẫn Cloudflare](../docs/cloudflare.md), sao lưu SQLite/D1 trước migration | Chưa có kết quả diễn tập phục hồi hoặc đo RPO/RTO |
+| CMS xác thực cookie HttpOnly, SameSite=Strict, Secure, rate limit, kiểm tra Origin | Báo cáo NFR-06, README, bộ test CMS được ghi nhận | Kiểm thử cục bộ xác minh HttpOnly, SameSite=Strict, thời hạn 8 giờ, Origin ngoài bị 403 và lần thử sai thứ 9 trả 429. Cần kiểm tra Secure ở production. |
+| Quyền đọc công khai, sửa/xuất bản cần quản trị | Hai lối vào / và /admin/; kiểm thử CMS cô lập trước đó | Production: hồ sơ công khai 200, API quản trị khách 401. Local: đăng nhập 200, đăng xuất rồi truy cập trả 401. |
+| Validation tiêu đề, nội dung, nguồn URL, ID liên kết và tọa độ | FR-09/10; báo cáo kiểm kê 134 hồ sơ | Local: tạo nội dung thiếu dữ liệu trả 400, xuất bản thiếu nguồn/nội dung trả 400. Kiểm thử các trường hợp GeoJSON và URL nguồn chi tiết cần tiếp tục. |
+| Kiểm soát xung đột nháp và revisions, migration có phiên bản | NFR-05, Sequence Diagram chương 7 | Kiểm thử CMS/migration PASS, hồ sơ nháp ở local trả 404 với API công khai cả trước và sau khi xuất bản thất bại. Kiểm thử đồng thời độc lập cần tiếp tục. |
+| Bí mật và dữ liệu cục bộ ngoài repo | README mô tả biến môi trường, dữ liệu cục bộ; không đưa mật khẩu vào hồ sơ | Tài khoản thử nghiệm riêng, cookie và mật khẩu không lưu trong minh chứng. Hồ sơ khảo sát công khai dùng số liệu tổng hợp. |
+| Backup/Restore | [Hướng dẫn Cloudflare](../docs/cloudflare.md), sao lưu SQLite/D1 trước migration | Diễn tập SQLite local đạt: tệp sao lưu trùng SHA-256 và API sau phục hồi trả 200, phản hồi hồ sơ giống trước phục hồi. Cần diễn tập D1 và đo RPO/RTO. |
 
-Rủi ro còn lại: tải lớp nền trên mạng chậm, độ chính xác sử liệu, dữ liệu và ảnh thiếu, khôi phục chưa đo, kiểm thử tải chưa có. Ưu tiên xử lý TC-01.5, tăng kiểm thử đa trình duyệt và kiểm chứng nguồn. Các thông số NFR <100 ms hoặc các mục tiêu hiệu năng cần đo thực tế trước khi tuyên bố đạt.
+Nhóm đã kiểm chứng xác thực, phân quyền, kiểm tra đầu vào, bản nháp, rate limit và phục hồi SQLite. Bản công khai còn cần hoàn thiện chuyển hướng HTTP sang HTTPS và header bảo mật. Khả năng phục hồi D1, kiểm thử đồng thời, hiệu năng API và độ chính xác sử liệu tiếp tục được ưu tiên theo kế hoạch cải tiến. Chi tiết kết quả, mã kiểm thử và ảnh minh chứng nằm trong [Security_Report.md](Security_Report.md).
 
 ## Đối chiếu hồ sơ nộp
 
-- Báo cáo chính: `BaoCaoCuoiKy_N57.docx`; slide: `SlideBaoVe_N57.pdf`.
+- Báo cáo chính: [BaoCaoCuoiKy_N57.docx](BaoCaoCuoiKy_N57.docx); slide: [SlideBaoVe_N57.pptx](SlideBaoVe_N57.pptx).
 - [Kiểm thử](Test_Report.md), [khảo sát](User_Survey.md), [review N26](ReviewCheo_N26.md), [AI](../AI_USAGE.md), [video](https://youtu.be/bSF1dqLusP0), [ảnh](../docs/minh-chung-cuoi-ky/README.md).
 - Cài đặt/chạy/test: [README](../README.md). PDF Bài kiểm tra 3 phục vụ nộp riêng trên Teams.
-- Mã case study chính thức, PR môn học và commit chấm chưa được cung cấp; cần điền sau khi nhóm tạo bản nộp đúng repository môn học. Repo Sử Quán hiện tại là nơi lưu hồ sơ dự án riêng tư theo yêu cầu của nhóm.
+- Case study chính thức giữ nguyên **CS-8 (`ke_hoach_hoc_tap`)** như hồ sơ nộp đã được giảng viên duyệt trước đây. [PR #103](https://github.com/fossbk-spec/ktpmud-project/pull/103) và commit `198abd3a8c68ae80605383b2c7db651d78875f55` là bản nộp GitHub đã qua kiểm tra cấu trúc. Kho dự án nhóm: [ndm2006/su-quan](https://github.com/ndm2006/su-quan).
 
 ## Thiết kế API (đối chiếu báo cáo chương 5 và 7)
 
@@ -74,4 +87,4 @@ Rủi ro còn lại: tải lớp nền trên mạng chậm, độ chính xác s�
 | GET /api/periods | Lấy danh mục 9 thời kỳ | Sắp xếp thời kỳ và đồng bộ hồ sơ xuất bản |
 | POST /api/admin/media | Tải tư liệu ảnh | Kiểm tra thông tin tác giả, URL, giấy phép, định dạng/kích thước |
 
-Nguồn: đặc tả UC-02, UC-03, UC-04 và Sequence Diagram Hình 10 trong báo cáo Word của nhóm. Đây là endpoint được tài liệu hóa, chưa xác minh HTTP độc lập trong đợt rà soát hồ sơ; kiểm thử đầu cuối đã được trình bày riêng.
+Nguồn: đặc tả UC-02, UC-03, UC-04 và Sequence Diagram Hình 10 trong báo cáo Word. Nhóm đã kiểm tra GET /api/content/:type/:slug và GET /api/periods trên production, đăng nhập POST /api/admin/login, tạo và xuất bản hồ sơ thử nghiệm qua CMS cục bộ. Kết quả: nội dung công khai 200, hồ sơ không tồn tại 404, khách truy cập API quản trị 401, tạo dữ liệu thiếu 400, hồ sơ nháp mới 201, xuất bản thiếu nguồn/nội dung 400 và bản nháp vẫn trả 404 ở API công khai. Các API kho ảnh, xem trước và migration được nghiệm thu thêm qua bộ kiểm thử CMS. [Báo cáo kiểm thử bảo mật](Security_Report.md).

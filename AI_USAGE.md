@@ -6,10 +6,10 @@ Nhóm 57, lớp 173820, môn Kỹ thuật phần mềm ứng dụng, học kỳ 
 
 | Công cụ (nhà cung cấp) | Người sử dụng có minh chứng | Thời gian | Mục đích |
 |---|---|---|---|
-| ChatGPT (OpenAI, phiên bản thay đổi theo cuộc trò chuyện) | Nguyễn Đức Mười | Tháng 12/2026 | Phân tích bài toán, khảo sát sản phẩm tham khảo, đề xuất cấu trúc nội dung, bảng hỏi và kịch bản kiểm thử. |
-| Codex (OpenAI, GPT-6.2-sol theo lịch sử phiên phát triển) | Nguyễn Đức Mười | 15–20/12/2026 | Hiện thực hóa giao diện, CMS, dữ liệu lịch sử, triển khai Cloudflare, sửa lỗi và kiểm thử. |
+| ChatGPT (OpenAI, phiên bản thay đổi theo cuộc trò chuyện) | 173820_n57_tv1 | Tháng 12/2026 | Phân tích bài toán, khảo sát sản phẩm tham khảo, đề xuất cấu trúc nội dung, bảng hỏi và kịch bản kiểm thử. |
+| Codex (OpenAI, GPT-6.2-sol theo lịch sử phiên phát triển) | 173820_n57_tv1 | 15–20/12/2026 | Hiện thực hóa giao diện, CMS, dữ liệu lịch sử, triển khai Cloudflare, sửa lỗi và kiểm thử. |
 
-Phân công trách nhiệm của hai thành viên theo báo cáo chính. Lịch sử trao đổi được cung cấp chủ yếu từ tài khoản của Mười; nhóm chưa có nhật ký riêng đủ căn cứ để quy từng prompt cho Lương. Không ước lượng tỷ lệ mã do AI viết vì chưa đo lường. AI hỗ trợ mạnh quá trình triển khai; việc lựa chọn bài toán, quyết định phạm vi, phản hồi giao diện, thực nghiệm và nghiệm thu thuộc về nhóm.
+Phân công trách nhiệm của hai thành viên theo báo cáo chính. Lịch sử trao đổi được cung cấp chủ yếu từ tài khoản của tv1; nhóm chưa có nhật ký riêng đủ căn cứ để quy từng prompt cho tv2. Không ước lượng tỷ lệ mã do AI viết vì chưa đo lường. AI hỗ trợ mạnh quá trình triển khai; việc lựa chọn bài toán, quyết định phạm vi, phản hồi giao diện, thực nghiệm và nghiệm thu thuộc về nhóm.
 
 ## 2. Nhật ký nhiệm vụ, prompt, đầu ra và kiểm chứng
 
@@ -35,4 +35,4 @@ Phân công trách nhiệm của hai thành viên theo báo cáo chính. Lịch 
 
 AI rút ngắn vòng phản hồi giữa ý tưởng và bản dùng được, hỗ trợ triển khai, đề xuất test và chuẩn hóa tài liệu. Chưa có phép đo thời gian đối chứng nên chỉ đánh giá định tính. Từng phát hiện lỗi ảnh ghép có kích thước gốc đúng 1600×900 nhưng thẻ hiển thị bị kéo dọc. Nhóm phản hồi, kiểm tra lại tỷ lệ và quan sát bản công khai sau sửa. Một số hồ sơ vẫn ngắn, thiếu ảnh đại diện hoặc nguồn chuyên sâu. Kiểm thử thủ công còn một bước Fail, hai bước N/A vì bản đồ chưa có bộ lọc mốc thời gian tương ứng.
 
-Rủi ro sử liệu sai, trích dẫn AI thiếu căn cứ, lỗi phân quyền, bí mật trong prompt và sự phụ thuộc vào AI được kiểm soát bằng nguồn tham khảo thực, kiểm thử, đối chiếu giao diện và quản lý bí mật ngoài Git. Mỗi thành viên chịu trách nhiệm giải thích công việc mình phụ trách và phê duyệt kết quả trước khi nộp. Nguyễn Đức Mười phụ trách sản phẩm, backend, dữ liệu và kiến trúc; Nguyễn Đức Lương phụ trách frontend, bản đồ và QA theo báo cáo nhóm. Nhóm chịu trách nhiệm chung về tính trung thực của báo cáo, dữ liệu, bảo mật và bản quyền.
+Rủi ro sử liệu sai, trích dẫn AI thiếu căn cứ, lỗi phân quyền, bí mật trong prompt và sự phụ thuộc vào AI được kiểm soát bằng nguồn tham khảo thực, kiểm thử, đối chiếu giao diện và quản lý bí mật ngoài Git. Mỗi thành viên chịu trách nhiệm giải thích công việc mình phụ trách và phê duyệt kết quả trước khi nộp. 173820_n57_tv1 phụ trách sản phẩm, backend, dữ liệu và kiến trúc; 173820_n57_tv2 phụ trách frontend, bản đồ và QA theo báo cáo nhóm. Nhóm chịu trách nhiệm chung về tính trung thực của báo cáo, dữ liệu, bảo mật và bản quyền.

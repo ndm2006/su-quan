@@ -1,6 +1,8 @@
 # Kết quả khảo sát người dùng Sử Quán
 
-Số liệu từ báo cáo cuối kỳ đã được nhóm cung cấp. Khảo sát Google Forms gồm 20 câu, 6 phần; 7 phản hồi tự nguyện, ẩn danh sau trải nghiệm website. Kết quả mang tính thăm dò, chưa đo hiệu quả ghi nhớ trước–sau.
+Nhóm đã hoàn thành khảo sát người dùng trên Google Forms với 20 câu hỏi thuộc 6 phần, thu được 7 phản hồi tự nguyện, ẩn danh sau trải nghiệm website. Kết quả mang tính thăm dò về trải nghiệm sử dụng. Hiệu quả ghi nhớ trước và sau trải nghiệm cần được đo ở giai đoạn tiếp theo.
+
+**Biểu mẫu khảo sát:** [Mở Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSeFyP2d41o4008sqjKQjYWe2ja8LZUp8TNXS-0wiea3uPciHQ/viewform?usp=header).
 
 | Chỉ số | Kết quả |
 |---|---|
@@ -21,4 +23,4 @@ Số liệu từ báo cáo cuối kỳ đã được nhóm cung cấp. Khảo s�
 3. P2 — làm rõ lối vào dòng thời gian và nghiên cứu bộ lọc thời gian trên bản đồ, kiểm thử các mốc có/không có dữ liệu.
 4. P2 — nghiên cứu đồ thị liên kết và chuyện ít biết (mỗi lựa chọn 4/7), triển khai sau khi ổn định MVP.
 
-Biểu đồ và phân tích chi tiết nằm trong mục 8.4 báo cáo chính. Tệp phản hồi gốc và đường dẫn biểu mẫu chưa được cung cấp trong phiên hoàn thiện hồ sơ; số liệu ở đây là số tổng hợp đã có, không tái tạo dữ liệu từng người.
+Biểu đồ và phân tích chi tiết nằm trong mục 8.4 báo cáo chính. Kết quả tổng hợp được lưu trong [survey_results.csv](survey_results.csv). Hồ sơ công khai chỉ lưu kết quả đã tổng hợp, dữ liệu từng người chưa được đưa vào hồ sơ này.
